@@ -6,7 +6,7 @@ import { createClient } from "jsr:@supabase/supabase-js@2";
 
 const EVENT_TYPES = [
   "Weddings", "Corporate Events", "Private Parties", "Birthdays", "Anniversaries",
-  "Housewarming Ceremonies", "Clubs", "Cultural Events", "Special Celebrations",
+  "Housewarming Ceremonies", "Clubs", "Cultural Events", "Garba Night", "Special Celebrations",
 ];
 
 const OWNER_EMAIL = "aniketmusicofficial08@gmail.com";
@@ -47,8 +47,12 @@ const todayInIndia = () =>
   new Intl.DateTimeFormat("en-CA", { timeZone: "Asia/Kolkata" }).format(new Date());
 
 const clean = (value: unknown) => typeof value === "string" ? value.trim().replace(/\s+/g, " ") : "";
+// Deliberately does NOT truncate. Slicing to 2000 here ran BEFORE the length check
+// below, which made the `message.length > 2000` branch unreachable: an over-long
+// message was silently shortened and stored instead of refused. The request body is
+// already capped at MAX_BODY_BYTES, so leaving it unsliced stays bounded.
 const cleanMultiline = (value: unknown) =>
-  typeof value === "string" ? value.trim().replace(/[ \t]+/g, " ").slice(0, 2000) : "";
+  typeof value === "string" ? value.trim().replace(/[ \t]+/g, " ") : "";
 
 function ownerEmailHtml(row: Record<string, string>) {
   const rows = [

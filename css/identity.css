@@ -459,7 +459,6 @@
 .experience__flow { gap: var(--space-md); margin-top: clamp(3rem, 5vw, 4.5rem); }
 .finale { min-height: 0; }
 .finale__actions { margin-top: var(--space-xl); }
-.mood-player { min-height: clamp(300px, 30vw, 380px); }
 .social-card { min-height: clamp(240px, 22vw, 300px); padding: clamp(1.3rem, 1.8vw, 1.7rem); }
 .social-card__icon { width: 46px; height: 46px; }
 .social-card__icon .icon { width: 1.35rem; height: 1.35rem; }
@@ -756,3 +755,20 @@
   .brand__logo, .academy-card, .chip { transition: none; }
 }
 
+/* ============================================================================
+   POINTER TARGET SIZE (WCAG 2.5.8 AA, 24 x 24 CSS px)
+   The desktop nav links rendered 18px tall and the footer "Back to top" 16px,
+   because both are bare inline-flex boxes sized purely by their .71rem/.62rem
+   text. Growing the box (not the type) keeps the visual design identical while
+   making the targets reachable. Mobile already used 46px rows, so this only
+   applies where the compact desktop row is in play.
+   ========================================================================= */
+
+@media (min-width: 1025px) {
+  .nav-menu a { min-height: 24px; }
+}
+.footer__bottom a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 24px;
+}
