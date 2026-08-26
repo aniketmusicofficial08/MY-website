@@ -88,39 +88,6 @@
     counters.forEach(animateCounter);
   }
 
-  const moods = {
-    soulful: { title: "Soulful", text: "Melodies chosen for moments that call for feeling, warmth, and connection.", accent: "#d6a84f" },
-    romantic: { title: "Romantic", text: "Evergreen romantic songs for a tender, timeless atmosphere.", accent: "#c9786d" },
-    retro: { title: "Retro", text: "The nostalgic charm of old Bollywood and the golden era's timeless classics.", accent: "#b87735" },
-    sufi: { title: "Sufi", text: "Sufi music for moments of depth, devotion, and expression.", accent: "#9d794c" },
-    ghazal: { title: "Ghazal", text: "Ghazal selections that bring poetry, grace, and a reflective mood.", accent: "#78908a" },
-    unplugged: { title: "Unplugged", text: "Bollywood unplugged for an intimate, close-to-the-music experience.", accent: "#9c805d" },
-    energetic: { title: "Energetic", text: "Peppy numbers and live band energy to lift the celebration.", accent: "#cf623c" },
-    contemporary: { title: "Contemporary", text: "Contemporary favourites curated for a fresh, modern mood.", accent: "#8a729f" }
-  };
-
-  const moodButtons = [...document.querySelectorAll("[data-mood]")];
-  const moodTitle = document.querySelector(".mood-player__copy h3");
-  const moodText = document.querySelector(".mood-player__copy p");
-  const moodNumber = document.querySelector(".mood-player__number");
-  const moodDisc = document.querySelector(".mood-player__disc");
-  const moodDiscLabel = moodDisc?.querySelector("span");
-  moodButtons.forEach((button, index) => {
-    button.addEventListener("click", () => {
-      const mood = moods[button.dataset.mood];
-      moodButtons.forEach((item) => {
-        const selected = item === button;
-        item.classList.toggle("is-active", selected);
-        item.setAttribute("aria-selected", String(selected));
-      });
-      if (moodTitle) moodTitle.textContent = mood.title;
-      if (moodText) moodText.textContent = mood.text;
-      if (moodNumber) moodNumber.textContent = `${String(index + 1).padStart(2, "0")} / 08`;
-      if (moodDisc) moodDisc.style.borderColor = mood.accent;
-      if (moodDiscLabel) moodDiscLabel.textContent = mood.title.toUpperCase();
-    });
-  });
-
   const sections = [...document.querySelectorAll("main section[id]")];
   const navLinks = [...document.querySelectorAll('.nav-menu a[href^="#"]')];
   if ("IntersectionObserver" in window) {

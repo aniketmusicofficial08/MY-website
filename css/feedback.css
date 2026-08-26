@@ -46,7 +46,11 @@
 .feedback-hero__wave { position: absolute; inset: 50% -10% auto; height: 4rem; opacity: .18; background: repeating-linear-gradient(90deg, transparent 0 9px, var(--gold) 10px 11px, transparent 12px 20px); clip-path: polygon(0 45%, 8% 40%, 16% 60%, 24% 25%, 32% 70%, 40% 35%, 48% 56%, 58% 15%, 66% 74%, 74% 37%, 84% 59%, 92% 42%, 100% 48%, 100% 52%, 92% 48%, 84% 65%, 74% 43%, 66% 80%, 58% 21%, 48% 62%, 40% 41%, 32% 76%, 24% 31%, 16% 66%, 8% 46%, 0 51%); }
 
 .feedback-gallery { background: linear-gradient(180deg, #0d0c0a, #0a0907); }
-.feedback-video-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--content-gap, 1.25rem); }
+.feedback-video-grid { display: flex; gap: var(--content-gap, 1.25rem); overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-color: var(--gold) rgba(255,255,255,.06); scrollbar-width: thin; padding: .3rem .1rem 1rem; }
+.feedback-video-card { flex: 0 0 clamp(250px, 28vw, 360px); scroll-snap-align: start; }
+.feedback-rail-controls { display: flex; justify-content: flex-end; gap: .65rem; margin: -1rem 0 1rem; }
+.feedback-rail-controls button { width: 46px; height: 46px; border: 1px solid rgba(242,234,217,.12); border-radius: 50%; color: var(--cream); background: transparent; cursor: pointer; }
+.feedback-rail-controls button:disabled { opacity: .3; cursor: default; }
 
 .feedback-empty {
   position: relative;
@@ -105,7 +109,6 @@
   .feedback-hero__motif { min-height: 15rem; }
   .feedback-hero__motif::before { width: 15rem; height: 15rem; }
   .feedback-hero__motif::after { width: 11rem; height: 11rem; }
-  .feedback-video-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
 
 @media (max-width: 560px) {
@@ -115,7 +118,8 @@
   .feedback-hero__motif::before { width: 12rem; height: 12rem; }
   .feedback-hero__motif::after { width: 8.5rem; height: 8.5rem; }
   .feedback-hero__ring { width: 5rem; height: 5rem; }
-  .feedback-video-grid { grid-template-columns: 1fr; }
+  .feedback-video-card { flex-basis: min(78vw, 300px); }
+  .feedback-rail-controls { display: none; }
   .feedback-empty { min-height: 29rem; padding: 2rem 1.35rem; }
   .feedback-empty__mark { width: 6.5rem; height: 6.5rem; }
   .feedback-modal { padding: .5rem; }

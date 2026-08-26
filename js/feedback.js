@@ -5,14 +5,9 @@
   "use strict";
 
   const feedbackVideos = [
-    // Future entries:
-    // {
-    //   video: "assets/feedback/videos/customer-feedback-01.mp4",
-    //   poster: "assets/feedback/posters/customer-feedback-01.webp",
-    //   customerName: "",
-    //   eventType: "",
-    //   caption: "",
-    // },
+    { video: "assets/feedback/videos/customer-feedback-01.mp4", poster: "assets/feedback/posters/customer-feedback-01.webp" },
+    { video: "assets/feedback/videos/customer-feedback-02.mp4", poster: "assets/feedback/posters/customer-feedback-02.webp" },
+    { video: "assets/feedback/videos/customer-feedback-03.mp4", poster: "assets/feedback/posters/customer-feedback-03.webp" },
   ];
 
   const grid = document.querySelector("[data-feedback-grid]");
@@ -22,6 +17,8 @@
   const closeButton = modal?.querySelector("[data-feedback-close]");
   const modalTitle = modal?.querySelector("[data-feedback-modal-title]");
   const modalCaption = modal?.querySelector("[data-feedback-modal-caption]");
+  const previousButton = document.querySelector("[data-feedback-prev]");
+  const nextButton = document.querySelector("[data-feedback-next]");
   let lastFocused = null;
 
   const escapeHtml = (value) => String(value ?? "").replace(/[&<>"']/g, (character) => ({
@@ -93,4 +90,17 @@
   });
 
   render();
+
+  const updateControls = () => {
+    if (!grid) return;
+    const max = grid.scrollWidth - grid.clientWidth;
+    if (previousButton) previousButton.disabled = grid.scrollLeft <= 2;
+    if (nextButton) nextButton.disabled = grid.scrollLeft >= max - 2;
+  };
+  const move = (direction) => grid?.scrollBy({ left: direction * grid.clientWidth * .82, behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth" });
+  previousButton?.addEventListener("click", () => move(-1));
+  nextButton?.addEventListener("click", () => move(1));
+  grid?.addEventListener("scroll", updateControls, { passive: true });
+  window.addEventListener("resize", updateControls, { passive: true });
+  updateControls();
 })();

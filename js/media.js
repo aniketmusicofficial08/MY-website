@@ -80,25 +80,28 @@
   const lightbox = document.querySelector("[data-lightbox]");
   const lightboxImg = lightbox?.querySelector("[data-lightbox-img]");
   const lightboxCaption = lightbox?.querySelector("[data-lightbox-caption]");
-  const shots = [...document.querySelectorAll("[data-shot]")];
+  const shots = [...document.querySelectorAll("[data-full]")];
+  let activeShots = shots;
   let shotIndex = 0;
 
   function showShot(index) {
-    if (!shots.length || !lightboxImg) return;
-    shotIndex = (index + shots.length) % shots.length;
-    const shot = shots[shotIndex];
+    if (!activeShots.length || !lightboxImg) return;
+    shotIndex = (index + activeShots.length) % activeShots.length;
+    const shot = activeShots[shotIndex];
     lightboxImg.src = shot.dataset.full;
     lightboxImg.alt = shot.querySelector("img")?.alt ?? "";
     if (lightboxCaption) {
       lightboxCaption.textContent =
-        `${shot.dataset.caption ?? ""} — ${shotIndex + 1} of ${shots.length}`;
+        `${shot.dataset.caption ?? ""} — ${shotIndex + 1} of ${activeShots.length}`;
     }
   }
 
-  shots.forEach((shot, index) => {
+  shots.forEach((shot) => {
     shot.addEventListener("click", () => {
       if (!lightbox) return;
-      showShot(index);
+      const group = shot.dataset.galleryGroup;
+      activeShots = group ? shots.filter((item) => item.dataset.galleryGroup === group) : shots;
+      showShot(activeShots.indexOf(shot));
       openModal(lightbox, shot);
     });
   });
@@ -165,4 +168,33 @@
       }, { passive: true });
     });
   }
+
+  /* ------------------------------------------------ performance rail controls */
+
+  document.querySelectorAll(".media-rail-wrap").forEach((wrap) => {
+    const rail = wrap.querySelector("[data-performance-rail]");
+    const railPrev = wrap.querySelector("[data-rail-prev]");
+    const railNext = wrap.querySelector("[data-rail-next]");
+    /* The rail carries inline padding, and `scroll-snap-align: start` parks the first
+       card against that padding edge rather than at scrollLeft 0 — a rail sitting at
+       its true start reports scrollLeft === padding-inline-start (3.2px at the current
+       .2rem). Comparing against a flat 2px therefore left "Previous" permanently
+       enabled on every rail. Measure the real start edge instead of guessing it. */
+    const railStartEdge = () => {
+      const cs = getComputedStyle(rail);
+      return parseFloat(cs.paddingInlineStart || cs.paddingLeft) || 0;
+    };
+    const updateRailControls = () => {
+      if (!rail) return;
+      const max = rail.scrollWidth - rail.clientWidth;
+      if (railPrev) railPrev.disabled = rail.scrollLeft <= railStartEdge() + 2;
+      if (railNext) railNext.disabled = rail.scrollLeft >= max - 2;
+    };
+    const moveRail = (direction) => rail?.scrollBy({ left: direction * rail.clientWidth * .82, behavior: reduceMotion ? "auto" : "smooth" });
+    railPrev?.addEventListener("click", () => moveRail(-1));
+    railNext?.addEventListener("click", () => moveRail(1));
+    rail?.addEventListener("scroll", updateRailControls, { passive: true });
+    window.addEventListener("resize", updateRailControls, { passive: true });
+    updateRailControls();
+  });
 })();

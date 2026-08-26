@@ -27,6 +27,7 @@
   <link rel="stylesheet" href="css/media.css">
   <link rel="stylesheet" href="css/redesign.css">
   <link rel="stylesheet" href="css/identity.css">
+  <link rel="stylesheet" href="css/performance-rail.css">
   <!-- No <link rel=preload> for the hero on purpose. The preload scanner resolves
        imagesizes before layout is settled, so it repeatedly fetched a larger variant
        than the <img> then selected — wasted bytes plus a console warning. The hero
@@ -138,6 +139,7 @@
       <symbol id="i-cake" viewBox="0 0 24 24"><path d="M5 11h14v9H5zM4 15h16M8 8v3M12 8v3M16 8v3M8 5.2h0M12 4.2h0M16 5.2h0"/></symbol>
       <symbol id="i-diamond" viewBox="0 0 24 24"><path d="m12 3 8 9-8 9-8-9zM8 12h8M12 7v10"/></symbol>
       <symbol id="i-burst" viewBox="0 0 24 24"><path d="M12 2v4M12 18v4M2 12h4M18 12h4M5 5l3 3M16 16l3 3M19 5l-3 3M8 16l-3 3"/><circle cx="12" cy="12" r="4"/></symbol>
+      <symbol id="i-dandiya" viewBox="0 0 24 24"><path d="m5 3 14 18M19 3 5 21M3.8 4.2l2.4-2.4M17.8 22.2l2.4-2.4M17.8 1.8l2.4 2.4M3.8 19.8l2.4 2.4"/><path d="m8.1 7.1 2-2M13.9 18.9l2-2M15.9 7.1l-2-2M10.1 18.9l-2-2"/></symbol>
     </defs>
   </svg>
 
@@ -295,7 +297,7 @@
           </div>
           <div class="about__copy" data-reveal>
             <p class="lead">Aniket Patel &amp; Band is a professional live music group known for creating soulful, energetic, and memorable musical experiences across Gujarat.</p>
-            <p>From evergreen romantic songs to Sufi, Ghazal, Bollywood unplugged, peppy numbers, and contemporary favourites, the music is curated to match the mood of every occasion.</p>
+            <p>From evergreen romantic songs to Sufi, Ghazal, Bollywood unplugged, and peppy numbers, the music is curated for the character of every occasion.</p>
             <div class="about__tags" aria-label="Performance qualities">
               <span>Professional Musicianship</span><span>Engaging Stage Presence</span><span>Quality Live Entertainment</span>
             </div>
@@ -368,11 +370,6 @@
             <div class="genre-card__art genre-card__art--burst" aria-hidden="true"><i></i></div>
             <div class="genre-card__body"><p>Rhythm &amp; energy</p><h3>Peppy Numbers</h3></div>
           </article>
-          <article class="genre-card" data-reveal>
-            <div class="genre-card__top"><span class="genre-card__index">09</span><span class="genre-card__symbol" aria-hidden="true"><svg class="icon"><use href="#i-headphones"/></svg></span></div>
-            <div class="genre-card__art genre-card__art--orbit" aria-hidden="true"><i></i></div>
-            <div class="genre-card__body"><p>Today's sound</p><h3>Contemporary Favourites</h3></div>
-          </article>
         </div>
       </div>
     </section>
@@ -396,7 +393,7 @@
       <div class="shell">
         <div class="section-heading section-heading--split" data-reveal>
           <div><p class="eyebrow eyebrow--sym"><svg class="icon" aria-hidden="true"><use href="#i-calendar"/></svg> Every Occasion, Its Own Rhythm</p><h2 id="events-title" class="title-reveal"><span class="title-line"><span>Live Music for Weddings</span></span><span class="title-line"><em>&amp; Events in Ahmedabad.</em></span></h2></div>
-          <p>Professional live music, thoughtfully curated to match the mood of your occasion.</p>
+          <p>Professional live music, thoughtfully curated for your occasion.</p>
         </div>
         <!-- Compact 3 × 3. The old cards were 240px tall around a number and one word;
              the row card is sized to its content instead. -->
@@ -409,34 +406,8 @@
           <article class="event-card" data-reveal><span class="event-icon" aria-hidden="true"><svg class="icon"><use href="#i-home"/></svg></span><div class="event-card__body"><small>06</small><h3>Housewarming Ceremonies</h3></div></article>
           <article class="event-card" data-reveal><span class="event-icon" aria-hidden="true"><svg class="icon"><use href="#i-note"/></svg></span><div class="event-card__body"><small>07</small><h3>Clubs</h3></div></article>
           <article class="event-card" data-reveal><span class="event-icon" aria-hidden="true"><svg class="icon"><use href="#i-diamond"/></svg></span><div class="event-card__body"><small>08</small><h3>Cultural Events</h3></div></article>
-          <article class="event-card" data-reveal><span class="event-icon" aria-hidden="true"><svg class="icon"><use href="#i-burst"/></svg></span><div class="event-card__body"><small>09</small><h3>Special Celebrations</h3></div></article>
-        </div>
-      </div>
-    </section>
-
-    <section class="mood section" aria-labelledby="mood-title">
-      <div class="shell mood__shell">
-        <div class="section-heading" data-reveal><p class="eyebrow eyebrow--sym"><svg class="icon" aria-hidden="true"><use href="#i-wave"/></svg> Set the Tone</p><h2 id="mood-title" class="title-reveal"><span class="title-line"><span>Match the</span></span><span class="title-line"><em>mood.</em></span></h2></div>
-        <div class="mood-player" data-reveal>
-          <div class="mood-player__visual" aria-hidden="true">
-            <div class="mood-player__disc"><span>SOULFUL</span></div>
-            <div class="mood-player__wave"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
-          </div>
-          <div class="mood-player__copy" aria-live="polite">
-            <span class="mood-player__number">01 / 08</span>
-            <h3>Soulful</h3>
-            <p>Melodies chosen for moments that call for feeling, warmth, and connection.</p>
-          </div>
-        </div>
-        <div class="mood-tabs" role="tablist" aria-label="Choose a musical mood">
-          <button class="is-active" type="button" role="tab" aria-selected="true" data-mood="soulful">Soulful</button>
-          <button type="button" role="tab" aria-selected="false" data-mood="romantic">Romantic</button>
-          <button type="button" role="tab" aria-selected="false" data-mood="retro">Retro</button>
-          <button type="button" role="tab" aria-selected="false" data-mood="sufi">Sufi</button>
-          <button type="button" role="tab" aria-selected="false" data-mood="ghazal">Ghazal</button>
-          <button type="button" role="tab" aria-selected="false" data-mood="unplugged">Unplugged</button>
-          <button type="button" role="tab" aria-selected="false" data-mood="energetic">Energetic</button>
-          <button type="button" role="tab" aria-selected="false" data-mood="contemporary">Contemporary</button>
+          <article class="event-card event-card--garba" data-reveal><span class="event-icon" aria-hidden="true"><svg class="icon"><use href="#i-dandiya"/></svg></span><div class="event-card__body"><small>09</small><h3>Garba Night</h3></div></article>
+          <article class="event-card" data-reveal><span class="event-icon" aria-hidden="true"><svg class="icon"><use href="#i-burst"/></svg></span><div class="event-card__body"><small>10</small><h3>Special Celebrations</h3></div></article>
         </div>
       </div>
     </section>
@@ -470,7 +441,7 @@
       </div>
     </section>
 
-    <section class="showreel section" id="live" aria-labelledby="showreel-title">
+    <section class="showreel section" id="legacy-media" aria-labelledby="showreel-title">
       <div class="shell">
         <div class="section-heading section-heading--split" data-reveal>
           <div>
@@ -480,7 +451,11 @@
           <p>Filmed at real performances. Select a clip to play it — nothing loads until you do.</p>
         </div>
 
-        <div class="showreel__grid">
+        <div class="performance-rail__controls" aria-label="Performance rail controls">
+          <button type="button" data-rail-prev aria-label="Previous performance moments">&larr;</button>
+          <button type="button" data-rail-next aria-label="Next performance moments">&rarr;</button>
+        </div>
+        <div class="performance-rail" data-performance-rail tabindex="0" aria-label="Live performance photos and videos">
           <button class="reel reel--feature" type="button" data-reveal
                   data-video="assets/media/videos/performance-01.mp4"
                   data-poster="assets/media/posters/performance-01.webp"
@@ -489,6 +464,10 @@
                  alt="Aniket Patel &amp; Band performing on an outdoor stage in the evening">
             <span class="reel__play" aria-hidden="true"></span>
             <span class="reel__meta"><b>Live on stage</b><i>Performance</i></span>
+          </button>
+
+          <button class="shot performance-card performance-card--photo" type="button" data-shot="4" data-full="assets/media/images/rail/performance-photo-02.webp" data-caption="Aniket Patel performing live with guitar">
+            <img src="assets/media/images/rail/performance-photo-02.webp" width="720" height="960" loading="lazy" decoding="async" alt="Aniket Patel performing live with guitar at a microphone">
           </button>
 
           <button class="reel" type="button" data-reveal
@@ -500,6 +479,17 @@
             <span class="reel__play" aria-hidden="true"></span>
             <span class="reel__meta"><b>With the crowd</b><i>Performance</i></span>
           </button>
+
+          <button class="reel performance-card" type="button" data-video="assets/media/videos/rail/performance-01.mp4" data-poster="assets/media/posters/rail/performance-01.webp" data-label="Live Performance"><img src="assets/media/posters/rail/performance-01.webp" width="405" height="720" loading="lazy" decoding="async" alt="Live performance video highlight"><span class="reel__play" aria-hidden="true"></span><span class="reel__meta"><b>Live Performance</b><i>Video</i></span></button>
+          <button class="shot performance-card performance-card--photo" type="button" data-shot="5" data-full="assets/media/images/rail/performance-photo-01.webp" data-caption="Bhajan Sandhya by Aniket Patel"><img src="assets/media/images/rail/performance-photo-01.webp" width="540" height="720" loading="lazy" decoding="async" alt="Aniket Patel and musicians performing at a Bhajan Sandhya"></button>
+          <button class="reel performance-card" type="button" data-video="assets/media/videos/rail/performance-02.mp4" data-poster="assets/media/posters/rail/performance-02.webp" data-label="Performance Highlight"><img src="assets/media/posters/rail/performance-02.webp" width="405" height="720" loading="lazy" decoding="async" alt="Performance video highlight"><span class="reel__play" aria-hidden="true"></span><span class="reel__meta"><b>Performance Highlight</b><i>Video</i></span></button>
+          <button class="reel performance-card" type="button" data-video="assets/media/videos/rail/performance-03.mp4" data-poster="assets/media/posters/rail/performance-03.webp" data-label="Live Performance"><img src="assets/media/posters/rail/performance-03.webp" width="405" height="720" loading="lazy" decoding="async" alt="Live performance video highlight"><span class="reel__play" aria-hidden="true"></span><span class="reel__meta"><b>Live Performance</b><i>Video</i></span></button>
+          <button class="reel performance-card performance-card--wide" type="button" data-video="assets/media/videos/rail/performance-04.mp4" data-poster="assets/media/posters/rail/performance-04.webp" data-label="Performance Highlight"><img src="assets/media/posters/rail/performance-04.webp" width="720" height="405" loading="lazy" decoding="async" alt="Wide live performance video highlight"><span class="reel__play" aria-hidden="true"></span><span class="reel__meta"><b>Performance Highlight</b><i>Video</i></span></button>
+          <button class="reel performance-card" type="button" data-video="assets/media/videos/rail/performance-05.mp4" data-poster="assets/media/posters/rail/performance-05.webp" data-label="Live Performance"><img src="assets/media/posters/rail/performance-05.webp" width="405" height="720" loading="lazy" decoding="async" alt="Live performance video highlight"><span class="reel__play" aria-hidden="true"></span><span class="reel__meta"><b>Live Performance</b><i>Video</i></span></button>
+          <button class="reel performance-card" type="button" data-video="assets/media/videos/rail/performance-06.mp4" data-poster="assets/media/posters/rail/performance-06.webp" data-label="Performance Highlight"><img src="assets/media/posters/rail/performance-06.webp" width="405" height="720" loading="lazy" decoding="async" alt="Performance video highlight"><span class="reel__play" aria-hidden="true"></span><span class="reel__meta"><b>Performance Highlight</b><i>Video</i></span></button>
+          <button class="reel performance-card" type="button" data-video="assets/media/videos/rail/performance-07.mp4" data-poster="assets/media/posters/rail/performance-07.webp" data-label="Live Performance"><img src="assets/media/posters/rail/performance-07.webp" width="405" height="720" loading="lazy" decoding="async" alt="Live performance video highlight"><span class="reel__play" aria-hidden="true"></span><span class="reel__meta"><b>Live Performance</b><i>Video</i></span></button>
+          <button class="reel performance-card" type="button" data-video="assets/media/videos/rail/performance-08.mp4" data-poster="assets/media/posters/rail/performance-08.webp" data-label="Performance Highlight"><img src="assets/media/posters/rail/performance-08.webp" width="405" height="720" loading="lazy" decoding="async" alt="Performance video highlight"><span class="reel__play" aria-hidden="true"></span><span class="reel__meta"><b>Performance Highlight</b><i>Video</i></span></button>
+          <button class="reel performance-card" type="button" data-video="assets/media/videos/rail/performance-09.mp4" data-poster="assets/media/posters/rail/performance-09.webp" data-label="Live Performance"><img src="assets/media/posters/rail/performance-09.webp" width="405" height="720" loading="lazy" decoding="async" alt="Live performance video highlight"><span class="reel__play" aria-hidden="true"></span><span class="reel__meta"><b>Live Performance</b><i>Video</i></span></button>
 
           <button class="reel" type="button" data-reveal
                   data-video="assets/media/videos/performance-03.mp4"
@@ -573,6 +563,56 @@
                  width="1179" height="676" loading="lazy" decoding="async"
                  alt="An audience dancing in front of the stage during a live performance">
           </button>
+        </div>
+      </div>
+    </section>
+
+    <section class="media-chapter media-chapter--stage section" id="live" aria-labelledby="stage-title">
+      <div class="shell">
+        <div class="section-heading section-heading--split" data-reveal><div><p class="eyebrow eyebrow--sym"><svg class="icon" aria-hidden="true"><use href="#i-mic"/></svg> Stage Performances</p><h2 id="stage-title"><span>Performance</span><br><em>in Motion.</em></h2></div><p>Live stage and audience moments from real performances.</p></div>
+        <div class="media-rail-wrap">
+          <div class="performance-rail__controls" aria-label="Stage performance controls"><button type="button" data-rail-prev aria-label="Previous stage moments">&larr;</button><button type="button" data-rail-next aria-label="Next stage moments">&rarr;</button></div>
+          <div class="performance-rail" data-performance-rail tabindex="0" aria-label="Stage performances">
+            <button class="reel performance-card" type="button" data-video="assets/media/videos/performance-01.mp4" data-poster="assets/media/posters/performance-01.webp" data-label="Live on Stage"><img src="assets/media/posters/performance-01.webp" alt="Performers on an outdoor stage" loading="lazy"><span class="reel__play" aria-hidden="true"></span><span class="reel__meta"><b>Live on Stage</b><i>Performance</i></span></button>
+            <button class="shot performance-card performance-card--wide" type="button" data-gallery-group="stage" data-full="assets/media/images/crowd-live-1179.webp" data-caption="Live audience performance"><img src="assets/media/images/crowd-live-768.webp" alt="Live audience in front of the performers" loading="lazy"></button>
+            <button class="reel performance-card" type="button" data-video="assets/media/videos/performance-02.mp4" data-poster="assets/media/posters/performance-02.webp" data-label="On Stage"><img src="assets/media/posters/performance-02.webp" alt="View from the stage toward a live audience" loading="lazy"><span class="reel__play" aria-hidden="true"></span><span class="reel__meta"><b>On Stage</b><i>Performance</i></span></button>
+            <button class="reel performance-card" type="button" data-video="assets/media/videos/rail/performance-01.mp4" data-poster="assets/media/posters/rail/performance-01.webp" data-label="Live Performance"><img src="assets/media/posters/rail/performance-01.webp" alt="Live performance with an audience" loading="lazy"><span class="reel__play" aria-hidden="true"></span><span class="reel__meta"><b>Live Performance</b><i>Stage</i></span></button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="media-chapter media-chapter--solo section" aria-labelledby="solo-title">
+      <div class="shell">
+        <div class="section-heading section-heading--split" data-reveal><div><p class="eyebrow eyebrow--sym"><svg class="icon" aria-hidden="true"><use href="#i-wave"/></svg> Solo Performance</p><h2 id="solo-title"><span>Solo</span><br><em>Performances.</em></h2></div><p>Close performance moments centred on Aniket Patel.</p></div>
+        <div class="media-rail-wrap">
+          <div class="performance-rail__controls" aria-label="Solo performance controls"><button type="button" data-rail-prev aria-label="Previous solo moments">&larr;</button><button type="button" data-rail-next aria-label="Next solo moments">&rarr;</button></div>
+          <div class="performance-rail performance-rail--solo" data-performance-rail tabindex="0" aria-label="Solo performances">
+            <button class="shot performance-card" type="button" data-gallery-group="solo" data-full="assets/media/images/aniket-hero-1600.webp" data-caption="Aniket Patel performing solo"><img src="assets/media/images/aniket-hero-768.webp" alt="Aniket Patel performing with guitar and microphone" loading="lazy"></button>
+            <button class="reel performance-card" type="button" data-video="assets/media/videos/rail/performance-05.mp4" data-poster="assets/media/posters/rail/performance-05.webp" data-label="Solo Performance"><img src="assets/media/posters/rail/performance-05.webp" alt="Aniket Patel singing and playing guitar" loading="lazy"><span class="reel__play" aria-hidden="true"></span><span class="reel__meta"><b>Solo Performance</b><i>Performance</i></span></button>
+            <button class="shot performance-card" type="button" data-gallery-group="solo" data-full="assets/media/images/rail/performance-photo-02.webp" data-caption="Aniket Patel performing with guitar"><img src="assets/media/images/rail/performance-photo-02.webp" alt="Aniket Patel seated with guitar at a microphone" loading="lazy"></button>
+            <button class="reel performance-card" type="button" data-video="assets/media/videos/rail/performance-07.mp4" data-poster="assets/media/posters/rail/performance-07.webp" data-label="Solo Performance"><img src="assets/media/posters/rail/performance-07.webp" alt="Aniket Patel performing on stage with guitar" loading="lazy"><span class="reel__play" aria-hidden="true"></span><span class="reel__meta"><b>Solo Performance</b><i>On Stage</i></span></button>
+            <button class="shot performance-card" type="button" data-gallery-group="solo" data-full="assets/media/images/aniket-portrait-895.webp" data-caption="Aniket Patel at the microphone"><img src="assets/media/images/aniket-portrait-768.webp" alt="Aniket Patel singing at a microphone" loading="lazy"></button>
+            <button class="reel performance-card" type="button" data-video="assets/media/videos/performance-04.mp4" data-poster="assets/media/posters/performance-04.webp" data-label="Solo Performance"><img src="assets/media/posters/performance-04.webp" alt="Close solo vocal performance" loading="lazy"><span class="reel__play" aria-hidden="true"></span><span class="reel__meta"><b>Solo Performance</b><i>Performance</i></span></button>
+            <button class="reel performance-card performance-card--wide" type="button" data-video="assets/media/videos/rail/performance-04.mp4" data-poster="assets/media/posters/rail/performance-04.webp" data-label="Solo Performance"><img src="assets/media/posters/rail/performance-04.webp" alt="Aniket Patel performing for an audience" loading="lazy"><span class="reel__play" aria-hidden="true"></span><span class="reel__meta"><b>Solo Performance</b><i>Live</i></span></button>
+            <button class="reel performance-card" type="button" data-video="assets/media/videos/rail/performance-08.mp4" data-poster="assets/media/posters/rail/performance-08.webp" data-label="Solo Performance"><img src="assets/media/posters/rail/performance-08.webp" alt="Aniket Patel singing and playing guitar" loading="lazy"><span class="reel__play" aria-hidden="true"></span><span class="reel__meta"><b>Solo Performance</b><i>On Stage</i></span></button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="media-chapter media-chapter--group section" aria-labelledby="group-title">
+      <div class="shell">
+        <div class="section-heading section-heading--split" data-reveal><div><p class="eyebrow eyebrow--sym"><svg class="icon" aria-hidden="true"><use href="#i-share"/></svg> Band &amp; Group Moments</p><h2 id="group-title"><span>Aniket Patel</span><br><em>&amp; Band.</em></h2></div><p>Musicians and performers together in real performance moments.</p></div>
+        <div class="media-rail-wrap">
+          <div class="performance-rail__controls" aria-label="Band and group controls"><button type="button" data-rail-prev aria-label="Previous group moments">&larr;</button><button type="button" data-rail-next aria-label="Next group moments">&rarr;</button></div>
+          <div class="performance-rail performance-rail--group" data-performance-rail tabindex="0" aria-label="Band and group moments">
+            <button class="shot performance-card performance-card--wide" type="button" data-gallery-group="group" data-full="assets/media/images/band-live-1920.webp" data-caption="Aniket Patel and musicians together on stage"><img src="assets/media/images/band-live-1200.webp" alt="Aniket Patel and musicians together on stage" loading="lazy"></button>
+            <button class="reel performance-card" type="button" data-video="assets/media/videos/performance-03.mp4" data-poster="assets/media/posters/performance-03.webp" data-label="Together on Stage"><img src="assets/media/posters/performance-03.webp" alt="Performers together at an indoor event" loading="lazy"><span class="reel__play" aria-hidden="true"></span><span class="reel__meta"><b>Together on Stage</b><i>Performance</i></span></button>
+            <button class="shot performance-card performance-card--wide" type="button" data-gallery-group="group" data-full="assets/media/images/rail/performance-photo-01.webp" data-caption="Group performance moment"><img src="assets/media/images/rail/performance-photo-01.webp" alt="Musicians performing together on stage" loading="lazy"></button>
+            <button class="reel performance-card" type="button" data-video="assets/media/videos/rail/performance-02.mp4" data-poster="assets/media/posters/rail/performance-02.webp" data-label="Performance Moment"><img src="assets/media/posters/rail/performance-02.webp" alt="Performers together at microphones" loading="lazy"><span class="reel__play" aria-hidden="true"></span><span class="reel__meta"><b>Performance Moment</b><i>Together</i></span></button>
+            <button class="reel performance-card" type="button" data-video="assets/media/videos/rail/performance-03.mp4" data-poster="assets/media/posters/rail/performance-03.webp" data-label="Performance Moment"><img src="assets/media/posters/rail/performance-03.webp" alt="Musicians performing together" loading="lazy"><span class="reel__play" aria-hidden="true"></span><span class="reel__meta"><b>Performance Moment</b><i>Together</i></span></button>
+          </div>
         </div>
       </div>
     </section>
@@ -660,11 +700,11 @@
         <form class="enquiry-form" data-enquiry-form data-reveal novalidate>
           <p class="form-heading"><svg class="icon" aria-hidden="true"><use href="#i-ticket"/></svg> Booking Enquiry</p>
           <div class="form-row">
-            <label class="field"><span class="field__label">Name</span><input type="text" name="name" autocomplete="name" required placeholder="Your name"></label>
-            <label class="field"><span class="field__label">Phone</span><input type="tel" name="phone" autocomplete="tel" required placeholder="Your phone number"></label>
+            <label class="field"><span class="field__label">Name</span><input type="text" name="name" autocomplete="name" required maxlength="120" placeholder="Your name"></label>
+            <label class="field"><span class="field__label">Phone</span><input type="tel" name="phone" autocomplete="tel" required maxlength="32" placeholder="Your phone number"></label>
           </div>
           <div class="form-row">
-            <label class="field"><span class="field__label">Email</span><input type="email" name="email" autocomplete="email" required placeholder="your@email.com"></label>
+            <label class="field"><span class="field__label">Email</span><input type="email" name="email" autocomplete="email" required maxlength="254" placeholder="your@email.com"></label>
             <div class="field field--select">
               <label class="field__label" id="event-type-label" for="event-type-button">Event Type</label>
               <div class="custom-select" data-custom-select>
@@ -682,6 +722,7 @@
                   <li role="option" data-value="Housewarming Ceremonies" aria-selected="false">Housewarming Ceremonies</li>
                   <li role="option" data-value="Clubs" aria-selected="false">Clubs</li>
                   <li role="option" data-value="Cultural Events" aria-selected="false">Cultural Events</li>
+                  <li role="option" data-value="Garba Night" aria-selected="false">Garba Night</li>
                   <li role="option" data-value="Special Celebrations" aria-selected="false">Special Celebrations</li>
                 </ul>
                 <input type="hidden" name="eventType" value="" data-event-value>
@@ -712,9 +753,9 @@
               </div>
               <input type="hidden" name="eventDate" value="" data-date-value>
             </div>
-            <label class="field"><span class="field__label">Location</span><input type="text" name="location" required placeholder="Event location"></label>
+            <label class="field"><span class="field__label">Location</span><input type="text" name="location" required maxlength="200" placeholder="Event location"></label>
           </div>
-          <label class="field"><span class="field__label">Message</span><textarea name="message" rows="4" required placeholder="Tell us about your celebration"></textarea></label>
+          <label class="field"><span class="field__label">Message</span><textarea name="message" rows="4" required maxlength="2000" placeholder="Tell us about your celebration"></textarea></label>
           <div class="hp-field" aria-hidden="true"><label>Company<input type="text" name="company" tabindex="-1" autocomplete="off"></label></div>
           <button class="button button--gold" type="submit">Send Enquiry <span aria-hidden="true">↗</span></button>
           <p class="form-status" data-form-status role="status" hidden></p>
@@ -811,7 +852,7 @@
         <a href="#events"><svg class="icon" aria-hidden="true"><use href="#i-calendar"/></svg> Events</a>
         <a href="ahmedabad-live-singer-band.html"><svg class="icon" aria-hidden="true"><use href="#i-location"/></svg> Ahmedabad Live Music</a>
         <a href="#live"><svg class="icon" aria-hidden="true"><use href="#i-mic"/></svg> Live</a>
-        <a href="#gallery"><svg class="icon" aria-hidden="true"><use href="#i-gallery"/></svg> Gallery</a>
+        <a href="#live"><svg class="icon" aria-hidden="true"><use href="#i-gallery"/></svg> Performance Media</a>
         <a href="feedback.html"><svg class="icon" aria-hidden="true"><use href="#i-star"/></svg> Feedback</a>
       </nav>
 

@@ -16,7 +16,7 @@ export const MONTHS = ["January", "February", "March", "April", "May", "June",
   "July", "August", "September", "October", "November", "December"];
 
 export const EVENT_TYPES = ["Weddings", "Corporate Events", "Private Parties", "Birthdays",
-  "Anniversaries", "Housewarming Ceremonies", "Clubs", "Cultural Events", "Special Celebrations"];
+  "Anniversaries", "Housewarming Ceremonies", "Clubs", "Cultural Events", "Garba Night", "Special Celebrations"];
 
 export const esc = (value) =>
   String(value ?? "").replace(/[&<>"']/g, (c) =>
