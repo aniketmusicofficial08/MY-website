@@ -1,37 +1,11 @@
 (() => {
   "use strict";
 
-  const body = document.body;
-  const header = document.querySelector("[data-header]");
-  const navToggle = document.querySelector(".nav-toggle");
-  const navMenu = document.querySelector(".nav-menu");
   const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-  const finePointer = window.matchMedia("(hover: hover) and (pointer: fine)").matches;
+  const isFinePointer = window.matchMedia("(hover: hover) and (pointer: fine)").matches;
 
-  const setMenu = (open) => {
-    navToggle?.setAttribute("aria-expanded", String(open));
-    navToggle?.setAttribute("aria-label", open ? "Close navigation menu" : "Open navigation menu");
-    navMenu?.classList.toggle("is-open", open);
-    body.classList.toggle("menu-open", open);
-  };
-
-  navToggle?.addEventListener("click", () => setMenu(navToggle.getAttribute("aria-expanded") !== "true"));
-  navMenu?.querySelectorAll("a").forEach((link) => link.addEventListener("click", () => setMenu(false)));
-  document.addEventListener("keydown", (event) => {
-    if (event.key === "Escape") setMenu(false);
-  });
-
-  const updateHeader = () => header?.classList.toggle("is-scrolled", window.scrollY > 32);
-  updateHeader();
-  window.addEventListener("scroll", updateHeader, { passive: true });
-
-  window.addEventListener("load", () => {
-    window.setTimeout(() => document.querySelector(".preloader")?.classList.add("is-hidden"), reduceMotion ? 0 : 500);
-  });
-
+  /* ------------------------------------------------------------- 1. Reveal Animations */
   const revealItems = document.querySelectorAll("[data-reveal]");
-  // Opt in to the hidden start state only now that scripting is confirmed working.
-  // Without this class the CSS leaves all content visible.
   document.documentElement.classList.add("js-reveal");
 
   if (reduceMotion || !("IntersectionObserver" in window)) {
@@ -47,16 +21,13 @@
     }, { threshold: 0.12 });
     revealItems.forEach((item) => revealObserver.observe(item));
 
-    // Failsafe: reveal animations are an enhancement, never a precondition for
-    // reading the page. If the observer never fires — throttled tab, zero-height
-    // ancestor, stalled compositor — force the finished state and drop the
-    // transitions so it applies instantly rather than animating from nothing.
     window.setTimeout(() => {
       revealItems.forEach((item) => item.classList.add("is-visible"));
       document.documentElement.classList.add("reveal-done");
     }, 3000);
   }
 
+  /* ------------------------------------------------------------- 2. Animated Stats Counters */
   const counters = document.querySelectorAll("[data-counter]");
   const animateCounter = (element) => {
     const target = Number(element.dataset.counter);
@@ -64,7 +35,7 @@
       element.textContent = String(target);
       return;
     }
-    const duration = 1500;
+    const duration = 1600;
     const start = performance.now();
     const tick = (now) => {
       const progress = Math.min((now - start) / duration, 1);
@@ -82,12 +53,13 @@
         animateCounter(entry.target);
         observer.unobserve(entry.target);
       });
-    }, { threshold: 0.7 });
+    }, { threshold: 0.6 });
     counters.forEach((counter) => counterObserver.observe(counter));
   } else {
     counters.forEach(animateCounter);
   }
 
+  /* ------------------------------------------------------------- 3. Navigation Spy */
   const sections = [...document.querySelectorAll("main section[id]")];
   const navLinks = [...document.querySelectorAll('.nav-menu a[href^="#"]')];
   if ("IntersectionObserver" in window) {
@@ -101,6 +73,7 @@
     sections.forEach((section) => sectionObserver.observe(section));
   }
 
+  /* ------------------------------------------------------------- 4. Custom Select (Event Occasion) */
   const customSelect = document.querySelector("[data-custom-select]");
   const selectField = customSelect?.closest(".field");
   const selectTrigger = customSelect?.querySelector(".custom-select__trigger");
@@ -142,6 +115,8 @@
     selectTrigger.removeAttribute("aria-invalid");
     setSelectOpen(false);
     selectTrigger.focus();
+    selectValue.dispatchEvent(new Event("input", { bubbles: true }));
+    selectValue.dispatchEvent(new Event("change", { bubbles: true }));
   };
 
   selectTrigger?.addEventListener("click", () => {
@@ -187,43 +162,151 @@
     if (customSelect && !customSelect.contains(event.target)) setSelectOpen(false);
   });
 
-  // Enquiry submission lives in js/booking.js, which posts to the Supabase Edge Function.
-  // This file owns only the presentation layer of the form (the custom event-type select).
+  /* ------------------------------------------------------------- 5. Acoustic Moodboard Switcher (Act 03) */
+  const moodboard = document.querySelector("[data-moodboard]");
+  if (moodboard) {
+    const moodTabs = [...moodboard.querySelectorAll('[role="tab"]')];
+    const moodPanels = [...moodboard.querySelectorAll('[role="tabpanel"]')];
 
-  const year = document.querySelector("[data-year]");
-  if (year) year.textContent = String(new Date().getFullYear());
-
-  if (finePointer && !reduceMotion) {
-    const cursor = document.querySelector(".custom-cursor");
-    let cursorFrame = 0;
-    let pointerX = -100;
-    let pointerY = -100;
-    const drawCursor = () => {
-      cursorFrame = 0;
-      if (!cursor) return;
-      cursor.style.left = `${pointerX}px`;
-      cursor.style.top = `${pointerY}px`;
+    const switchMood = (tab) => {
+      moodTabs.forEach((item) => {
+        const isSelected = item === tab;
+        item.setAttribute("aria-selected", String(isSelected));
+        item.tabIndex = isSelected ? 0 : -1;
+      });
+      moodPanels.forEach((panel) => {
+        const isMatching = panel.id === tab.getAttribute("aria-controls");
+        panel.hidden = !isMatching;
+        panel.classList.toggle("is-active", isMatching);
+      });
     };
-    document.addEventListener("pointermove", (event) => {
-      pointerX = event.clientX;
-      pointerY = event.clientY;
-      cursor?.classList.add("is-visible");
-      if (!cursorFrame) cursorFrame = requestAnimationFrame(drawCursor);
-    }, { passive: true });
-    document.documentElement.addEventListener("mouseleave", () => cursor?.classList.remove("is-visible"));
 
-    const interactiveItems = document.querySelectorAll("a, button, input, textarea, .genre-card, .event-card, .social-card, .legend-list span");
-    interactiveItems.forEach((item) => {
-      item.addEventListener("mouseenter", () => cursor?.classList.add("is-active"));
-      item.addEventListener("mouseleave", () => cursor?.classList.remove("is-active"));
-    });
-
-    document.querySelectorAll(".genre-card, .event-card, .social-card").forEach((surface) => {
-      surface.addEventListener("pointermove", (event) => {
-        const bounds = surface.getBoundingClientRect();
-        surface.style.setProperty("--mouse-x", `${event.clientX - bounds.left}px`);
-        surface.style.setProperty("--mouse-y", `${event.clientY - bounds.top}px`);
-      }, { passive: true });
+    moodTabs.forEach((tab, index) => {
+      tab.addEventListener("click", () => switchMood(tab));
+      tab.addEventListener("keydown", (event) => {
+        if (!["ArrowLeft", "ArrowRight", "ArrowUp", "ArrowDown", "Home", "End"].includes(event.key)) return;
+        event.preventDefault();
+        const nextIndex = event.key === "Home" ? 0
+          : event.key === "End" ? moodTabs.length - 1
+          : (index + (["ArrowRight", "ArrowDown"].includes(event.key) ? 1 : -1) + moodTabs.length) % moodTabs.length;
+        switchMood(moodTabs[nextIndex]);
+        moodTabs[nextIndex].focus();
+      });
     });
   }
+
+  /* ------------------------------------------------------------- 6. Story Chapters Sticky Sync (Act 06) */
+  const storyCards = [...document.querySelectorAll("[data-story-target]")];
+  const storyImages = [...document.querySelectorAll("[data-story-img]")];
+
+  if (storyCards.length && storyImages.length && "IntersectionObserver" in window) {
+    const storyObserver = new IntersectionObserver((entries) => {
+      entries.forEach((entry) => {
+        if (entry.isIntersecting && entry.intersectionRatio >= 0.4) {
+          const targetId = entry.target.dataset.storyTarget;
+          storyCards.forEach((c) => c.classList.toggle("is-active", c === entry.target));
+          storyImages.forEach((img) => img.classList.toggle("is-active", img.dataset.storyImg === targetId));
+        }
+      });
+    }, { rootMargin: "-20% 0px -40%", threshold: [0.4] });
+
+    storyCards.forEach((card) => storyObserver.observe(card));
+  }
+
+  /* ------------------------------------------------------------- 7. Waveform Scroll Progress Line */
+  const waveformBars = [...document.querySelectorAll(".waveform-bar")];
+  if (waveformBars.length) {
+    const updateWaveform = () => {
+      const scrollY = window.scrollY;
+      const maxScroll = document.documentElement.scrollHeight - window.innerHeight;
+      if (maxScroll <= 0) return;
+      const ratio = scrollY / maxScroll;
+      const activeCount = Math.ceil(ratio * waveformBars.length);
+      waveformBars.forEach((bar, idx) => {
+        bar.classList.toggle("is-active", idx < activeCount);
+      });
+    };
+    window.addEventListener("scroll", updateWaveform, { passive: true });
+    updateWaveform();
+  }
+
+  /* ------------------------------------------------------------- 8. Custom Cursor (Desktop Fine Pointer) */
+  const cursor = document.querySelector("[data-cursor]");
+  if (cursor && isFinePointer && !reduceMotion) {
+    let mouseX = -100;
+    let mouseY = -100;
+    let currentX = -100;
+    let currentY = -100;
+
+    window.addEventListener("pointermove", (event) => {
+      mouseX = event.clientX;
+      mouseY = event.clientY;
+    }, { passive: true });
+
+    const renderCursor = () => {
+      currentX += (mouseX - currentX) * 0.2;
+      currentY += (mouseY - currentY) * 0.2;
+      cursor.style.transform = `translate(${currentX}px, ${currentY}px)`;
+      requestAnimationFrame(renderCursor);
+    };
+    requestAnimationFrame(renderCursor);
+
+    // Contextual cursor states
+    document.querySelectorAll("a, button, [role='button']").forEach((el) => {
+      el.addEventListener("pointerenter", () => cursor.classList.add("is-hover"));
+      el.addEventListener("pointerleave", () => cursor.classList.remove("is-hover"));
+    });
+
+    document.querySelectorAll("[data-video], .reel-card").forEach((el) => {
+      el.addEventListener("pointerenter", () => {
+        cursor.classList.add("is-media");
+        cursor.textContent = "PLAY";
+      });
+      el.addEventListener("pointerleave", () => {
+        cursor.classList.remove("is-media");
+        cursor.textContent = "";
+      });
+    });
+
+    document.querySelectorAll("[data-full]").forEach((el) => {
+      el.addEventListener("pointerenter", () => {
+        cursor.classList.add("is-media");
+        cursor.textContent = "VIEW";
+      });
+      el.addEventListener("pointerleave", () => {
+        cursor.classList.remove("is-media");
+        cursor.textContent = "";
+      });
+    });
+  }
+
+  /* ------------------------------------------------------------- 9. Magnetic CTA Buttons */
+  if (isFinePointer && !reduceMotion) {
+    document.querySelectorAll(".btn-magnetic").forEach((btn) => {
+      btn.addEventListener("mousemove", (event) => {
+        const rect = btn.getBoundingClientRect();
+        const x = event.clientX - (rect.left + rect.width / 2);
+        const y = event.clientY - (rect.top + rect.height / 2);
+        btn.style.transform = `translate(${x * 0.18}px, ${y * 0.18}px)`;
+      });
+      btn.addEventListener("mouseleave", () => {
+        btn.style.transform = "none";
+      });
+    });
+  }
+
+  /* ------------------------------------------------------------- 10. Mobile Sticky Booking Pill */
+  const mobilePill = document.querySelector("[data-mobile-pill]");
+  const connectSection = document.querySelector("#connect");
+  if (mobilePill && connectSection && "IntersectionObserver" in window) {
+    const pillObserver = new IntersectionObserver(([entry]) => {
+      mobilePill.classList.toggle("is-hidden", entry.isIntersecting);
+    }, { rootMargin: "0px", threshold: 0.05 });
+    pillObserver.observe(connectSection);
+  }
+
+  /* ------------------------------------------------------------- 11. Year Updater */
+  const yearEl = document.querySelector("[data-year]");
+  if (yearEl) yearEl.textContent = String(new Date().getFullYear());
+
 })();

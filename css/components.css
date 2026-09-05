@@ -1,0 +1,461 @@
+/* Component Library — Aniket Patel & Band
+ * Version: 2026.1
+ */
+
+/* ------------------------------------------------------------- 1. Buttons */
+.button {
+  min-height: 48px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  padding: 13px 26px;
+  border: 1px solid currentColor;
+  background: transparent;
+  color: inherit;
+  font-family: var(--condensed);
+  font-size: 0.94rem;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  text-decoration: none;
+  text-transform: uppercase;
+  cursor: pointer;
+  position: relative;
+  overflow: hidden;
+  transition: transform var(--dur-fast) var(--ease-sharp),
+              background var(--dur-fast),
+              color var(--dur-fast),
+              border-color var(--dur-fast),
+              box-shadow var(--dur-fast);
+}
+
+.button:hover {
+  transform: translateY(-3px);
+}
+
+.button:active {
+  transform: translateY(-1px);
+}
+
+.button--amber {
+  border-color: var(--accent-amber);
+  background: var(--accent-amber);
+  color: var(--bg-stage-black);
+  box-shadow: 0 4px 20px var(--accent-amber-glow);
+}
+
+.button--amber:hover {
+  background: var(--accent-amber-hover);
+  border-color: var(--accent-amber-hover);
+  box-shadow: 0 8px 30px rgba(217, 145, 59, 0.45);
+}
+
+.button--outline {
+  border-color: var(--accent-gold);
+  background: transparent;
+  color: var(--text-primary);
+}
+
+.button--outline:hover {
+  background: var(--accent-gold);
+  color: var(--bg-stage-black);
+}
+
+.button--paper {
+  border-color: var(--bg-editorial-ivory);
+  background: var(--bg-editorial-ivory);
+  color: var(--text-dark);
+}
+
+.button--paper:hover {
+  background: #ffffff;
+  color: var(--text-dark);
+}
+
+.button--ink {
+  border-color: var(--text-dark);
+  background: var(--text-dark);
+  color: var(--text-primary);
+}
+
+.button--ink:hover {
+  background: var(--accent-burgundy);
+  border-color: var(--accent-burgundy);
+}
+
+/* Magnetic Button Wrapper on Pointer Devices */
+@media (hover: hover) and (pointer: fine) {
+  .btn-magnetic {
+    display: inline-block;
+    will-change: transform;
+    transition: transform 0.2s cubic-bezier(0.25, 1, 0.5, 1);
+  }
+}
+
+/* --------------------------------------------------- 2. Media Cards & Play Triggers */
+.media-button {
+  position: relative;
+  overflow: hidden;
+  padding: 0;
+  border: 1px solid var(--line-hairline-dark);
+  background: var(--bg-stage-charcoal);
+  color: var(--text-primary);
+  cursor: pointer;
+  text-align: left;
+  display: block;
+  width: 100%;
+}
+
+.media-button img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.65s var(--ease-luxury), filter 0.65s var(--ease-luxury);
+}
+
+.media-button:hover img {
+  transform: scale(1.04);
+  filter: contrast(1.05) brightness(1.04);
+}
+
+.media-button__meta {
+  position: absolute;
+  inset: auto 0 0;
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  gap: 16px;
+  padding: 60px 22px 20px;
+  background: linear-gradient(transparent 0%, rgba(8, 8, 8, 0.88) 70%, rgba(8, 8, 8, 0.98) 100%);
+  z-index: 2;
+}
+
+.media-button__meta strong {
+  font-family: var(--display);
+  font-size: 1.4rem;
+  font-weight: 500;
+  line-height: 1.1;
+  display: block;
+}
+
+.media-button__meta small {
+  font-family: var(--condensed);
+  font-size: var(--type-caps);
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--accent-gold);
+  display: block;
+  margin-top: 4px;
+}
+
+.play-mark {
+  width: 54px;
+  aspect-ratio: 1;
+  display: inline-grid;
+  place-items: center;
+  border-radius: 50%;
+  background: var(--accent-amber);
+  color: var(--bg-stage-black);
+  font-size: 1.1rem;
+  flex: none;
+  box-shadow: 0 4px 20px var(--accent-amber-glow);
+  transition: transform var(--dur-fast) var(--ease-sharp), background var(--dur-fast);
+}
+
+.media-button:hover .play-mark {
+  transform: scale(1.1);
+  background: #ffffff;
+}
+
+/* ------------------------------------------------ 3. Theatre-Mode Video & Lightbox Modals */
+.media-modal {
+  position: fixed;
+  z-index: 300;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  padding: 32px;
+  background: rgba(4, 4, 4, 0.94);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+}
+
+.media-modal__inner {
+  position: relative;
+  width: min(100%, 1120px);
+  max-height: calc(100vh - 64px);
+  display: grid;
+  place-items: center;
+}
+
+.media-modal video,
+.media-modal img {
+  max-width: 100%;
+  max-height: calc(100vh - 140px);
+  background: #000;
+  object-fit: contain;
+  border: 1px solid var(--line-hairline-dark);
+  box-shadow: 0 30px 80px rgba(0, 0, 0, 0.85);
+}
+
+.media-modal__close {
+  position: absolute;
+  z-index: 10;
+  top: -48px;
+  right: 0;
+  width: 44px;
+  height: 44px;
+  border: 1px solid var(--line-hairline-dark);
+  background: var(--bg-stage-charcoal);
+  color: var(--text-primary);
+  cursor: pointer;
+  font-size: 1.8rem;
+  display: grid;
+  place-items: center;
+  line-height: 1;
+  transition: background var(--dur-fast), color var(--dur-fast), border-color var(--dur-fast);
+}
+
+.media-modal__close:hover {
+  background: var(--accent-amber);
+  border-color: var(--accent-amber);
+  color: var(--bg-stage-black);
+}
+
+.media-modal__caption {
+  margin-top: 16px;
+  color: var(--text-secondary);
+  font-family: var(--sans);
+  font-size: 0.92rem;
+  text-align: center;
+}
+
+.media-modal__nav {
+  position: absolute;
+  z-index: 10;
+  top: 50%;
+  width: 52px;
+  height: 68px;
+  border: 1px solid var(--line-hairline-dark);
+  background: rgba(18, 18, 18, 0.85);
+  color: var(--text-primary);
+  cursor: pointer;
+  font-size: 2rem;
+  transform: translateY(-50%);
+  display: grid;
+  place-items: center;
+  transition: background var(--dur-fast), color var(--dur-fast);
+}
+
+.media-modal__nav:hover {
+  background: var(--accent-amber);
+  color: var(--bg-stage-black);
+}
+
+.media-modal__nav--prev {
+  left: -26px;
+}
+
+.media-modal__nav--next {
+  right: -26px;
+}
+
+/* ------------------------------------------------ 4. Performance Archive Filmstrip Rail */
+.archive-strip {
+  display: grid;
+  grid-auto-flow: column;
+  grid-auto-columns: minmax(280px, 34vw);
+  gap: 20px;
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  scrollbar-width: thin;
+  scrollbar-color: var(--accent-gold) var(--bg-stage-charcoal);
+  overscroll-behavior-inline: contain;
+  padding-bottom: 12px;
+}
+
+.archive-strip > * {
+  scroll-snap-align: start;
+}
+
+.archive-controls {
+  display: flex;
+  justify-content: flex-end;
+  align-items: center;
+  gap: 12px;
+  margin: 0 0 24px;
+}
+
+.archive-controls button {
+  width: 52px;
+  height: 52px;
+  border: 1px solid var(--line-hairline-dark);
+  background: var(--bg-stage-charcoal);
+  color: var(--text-primary);
+  cursor: pointer;
+  font-size: 1.3rem;
+  display: grid;
+  place-items: center;
+  transition: background var(--dur-fast), border-color var(--dur-fast), color var(--dur-fast);
+}
+
+.archive-controls button:hover {
+  background: var(--accent-amber);
+  border-color: var(--accent-amber);
+  color: var(--bg-stage-black);
+}
+
+/* ------------------------------------------------ 5. Audio Waveform Progress Indicator */
+.waveform-progress {
+  position: fixed;
+  right: 18px;
+  top: 50%;
+  transform: translateY(-50%);
+  z-index: 90;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+  padding: 10px 6px;
+  background: rgba(8, 8, 8, 0.6);
+  border: 1px solid var(--line-hairline-dark);
+  border-radius: 20px;
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  pointer-events: none;
+}
+
+.waveform-bar {
+  width: 14px;
+  height: 2px;
+  background: var(--line-hairline-dark);
+  border-radius: 2px;
+  transition: width 0.25s var(--ease-sharp), background 0.25s var(--ease-sharp);
+}
+
+.waveform-bar.is-active {
+  width: 22px;
+  background: var(--accent-amber);
+  box-shadow: 0 0 8px var(--accent-amber-glow);
+}
+
+/* ------------------------------------------------ 6. Custom Cursor (Desktop Only) */
+.custom-cursor {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 32px;
+  height: 32px;
+  border: 1.5px solid var(--accent-amber);
+  border-radius: 50%;
+  pointer-events: none;
+  z-index: 999;
+  transform: translate(-50%, -50%);
+  transition: width 0.25s var(--ease-luxury),
+              height 0.25s var(--ease-luxury),
+              background 0.25s var(--ease-luxury),
+              border-color 0.25s var(--ease-luxury);
+  display: grid;
+  place-items: center;
+  font-family: var(--condensed);
+  font-size: 0.65rem;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  color: transparent;
+}
+
+.custom-cursor.is-hover {
+  width: 58px;
+  height: 58px;
+  background: rgba(217, 145, 59, 0.2);
+  backdrop-filter: blur(4px);
+}
+
+.custom-cursor.is-media {
+  width: 68px;
+  height: 68px;
+  background: var(--accent-amber);
+  border-color: var(--accent-amber);
+  color: var(--bg-stage-black);
+}
+
+@media (hover: none) or (pointer: coarse) {
+  .custom-cursor,
+  .waveform-progress {
+    display: none !important;
+  }
+}
+
+/* ------------------------------------------------ 7. Mobile Sticky Booking Pill */
+.mobile-booking-pill {
+  display: none;
+}
+
+@media (max-width: 840px) {
+  .mobile-booking-pill {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    position: fixed;
+    bottom: 20px;
+    left: 50%;
+    transform: translateX(-50%);
+    z-index: 95;
+    padding: 13px 26px;
+    background: var(--accent-amber);
+    color: var(--bg-stage-black);
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    border-radius: 9999px;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.7), 0 0 15px var(--accent-amber-glow);
+    font-family: var(--condensed);
+    font-size: 0.92rem;
+    font-weight: 600;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    text-decoration: none;
+    transition: opacity var(--dur-fast), transform var(--dur-fast);
+  }
+
+  .mobile-booking-pill.is-hidden {
+    opacity: 0;
+    pointer-events: none;
+    transform: translate(-50%, 20px);
+  }
+
+  /* The pill is fixed 20px from the bottom and 52px tall, so at the end of the page
+     it sat on top of the "Back to top" link and ate clicks along its left edge.
+     Reserve the strip it occupies. */
+  .footer__bottom {
+    padding-bottom: 96px;
+  }
+
+  .archive-strip {
+    grid-auto-columns: 82vw;
+  }
+
+  .media-modal {
+    padding: 16px;
+  }
+
+  .media-modal__close {
+    top: -40px;
+  }
+
+  .media-modal__nav {
+    top: auto;
+    bottom: -56px;
+    transform: none;
+    width: 44px;
+    height: 44px;
+    font-size: 1.4rem;
+  }
+
+  .media-modal__nav--prev {
+    left: 20%;
+  }
+
+  .media-modal__nav--next {
+    right: 20%;
+  }
+}

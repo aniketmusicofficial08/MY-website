@@ -1,0 +1,26 @@
+# Review ownership for security-sensitive paths.
+#
+# CODEOWNERS only takes effect once branch protection on `main` enables
+# "Require review from Code Owners" - the file alone changes nothing. That step is
+# listed in docs/deployment-security.md under manual configuration.
+#
+# The single owner below is the repository owner and is known to exist (it is the
+# account behind aniketmusicofficial08@users.noreply.github.com). Do not add
+# placeholder handles: GitHub silently ignores CODEOWNERS entries for users who
+# cannot access the repository, which turns a review requirement into a no-op.
+
+# Default: everything is owned, so nothing slips through unreviewed.
+*                               @aniketmusicofficial08
+
+# Anything that can reach production, hold a credential, or change the security
+# posture. These deserve the closest reading.
+/.github/                       @aniketmusicofficial08
+/.github/workflows/             @aniketmusicofficial08
+/_headers                       @aniketmusicofficial08
+/.gitignore                     @aniketmusicofficial08
+/supabase/                      @aniketmusicofficial08
+/supabase/migrations/           @aniketmusicofficial08
+/supabase/functions/            @aniketmusicofficial08
+/js/supabase-config.js          @aniketmusicofficial08
+/tests/                         @aniketmusicofficial08
+/docs/                          @aniketmusicofficial08

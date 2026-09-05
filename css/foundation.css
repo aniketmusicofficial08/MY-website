@@ -1,0 +1,727 @@
+/* Foundation & Design System Tokens — Aniket Patel & Band
+ * Version: 2026.1 (The Cinematic Stage & Resonance Archive)
+ */
+:root {
+  /* Canvas & Backgrounds */
+  --bg-stage-black: #080808;
+  --bg-stage-charcoal: #121212;
+  --bg-stage-card: #161616;
+  --bg-stage-elevated: #1e1e1e;
+  --bg-editorial-ivory: #f6f2ea;
+  --bg-editorial-card: #ede7dc;
+
+  /* Artistic Spotlight & Accents */
+  --accent-amber: #d9913b;
+  --accent-amber-hover: #e5a04e;
+  --accent-amber-glow: rgba(217, 145, 59, 0.28);
+  --accent-gold: #c8aa76;
+  --accent-gold-soft: rgba(200, 170, 118, 0.22);
+  --accent-burgundy: #5c1322;
+  --accent-burgundy-soft: rgba(92, 19, 34, 0.4);
+  --accent-smoke: #162433;
+
+  /* Typography Colors */
+  --text-primary: #f8f6f0;
+  --text-secondary: #dcd6cb;
+  --text-muted: #a8a092;
+  --text-dim: #706a61;
+  --text-dark: #111111;
+  --text-dark-secondary: #3d3934;
+  --text-dark-muted: #666057;
+
+  /* Structural Hairlines */
+  --line-hairline-dark: rgba(248, 246, 240, 0.12);
+  --line-hairline-accent: rgba(200, 170, 118, 0.28);
+  --line-hairline-light: rgba(17, 17, 17, 0.13);
+
+  /* Semantic Status Tokens (Booking Desk) */
+  --status-avail: #6ba97c;
+  --status-avail-soft: rgba(107, 169, 124, 0.16);
+  --status-booked: #c4604c;
+  --status-booked-soft: rgba(196, 96, 76, 0.16);
+  --status-blocked: #8f7c4a;
+  --status-blocked-soft: rgba(143, 124, 74, 0.18);
+
+  /* Typography Stacks */
+  --display: "Playfair Display", "Cormorant Garamond", Georgia, serif;
+  --serif: "Cormorant Garamond", Georgia, serif;
+  --condensed: "Barlow Condensed", "Oswald", "Arial Narrow", sans-serif;
+  --sans: "DM Sans", "Inter", system-ui, -apple-system, sans-serif;
+
+  /* Fluid Typography Scale */
+  --type-hero: clamp(3.8rem, 9.2vw, 9.4rem);
+  --type-headline: clamp(2.4rem, 5.5vw, 5.6rem);
+  --type-subhead: clamp(1.3rem, 2.2vw, 2.2rem);
+  --type-lede: clamp(1.05rem, 1.4vw, 1.25rem);
+  --type-body: 1rem;
+  --type-caps: 0.78rem;
+
+  /* Grid, Layout & Header */
+  --shell: min(1360px, calc(100vw - 56px));
+  --shell-narrow: min(980px, calc(100vw - 48px));
+  --header-h: 84px;
+
+  /* Motion & Easing Curves */
+  --ease-stage: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-luxury: cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-sharp: cubic-bezier(0.2, 0.8, 0.2, 1);
+  --dur-fast: 160ms;
+  --dur-med: 320ms;
+  --dur-scene: 700ms;
+
+  /* Backwards-compatibility aliases */
+  --ink: var(--bg-stage-black);
+  --ink-soft: var(--bg-stage-charcoal);
+  --ivory: var(--text-primary);
+  --paper: var(--bg-editorial-ivory);
+  --amber: var(--accent-amber);
+  --burgundy: var(--accent-burgundy);
+  --blue: var(--accent-smoke);
+  --champagne: var(--accent-gold);
+  --line-dark: var(--line-hairline-light);
+  --line-light: var(--line-hairline-dark);
+  --cream: var(--text-primary);
+  --cream-muted: var(--text-muted);
+  --gold: var(--accent-gold);
+  --gold-light: #e0cca7;
+  --line: var(--line-hairline-dark);
+  --ease: var(--ease-luxury);
+}
+
+/* Reset & Box Sizing */
+*, *::before, *::after {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+  /* The header is fixed, so without this every in-page anchor lands with the target's
+     first 74-84px - its chapter index and eyebrow - hidden underneath it. */
+  scroll-padding-top: calc(var(--header-h) + 16px);
+  color-scheme: dark;
+  background: var(--bg-stage-black);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+body {
+  margin: 0;
+  overflow-x: hidden;
+  background: var(--bg-stage-black);
+  color: var(--text-primary);
+  font-family: var(--sans);
+  font-size: 16px;
+  line-height: 1.6;
+}
+
+body.is-locked {
+  overflow: hidden;
+}
+
+img, video, svg {
+  display: block;
+  max-width: 100%;
+}
+
+button, input, textarea, select {
+  font: inherit;
+}
+
+button, a {
+  -webkit-tap-highlight-color: transparent;
+}
+
+a {
+  color: inherit;
+}
+
+h1, h2, h3, p, figure {
+  margin: 0;
+}
+
+h1, h2, h3 {
+  text-wrap: balance;
+}
+
+p {
+  text-wrap: pretty;
+}
+
+[hidden] {
+  display: none !important;
+}
+
+/* Container Shell & Layout Utilities */
+.shell {
+  width: var(--shell);
+  margin-inline: auto;
+}
+
+.shell--narrow {
+  width: var(--shell-narrow);
+  margin-inline: auto;
+}
+
+/* Act / Chapter System */
+.chapter {
+  position: relative;
+  padding: clamp(96px, 10vw, 160px) 0;
+  border-top: 1px solid var(--line-hairline-dark);
+}
+
+.chapter--stage {
+  background: var(--bg-stage-black);
+  color: var(--text-primary);
+}
+
+.chapter--charcoal {
+  background: var(--bg-stage-charcoal);
+  color: var(--text-primary);
+}
+
+.chapter--paper {
+  background: var(--bg-editorial-ivory);
+  color: var(--text-dark);
+  border-top-color: var(--line-hairline-light);
+}
+
+.chapter--wine {
+  background: var(--accent-burgundy);
+  color: var(--text-primary);
+}
+
+.chapter--blue {
+  background: var(--accent-smoke);
+  color: var(--text-primary);
+}
+
+.chapter-index {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 24px;
+  font-family: var(--condensed);
+  font-size: var(--type-caps);
+  font-weight: 600;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--accent-gold);
+}
+
+.chapter--paper .chapter-index {
+  color: var(--accent-burgundy);
+}
+
+.chapter-index::before {
+  content: "";
+  width: 38px;
+  height: 1px;
+  background: currentColor;
+  opacity: 0.8;
+}
+
+/* Typographic Hierarchy */
+.display {
+  font-family: var(--display);
+  font-weight: 600;
+  font-size: var(--type-hero);
+  line-height: 0.86;
+  letter-spacing: -0.035em;
+}
+
+.display em {
+  font-style: italic;
+  font-weight: 500;
+  color: var(--accent-amber);
+}
+
+.headline {
+  font-family: var(--display);
+  font-weight: 500;
+  font-size: var(--type-headline);
+  line-height: 0.94;
+  letter-spacing: -0.03em;
+}
+
+.headline em {
+  font-style: italic;
+  font-weight: 400;
+  color: var(--accent-gold);
+}
+
+.chapter--paper .headline em {
+  color: var(--accent-burgundy);
+}
+
+.subhead {
+  font-family: var(--display);
+  font-size: var(--type-subhead);
+  line-height: 1.25;
+  letter-spacing: -0.015em;
+  font-weight: 500;
+}
+
+.lede {
+  max-width: 46rem;
+  font-size: var(--type-lede);
+  line-height: 1.68;
+  color: var(--text-secondary);
+}
+
+.chapter--paper .lede {
+  color: var(--text-dark-secondary);
+}
+
+.vertical-label {
+  writing-mode: vertical-rl;
+  transform: rotate(180deg);
+  font-family: var(--condensed);
+  font-size: var(--type-caps);
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: var(--accent-gold);
+}
+
+/* Accessibility: Skip Link & Focus Rings */
+.skip-link {
+  position: fixed;
+  z-index: 1000;
+  top: 14px;
+  left: 14px;
+  padding: 12px 18px;
+  background: var(--accent-amber);
+  color: var(--bg-stage-black);
+  font-family: var(--condensed);
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  text-decoration: none;
+  transform: translateY(-200%);
+  transition: transform var(--dur-fast) var(--ease-sharp);
+}
+
+.skip-link:focus {
+  transform: translateY(0);
+}
+
+:focus-visible {
+  outline: 2px solid var(--accent-amber);
+  outline-offset: 4px;
+}
+
+/* Site Header & Primary Navigation */
+.site-header {
+  position: fixed;
+  z-index: 100;
+  inset: 0 0 auto;
+  height: var(--header-h);
+  /* Nav ink is a token so a page whose hero is light (feedback.html) can re-point it
+     for the transparent state without having to restate every nav rule. */
+  --nav-ink: var(--text-secondary);
+  --nav-ink-strong: var(--text-primary);
+  --nav-cta-ink: var(--accent-amber);
+  color: var(--text-primary);
+  background: transparent;
+  transition: background var(--dur-med) var(--ease-luxury),
+              border-color var(--dur-med) var(--ease-luxury),
+              backdrop-filter var(--dur-med) var(--ease-luxury),
+              height var(--dur-med) var(--ease-luxury);
+}
+
+.site-header.is-scrolled {
+  /* The scrolled bar is always dark, on every page. */
+  --nav-ink: var(--text-secondary);
+  --nav-ink-strong: var(--text-primary);
+  --nav-cta-ink: var(--accent-amber);
+  height: 74px;
+  background: rgba(8, 8, 8, 0.88);
+  border-bottom: 1px solid var(--line-hairline-dark);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+}
+
+.nav {
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 32px;
+}
+
+.brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 14px;
+  text-decoration: none;
+}
+
+.brand__logo {
+  width: 44px;
+  height: 44px;
+  flex: none;
+  transition: transform var(--dur-fast) var(--ease-sharp);
+}
+
+.brand:hover .brand__logo {
+  transform: scale(1.05);
+}
+
+.brand__name {
+  font-family: var(--display);
+  font-size: 1.35rem;
+  line-height: 0.88;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+}
+
+.brand__name i {
+  display: block;
+  color: var(--accent-gold);
+  font-size: 0.78em;
+  font-style: italic;
+  font-weight: 400;
+}
+
+.nav-menu {
+  display: flex;
+  align-items: center;
+  gap: clamp(16px, 2.2vw, 36px);
+}
+
+.nav-menu > a {
+  position: relative;
+  font-family: var(--condensed);
+  font-size: 0.92rem;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  text-decoration: none;
+  text-transform: uppercase;
+  color: var(--nav-ink);
+  transition: color var(--dur-fast) var(--ease-sharp);
+}
+
+.nav-menu > a::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 100%;
+  bottom: -6px;
+  height: 1px;
+  background: var(--accent-amber);
+  transition: right var(--dur-med) var(--ease-luxury);
+}
+
+.nav-menu > a:hover,
+.nav-menu > a[aria-current="page"] {
+  color: var(--nav-ink-strong);
+}
+
+.nav-menu > a:hover::after,
+.nav-menu > a[aria-current="page"]::after {
+  right: 0;
+}
+
+.nav-menu .nav-menu__cta {
+  padding: 11px 22px;
+  border: 1px solid var(--nav-cta-ink);
+  background: transparent;
+  color: var(--nav-cta-ink);
+  letter-spacing: 0.14em;
+  transition: background var(--dur-fast) var(--ease-sharp),
+              color var(--dur-fast) var(--ease-sharp),
+              transform var(--dur-fast) var(--ease-sharp);
+}
+
+.nav-menu .nav-menu__cta::after {
+  display: none;
+}
+
+.nav-menu .nav-menu__cta:hover {
+  background: var(--nav-cta-ink);
+  color: var(--bg-stage-black);
+  transform: translateY(-2px);
+}
+
+.nav-toggle {
+  display: none;
+  width: 48px;
+  height: 48px;
+  border: 1px solid var(--line-hairline-dark);
+  background: rgba(8, 8, 8, 0.6);
+  color: var(--text-primary);
+  cursor: pointer;
+  padding: 0;
+}
+
+.nav-toggle span {
+  display: block;
+  width: 22px;
+  height: 1.5px;
+  margin: 6px auto;
+  background: currentColor;
+  transition: transform var(--dur-fast) var(--ease-sharp),
+              opacity var(--dur-fast) var(--ease-sharp);
+}
+
+.nav-profile {
+  display: none;
+}
+
+/* Site Footer */
+.footer {
+  position: relative;
+  overflow: hidden;
+  background: var(--bg-stage-black);
+  color: var(--text-primary);
+  border-top: 1px solid var(--line-hairline-dark);
+}
+
+.footer__scene {
+  min-height: min(78vh, 760px);
+  display: grid;
+  place-items: end start;
+  position: relative;
+  background: linear-gradient(90deg, rgba(8,8,8,0.92) 0%, rgba(8,8,8,0.3) 60%, rgba(8,8,8,0.85) 100%),
+              url("../assets/media/images/crowd-live-1179.webp") center/cover no-repeat;
+}
+
+.footer__scene::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(circle at 20% 80%, rgba(217, 145, 59, 0.15), transparent 60%);
+  pointer-events: none;
+}
+
+.footer__scene-copy {
+  position: relative;
+  z-index: 2;
+  padding: clamp(72px, 10vw, 140px) 0;
+}
+
+.footer__scene .headline {
+  max-width: 880px;
+}
+
+.footer__scene .button {
+  margin-top: 36px;
+}
+
+.footer__grid {
+  padding: 64px 0 48px;
+  display: grid;
+  grid-template-columns: 1.4fr repeat(3, 1fr);
+  gap: 48px;
+  border-bottom: 1px solid var(--line-hairline-dark);
+}
+
+.footer__grid h3 {
+  margin-bottom: 18px;
+  font-family: var(--condensed);
+  font-size: var(--type-caps);
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--accent-gold);
+}
+
+.footer__grid nav,
+.footer__grid div {
+  display: grid;
+  align-content: start;
+  gap: 12px;
+}
+
+.footer__grid a {
+  color: var(--text-muted);
+  text-decoration: none;
+  font-size: 0.94rem;
+  transition: color var(--dur-fast) var(--ease-sharp);
+}
+
+.footer__grid a:hover {
+  color: var(--text-primary);
+}
+
+.footer__meta-bio {
+  color: var(--text-muted);
+  font-size: 0.92rem;
+  line-height: 1.6;
+  margin-top: 14px;
+}
+
+.footer__bottom {
+  padding: 28px 0 40px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 24px;
+  color: var(--text-dim);
+  font-size: 0.88rem;
+}
+
+.footer__bottom a {
+  /* Line-height alone left this at 23px, one pixel under the WCAG 2.2 SC 2.5.8
+     minimum target size. */
+  padding: 5px 0;
+  color: var(--text-muted);
+  text-decoration: none;
+  font-family: var(--condensed);
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  transition: color var(--dur-fast) var(--ease-sharp);
+}
+
+.footer__bottom a:hover {
+  color: var(--accent-amber);
+}
+
+/* Responsive Rules for Foundation */
+@media (max-width: 960px) {
+  :root {
+    --header-h: 74px;
+    --shell: min(100% - 40px, 780px);
+  }
+
+  .nav-toggle {
+    display: block;
+    position: relative;
+    z-index: 2;
+  }
+
+  .nav-menu {
+    position: fixed;
+    z-index: 1;
+    inset: 0;
+    display: grid;
+    align-content: center;
+    gap: 0;
+    padding: 100px 32px 48px;
+    background: var(--bg-editorial-ivory);
+    color: var(--text-dark);
+    transform: translateX(102%);
+    visibility: hidden;
+    transition: transform var(--dur-med) var(--ease-luxury),
+                visibility 0s linear var(--dur-med);
+  }
+
+  .nav-menu.is-open {
+    transform: none;
+    visibility: visible;
+    transition-delay: 0s;
+  }
+
+  .nav-menu > a {
+    padding: 16px 0;
+    border-bottom: 1px solid var(--line-hairline-light);
+    font-family: var(--display);
+    font-size: clamp(2rem, 8vw, 3.4rem);
+    font-weight: 500;
+    letter-spacing: -0.02em;
+    text-transform: none;
+    color: var(--text-dark);
+  }
+
+  .nav-menu > a::after {
+    display: none;
+  }
+
+  .nav-menu .nav-menu__cta {
+    margin-top: 24px;
+    padding: 14px 20px;
+    border-color: var(--accent-burgundy);
+    background: var(--accent-burgundy);
+    color: var(--text-primary);
+    font-family: var(--condensed);
+    font-size: 1rem;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    text-align: center;
+  }
+
+  .nav-profile {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    margin-bottom: 24px;
+  }
+
+  .nav-profile img {
+    width: 52px;
+    height: 52px;
+    border-radius: 50%;
+    object-fit: cover;
+    border: 2px solid var(--accent-burgundy);
+  }
+
+  .nav-profile span {
+    display: grid;
+  }
+
+  .nav-profile b {
+    font-family: var(--display);
+    font-size: 1.25rem;
+    color: var(--text-dark);
+  }
+
+  .nav-profile i {
+    font-family: var(--condensed);
+    font-size: 0.88rem;
+    letter-spacing: 0.1em;
+    color: var(--accent-burgundy);
+    font-style: normal;
+  }
+
+  .footer__scene {
+    min-height: 58vh;
+  }
+
+  .footer__grid {
+    grid-template-columns: 1fr 1fr;
+    gap: 36px;
+  }
+}
+
+@media (max-width: 560px) {
+  :root {
+    --shell: calc(100vw - 32px);
+  }
+
+  .brand__name {
+    font-size: 1.15rem;
+  }
+
+  .brand__logo {
+    width: 38px;
+    height: 38px;
+  }
+
+  .chapter {
+    padding: 72px 0;
+  }
+
+  .vertical-label {
+    writing-mode: horizontal-tb;
+    transform: none;
+  }
+
+  .footer__grid {
+    grid-template-columns: 1fr;
+  }
+
+  .footer__bottom {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto !important;
+  }
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}

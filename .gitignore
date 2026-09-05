@@ -15,3 +15,13 @@ Thumbs.db
 # Local logs and temporary files
 *.log
 *.tmp
+
+# Raw camera / WhatsApp originals. Working masters, not website assets: they stay
+# on disk but never enter the deployment repository. Cloudflare Pages rejects any
+# single file over 25 MB, and these run to ~143 MB.
+# The derived, optimised media that the site actually serves IS committed:
+#   assets/media/{images,posters,videos}/  and  assets/feedback/
+# NOTE: assets/media/originals/photos/ and .../videos/ were committed before this
+# rule existed. .gitignore does not untrack files already in history - removing
+# them is a separate, explicit decision (it rewrites history).
+assets/media/originals/

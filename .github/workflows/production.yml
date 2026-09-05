@@ -1,0 +1,203 @@
+# Single production deployment pipeline.
+#
+# This is intended to become the ONLY route to production. Cloudflare Pages' built-in
+# "every push to main deploys immediately" behaviour must be switched off before this
+# workflow is enabled, otherwise both paths deploy and the gates below are advisory
+# rather than binding. The transition order is written up in
+# docs/deployment-security.md - do not disable the existing auto-deploy until this
+# workflow has run green at least once, or the site loses its deployment path.
+#
+# STATUS: NOT YET ENABLED. It is deliberately gated behind workflow_dispatch until the
+# `production` GitHub Environment and its secrets exist. Nothing here has ever run.
+#
+# Ordering is deliberate: backend first, then frontend. A frontend that depends on a
+# migration or function which failed to deploy must never reach users.
+
+name: Production Deploy
+
+on:
+  workflow_dispatch:
+    inputs:
+      confirm:
+        description: 'Type "deploy" to confirm a production release'
+        required: true
+        default: ''
+
+# Least privilege by default. No job here needs to write to the repository.
+permissions:
+  contents: read
+
+# One production deployment at a time. Two concurrent runs could interleave a
+# migration with a function deploy, so queue rather than cancel: cancelling a run
+# midway through a migration is worse than waiting.
+concurrency:
+  group: production-deploy
+  cancel-in-progress: false
+
+jobs:
+  gate:
+    name: Preflight - all security gates must be green
+    runs-on: ubuntu-latest
+    outputs:
+      supabase_active: ${{ steps.supabase.outputs.active }}
+    steps:
+      - name: Refuse unconfirmed runs
+        if: ${{ inputs.confirm != 'deploy' }}
+        run: |
+          echo "::error::Confirmation input was not 'deploy'. Refusing to release."
+          exit 1
+
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+
+      - name: Repository policy (secrets, forbidden paths, file sizes)
+        run: python tests/check_repo_policy.py
+
+      - name: Resource integrity (case-sensitive, Linux)
+        run: python tests/check_resources.py
+
+      - name: Static code security
+        run: python tests/check_code_security.py
+
+      - name: Security headers policy
+        run: python tests/check_headers.py
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+
+      - name: Booking endpoint contract
+        run: |
+          python tests/build_handler.py supabase/functions/create-enquiry/index.ts tests/.build/create-enquiry.handler.ts
+          node --experimental-strip-types tests/create-enquiry.test.mjs
+
+      # A paused Supabase project has no DNS at all, so the site would deploy against a
+      # backend that cannot answer. Fail closed rather than shipping a dead booking form.
+      - name: Supabase project must be ACTIVE
+        id: supabase
+        env:
+          SUPABASE_URL: ${{ secrets.SUPABASE_URL }}
+        run: |
+          if [ -z "$SUPABASE_URL" ]; then
+            echo "::error::SUPABASE_URL is not configured in the production environment."
+            exit 1
+          fi
+          host="$(printf '%s' "$SUPABASE_URL" | sed -E 's#^https?://##; s#/.*##')"
+          if ! getent hosts "$host" >/dev/null; then
+            echo "::error::$host does not resolve - the Supabase project is paused or deleted. Deployment blocked."
+            exit 1
+          fi
+          code="$(curl -s -o /dev/null -m 20 -w '%{http_code}' "$SUPABASE_URL/functions/v1/get-availability?from=2030-01-01&to=2030-01-02" || true)"
+          if [ "$code" = "000" ]; then
+            echo "::error::Supabase edge runtime unreachable (curl $code). Deployment blocked."
+            exit 1
+          fi
+          echo "active=true" >> "$GITHUB_OUTPUT"
+          echo "Supabase reachable (HTTP $code)"
+
+  backend:
+    name: Supabase - migrations and functions
+    needs: gate
+    runs-on: ubuntu-latest
+    environment: production          # protected environment: required reviewers + secrets
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+
+      - name: Install Supabase CLI
+        run: npm install -g supabase
+
+      # Migrations are expand/contract by convention. `db push` applies pending
+      # migrations only; it never drops or rewrites data. Destructive changes are
+      # reviewed and run by a human, never by this pipeline.
+      - name: Apply pending migrations
+        env:
+          SUPABASE_ACCESS_TOKEN: ${{ secrets.SUPABASE_ACCESS_TOKEN }}
+          SUPABASE_DB_PASSWORD: ${{ secrets.SUPABASE_DB_PASSWORD }}
+          SUPABASE_PROJECT_REF: ${{ secrets.SUPABASE_PROJECT_REF }}
+        run: |
+          supabase link --project-ref "$SUPABASE_PROJECT_REF"
+          supabase db push
+
+      - name: Verify the event-type constraint matches the application allow-list
+        env:
+          SUPABASE_ACCESS_TOKEN: ${{ secrets.SUPABASE_ACCESS_TOKEN }}
+        run: |
+          # The UI, the Edge Function and the CHECK constraint must agree. A drift here
+          # silently rejects a whole event type at insert time with a generic error.
+          grep -q "'Garba Night'" supabase/migrations/*_add_garba_night_event_type.sql
+          grep -q '"Garba Night"' supabase/functions/create-enquiry/index.ts
+          grep -q '"Garba Night"' admin/js/core.js
+          echo "event-type allow-list is consistent across UI, function and migration"
+
+      - name: Deploy Edge Functions
+        env:
+          SUPABASE_ACCESS_TOKEN: ${{ secrets.SUPABASE_ACCESS_TOKEN }}
+          SUPABASE_PROJECT_REF: ${{ secrets.SUPABASE_PROJECT_REF }}
+        run: |
+          for fn in get-availability create-enquiry admin-booking admin-calendar create-feedback admin-feedback; do
+            supabase functions deploy "$fn" --project-ref "$SUPABASE_PROJECT_REF"
+          done
+
+      - name: Backend smoke test
+        env:
+          SUPABASE_URL: ${{ secrets.SUPABASE_URL }}
+        run: |
+          set -e
+          # Availability must answer with a well-formed payload.
+          curl -sf -m 20 "$SUPABASE_URL/functions/v1/get-availability?from=2030-01-01&to=2030-01-02" | grep -q '"ok":true'
+          # Admin endpoints must fail closed without a JWT.
+          for fn in admin-booking admin-calendar admin-feedback; do
+            code="$(curl -s -o /dev/null -m 20 -w '%{http_code}' -X POST "$SUPABASE_URL/functions/v1/$fn" -H 'Content-Type: application/json' -d '{}')"
+            case "$code" in
+              401|403) echo "$fn fails closed ($code)" ;;
+              *) echo "::error::$fn returned $code without a JWT - expected 401/403"; exit 1 ;;
+            esac
+          done
+          # Booking must reject an over-long message rather than truncating it.
+          long="$(head -c 2500 /dev/zero | tr '\0' 'x')"
+          body="$(printf '{"name":"CI SMOKE","phone":"9876543210","email":"ci@example.com","eventType":"Weddings","eventDate":"2030-01-15","location":"CI","message":"%s"}' "$long")"
+          code="$(curl -s -o /dev/null -m 20 -w '%{http_code}' -X POST "$SUPABASE_URL/functions/v1/create-enquiry" -H 'Content-Type: application/json' -d "$body")"
+          [ "$code" = "400" ] || { echo "::error::over-long message returned $code, expected 400"; exit 1; }
+          echo "backend smoke tests passed"
+
+  frontend:
+    name: Cloudflare Pages
+    needs: [gate, backend]
+    runs-on: ubuntu-latest
+    environment: production
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+
+      - name: Deploy to Cloudflare Pages
+        uses: cloudflare/wrangler-action@v3
+        with:
+          apiToken: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          accountId: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+          command: pages deploy . --project-name=${{ secrets.CLOUDFLARE_PAGES_PROJECT }} --branch=main
+
+  verify:
+    name: Post-deploy production smoke
+    needs: frontend
+    runs-on: ubuntu-latest
+    environment: production
+    steps:
+      - name: Pages, headers and admin boundary
+        env:
+          SITE: ${{ secrets.PRODUCTION_URL }}
+        run: |
+          set -e
+          for path in / /feedback.html /ahmedabad-live-singer-band.html; do
+            code="$(curl -s -o /dev/null -m 20 -w '%{http_code}' "$SITE$path")"
+            [ "$code" = "200" ] || { echo "::error::$path returned $code"; exit 1; }
+          done
+          hdrs="$(curl -sI -m 20 "$SITE/")"
+          for h in "content-security-policy" "x-content-type-options" "x-frame-options" "referrer-policy" "permissions-policy"; do
+            printf '%s' "$hdrs" | grep -qi "^$h:" || { echo "::error::missing production header: $h"; exit 1; }
+          done
+          printf '%s' "$hdrs" | grep -qi "unsafe-inline" && { echo "::error::production CSP contains unsafe-inline"; exit 1; } || true
+          echo "production smoke passed"

@@ -1,0 +1,803 @@
+/* Homepage Stylesheet: 10 Acts of Live Resonance
+ * Aniket Patel & Band — Version 2026.1
+ */
+
+/* ------------------------------------------------------------- ACT 01: Hero / Arrival */
+.arrival {
+  position: relative;
+  min-height: 100svh;
+  display: grid;
+  align-items: flex-end;
+  overflow: hidden;
+  background: var(--bg-stage-black);
+}
+
+.arrival__media {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+}
+
+.arrival__media::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(90deg, rgba(8,8,8,0.92) 0%, rgba(8,8,8,0.2) 58%, rgba(8,8,8,0.7) 100%),
+              linear-gradient(0deg, rgba(8,8,8,0.95) 0%, rgba(8,8,8,0.4) 40%, transparent 75%);
+  z-index: 1;
+}
+
+.arrival__media img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 52% 28%;
+}
+
+.arrival__content {
+  position: relative;
+  z-index: 2;
+  padding: calc(var(--header-h) + 64px) 0 64px;
+}
+
+.arrival__eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  font-family: var(--condensed);
+  font-size: var(--type-caps);
+  font-weight: 600;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--accent-gold);
+  margin-bottom: 20px;
+}
+
+.arrival__eyebrow::before {
+  content: "";
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--accent-amber);
+  box-shadow: 0 0 10px var(--accent-amber-glow);
+}
+
+.arrival__title {
+  max-width: 1100px;
+  margin: 0 0 32px;
+  color: var(--text-primary);
+}
+
+.arrival__footer {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 40px;
+}
+
+.arrival__descriptor {
+  max-width: 520px;
+  font-size: 1.12rem;
+  line-height: 1.6;
+  color: var(--text-secondary);
+}
+
+.arrival__actions {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  flex-wrap: wrap;
+}
+
+.arrival__scroll-cue {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  margin-top: 36px;
+  font-family: var(--condensed);
+  font-size: 0.76rem;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--text-muted);
+}
+
+.arrival__scroll-cue span {
+  width: 32px;
+  height: 1px;
+  background: var(--line-hairline-dark);
+}
+
+/* ------------------------------------------------------------- ACT 02: Artist Signature */
+.artist-grid {
+  display: grid;
+  grid-template-columns: 80px 1.1fr 0.9fr;
+  gap: clamp(32px, 6vw, 84px);
+  align-items: center;
+}
+
+.artist-copy .chapter-index {
+  margin-bottom: 20px;
+}
+
+.artist-copy .headline {
+  margin-bottom: 28px;
+}
+
+.artist-manifesto {
+  font-family: var(--display);
+  font-size: clamp(1.4rem, 2.4vw, 2.2rem);
+  font-weight: 500;
+  line-height: 1.35;
+  color: var(--accent-gold);
+  margin-bottom: 24px;
+  border-left: 2px solid var(--accent-amber);
+  padding-left: 20px;
+}
+
+.artist-copy .lede {
+  margin-bottom: 36px;
+}
+
+.artist-stats {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 20px;
+  padding-top: 32px;
+  border-top: 1px solid var(--line-hairline-light);
+}
+
+.artist-stat__num {
+  font-family: var(--display);
+  font-size: clamp(2rem, 3.2vw, 3.4rem);
+  font-weight: 600;
+  line-height: 1;
+  color: var(--text-dark);
+}
+
+.artist-stat__num em {
+  font-style: normal;
+  color: var(--accent-burgundy);
+  font-size: 0.75em;
+}
+
+.artist-stat__label {
+  font-family: var(--condensed);
+  font-size: var(--type-caps);
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--text-dark-muted);
+  margin-top: 8px;
+  display: block;
+}
+
+.artist-portrait {
+  position: relative;
+  aspect-ratio: 4/5;
+  overflow: hidden;
+  border: 1px solid var(--line-hairline-light);
+  box-shadow: 0 24px 60px rgba(0, 0, 0, 0.12);
+}
+
+.artist-portrait img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.artist-portrait figcaption {
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  padding: 12px 18px;
+  background: var(--accent-burgundy);
+  color: var(--text-primary);
+  font-family: var(--condensed);
+  font-size: var(--type-caps);
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+}
+
+/* ------------------------------------------------------------- ACT 03: The Sound (Mood Selector) */
+.sound-head {
+  display: grid;
+  grid-template-columns: 1fr 0.8fr;
+  gap: 40px;
+  align-items: flex-end;
+  margin-bottom: 48px;
+}
+
+.sound-moodboard {
+  display: grid;
+  grid-template-columns: 320px 1fr;
+  gap: 32px;
+  min-height: 480px;
+  background: var(--bg-stage-charcoal);
+  border: 1px solid var(--line-hairline-dark);
+  padding: 32px;
+}
+
+.sound-tabs {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  border-right: 1px solid var(--line-hairline-dark);
+  padding-right: 28px;
+}
+
+.sound-tab {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 16px 20px;
+  border: 1px solid transparent;
+  background: transparent;
+  color: var(--text-secondary);
+  text-align: left;
+  cursor: pointer;
+  font-family: var(--condensed);
+  font-size: 1.05rem;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  transition: background var(--dur-fast), color var(--dur-fast), border-color var(--dur-fast);
+}
+
+.sound-tab:hover {
+  color: var(--text-primary);
+  background: rgba(255, 255, 255, 0.03);
+}
+
+.sound-tab[aria-selected="true"] {
+  background: var(--bg-stage-elevated);
+  border-color: var(--line-hairline-accent);
+  color: var(--accent-amber);
+}
+
+.sound-tab__badge {
+  font-size: 0.74rem;
+  padding: 3px 8px;
+  background: rgba(217, 145, 59, 0.15);
+  color: var(--accent-amber);
+  border-radius: 2px;
+}
+
+.sound-display {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  padding: 16px 0 16px 24px;
+}
+
+.sound-panel {
+  display: none;
+  flex-direction: column;
+  justify-content: space-between;
+  height: 100%;
+}
+
+.sound-panel.is-active {
+  display: flex;
+  animation: fadeIn 0.4s var(--ease-luxury);
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(8px); }
+  to { opacity: 1; transform: none; }
+}
+
+.sound-panel__mood {
+  font-family: var(--display);
+  font-size: clamp(2.4rem, 4.5vw, 4.2rem);
+  line-height: 1;
+  font-weight: 500;
+  color: var(--text-primary);
+  margin-bottom: 16px;
+}
+
+.sound-panel__lyric {
+  font-family: var(--display);
+  font-size: clamp(1.2rem, 1.8vw, 1.6rem);
+  font-style: italic;
+  color: var(--accent-gold);
+  margin-bottom: 20px;
+}
+
+.sound-panel__desc {
+  max-width: 540px;
+  font-size: 1.05rem;
+  line-height: 1.65;
+  color: var(--text-secondary);
+}
+
+.sound-panel__tracks {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 32px;
+}
+
+.sound-chip {
+  padding: 8px 14px;
+  border: 1px solid var(--line-hairline-dark);
+  background: rgba(255, 255, 255, 0.04);
+  font-family: var(--condensed);
+  font-size: 0.84rem;
+  letter-spacing: 0.08em;
+  color: var(--text-secondary);
+}
+
+/* ------------------------------------------------------------- ACT 04: Live Experience & Filmstrip */
+.archive-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  gap: 32px;
+  margin-bottom: 40px;
+}
+
+.archive-filter-bar {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.archive-filter-btn {
+  padding: 8px 16px;
+  border: 1px solid var(--line-hairline-dark);
+  background: transparent;
+  color: var(--text-muted);
+  font-family: var(--condensed);
+  font-size: var(--type-caps);
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  cursor: pointer;
+  transition: border-color var(--dur-fast), color var(--dur-fast);
+}
+
+.archive-filter-btn:hover,
+.archive-filter-btn.is-active {
+  border-color: var(--accent-amber);
+  color: var(--accent-amber);
+}
+
+.performance-strip {
+  grid-auto-columns: minmax(280px, 31vw);
+}
+
+.performance-strip .media-button {
+  height: clamp(400px, 50vw, 640px);
+}
+
+.performance-strip .media-button:nth-child(even) {
+  height: clamp(340px, 42vw, 540px);
+  margin-top: 60px;
+}
+
+/* ------------------------------------------------------------- ACT 05: Performance Reel */
+.reel-section {
+  position: relative;
+  background: var(--bg-stage-black);
+}
+
+.reel-card {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 16/9;
+  max-height: 720px;
+  overflow: hidden;
+  border: 1px solid var(--line-hairline-accent);
+  box-shadow: 0 40px 100px rgba(0, 0, 0, 0.8);
+}
+
+.reel-card img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.8s var(--ease-luxury), filter 0.8s;
+}
+
+.reel-card:hover img {
+  transform: scale(1.03);
+  filter: brightness(1.05);
+}
+
+.reel-overlay {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  gap: 24px;
+  background: radial-gradient(circle at center, rgba(8, 8, 8, 0.3) 0%, rgba(8, 8, 8, 0.75) 100%);
+  padding: 40px;
+  text-align: center;
+}
+
+.reel-play-btn {
+  width: 88px;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: var(--accent-amber);
+  color: var(--bg-stage-black);
+  border: none;
+  font-size: 2rem;
+  display: grid;
+  place-items: center;
+  cursor: pointer;
+  box-shadow: 0 0 35px var(--accent-amber-glow);
+  transition: transform 0.3s var(--ease-sharp), background 0.3s;
+}
+
+.reel-play-btn:hover {
+  transform: scale(1.15);
+  background: #ffffff;
+}
+
+.reel-title {
+  font-family: var(--display);
+  font-size: clamp(2rem, 4vw, 3.8rem);
+  font-weight: 500;
+  color: var(--text-primary);
+}
+
+.reel-sub {
+  font-family: var(--condensed);
+  font-size: 0.92rem;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--accent-gold);
+}
+
+/* ------------------------------------------------------------- ACT 06: 1000+ Nights Story */
+.story-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: clamp(40px, 8vw, 100px);
+  align-items: flex-start;
+}
+
+.story-sticky {
+  position: sticky;
+  top: 130px;
+}
+
+.story-sticky .chapter-index {
+  margin-bottom: 24px;
+}
+
+.story-sticky .headline {
+  margin-bottom: 24px;
+}
+
+.story-sticky .lede {
+  margin-bottom: 32px;
+}
+
+.story-visual-stage {
+  position: relative;
+  aspect-ratio: 4/5;
+  overflow: hidden;
+  border: 1px solid var(--line-hairline-dark);
+}
+
+.story-visual-stage img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  opacity: 0;
+  transition: opacity 0.6s var(--ease-luxury), transform 0.6s var(--ease-luxury);
+  transform: scale(1.04);
+}
+
+.story-visual-stage img.is-active {
+  opacity: 1;
+  transform: scale(1);
+}
+
+.story-chapters-list {
+  display: flex;
+  flex-direction: column;
+  gap: 40px;
+}
+
+.story-chapter-card {
+  padding: 36px;
+  background: var(--bg-stage-charcoal);
+  border: 1px solid var(--line-hairline-dark);
+  transition: border-color var(--dur-fast);
+}
+
+.story-chapter-card:hover,
+.story-chapter-card.is-active {
+  border-color: var(--accent-amber);
+}
+
+.story-chapter-card__num {
+  font-family: var(--condensed);
+  font-size: var(--type-caps);
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--accent-gold);
+  margin-bottom: 12px;
+  display: block;
+}
+
+.story-chapter-card h3 {
+  font-family: var(--display);
+  font-size: clamp(1.8rem, 2.6vw, 2.4rem);
+  font-weight: 500;
+  margin-bottom: 14px;
+}
+
+.story-chapter-card p {
+  color: var(--text-secondary);
+  font-size: 1rem;
+  line-height: 1.6;
+}
+
+/* ------------------------------------------------------------- ACT 07: Book Your Event (Backstage Desk) */
+.connect {
+  background: var(--bg-editorial-ivory);
+  color: var(--text-dark);
+  border-top: 1px solid var(--line-hairline-light);
+}
+
+.connect__grid {
+  display: grid;
+  grid-template-columns: 0.8fr 1.2fr;
+  gap: clamp(44px, 8vw, 100px);
+  align-items: flex-start;
+}
+
+.connect__intro {
+  position: sticky;
+  top: 130px;
+}
+
+/* `.headline` runs at line-height 0.94, so the italic descenders of "performance."
+   sit below the line box and land on the lede. Every other chapter spaces its
+   headline explicitly; this one was missed. */
+.connect__intro .chapter-index {
+  margin-bottom: 20px;
+}
+
+.connect__intro .headline {
+  margin-bottom: 28px;
+}
+
+.contact-list {
+  list-style: none;
+  margin: 32px 0 0;
+  padding: 0;
+  border-top: 1px solid var(--line-hairline-light);
+}
+
+.contact-list li {
+  border-bottom: 1px solid var(--line-hairline-light);
+}
+
+.contact-list a,
+.contact-list__static {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 16px;
+  padding: 16px 0;
+  text-decoration: none;
+}
+
+.contact-list b {
+  display: block;
+  font-family: var(--condensed);
+  font-size: 0.8rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--accent-burgundy);
+}
+
+.connect__socials {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 16px;
+  margin-top: 22px;
+}
+
+/* The 16px gap is under the 24px spacing exception in WCAG 2.2 SC 2.5.8, so these
+   have to meet the 24x24 target minimum on their own. Line-height alone gave 23px. */
+.connect__socials a {
+  padding: 6px 0;
+  font-family: var(--condensed);
+  font-size: 0.88rem;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--text-dark);
+  text-decoration: none;
+  transition: color var(--dur-fast);
+}
+
+.connect__socials a:hover {
+  color: var(--accent-burgundy);
+}
+
+/* ------------------------------------------------------------- ACT 08: Audience Voices (Feedback) */
+.proof-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  gap: 32px;
+  margin-bottom: 48px;
+}
+
+.proof-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 24px;
+}
+
+.feedback-card {
+  position: relative;
+  background: var(--bg-stage-charcoal);
+  border: 1px solid var(--line-hairline-dark);
+  overflow: hidden;
+}
+
+.feedback-card .media-button {
+  aspect-ratio: 9/15;
+  height: auto;
+}
+
+.feedback-card__quote {
+  padding: 24px;
+  border-top: 1px solid var(--line-hairline-dark);
+  font-family: var(--display);
+  font-size: 1.15rem;
+  font-style: italic;
+  color: var(--text-secondary);
+}
+
+/* ------------------------------------------------------------- ACT 09: Creative Academies */
+.academies-head {
+  display: grid;
+  grid-template-columns: 1fr 0.6fr;
+  align-items: flex-end;
+  gap: 40px;
+  margin-bottom: 48px;
+}
+
+.academy-portals {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 20px;
+}
+
+.academy-portal {
+  min-height: 380px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  padding: 36px;
+  background: var(--bg-stage-charcoal);
+  border: 1px solid var(--line-hairline-dark);
+  text-decoration: none;
+  transition: background 0.35s var(--ease-luxury),
+              transform 0.35s var(--ease-luxury),
+              border-color 0.35s;
+}
+
+.academy-portal:hover {
+  background: var(--accent-burgundy);
+  border-color: var(--accent-gold);
+  transform: translateY(-6px);
+}
+
+.academy-portal span {
+  font-family: var(--condensed);
+  font-size: var(--type-caps);
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--accent-gold);
+}
+
+.academy-portal h3 {
+  font-family: var(--display);
+  font-size: clamp(2.8rem, 5vw, 4.8rem);
+  font-weight: 500;
+  line-height: 0.9;
+}
+
+.academy-portal .academy-portal__link {
+  color: var(--text-primary);
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+
+/* ------------------------------------------------------------- Responsive Breakpoints */
+@media (max-width: 1024px) {
+  .artist-grid {
+    grid-template-columns: 1fr 1fr;
+  }
+  .artist-grid .vertical-label {
+    grid-column: 1 / -1;
+    writing-mode: horizontal-tb;
+    transform: none;
+  }
+  .sound-moodboard {
+    grid-template-columns: 1fr;
+  }
+  .sound-tabs {
+    flex-direction: row;
+    overflow-x: auto;
+    border-right: none;
+    border-bottom: 1px solid var(--line-hairline-dark);
+    padding-right: 0;
+    padding-bottom: 16px;
+  }
+  /* The strip holds 1698px of tabs in a ~292px track. With `nowrap` the first tab
+     filled the track exactly, so nothing peeked past the right edge and the other
+     five moods were undiscoverable. Letting the label wrap narrows each tab enough
+     that the next one is always partly visible - the scroll affordance is the
+     content itself, not a new effect. */
+  .sound-tab {
+    flex: 0 0 auto;
+    max-width: 62vw;
+  }
+  .story-grid {
+    grid-template-columns: 1fr;
+  }
+  .story-sticky {
+    position: static;
+  }
+  .story-visual-stage {
+    display: none;
+  }
+  .connect__grid {
+    grid-template-columns: 1fr;
+  }
+  .connect__intro {
+    position: static;
+  }
+  .proof-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (max-width: 768px) {
+  .arrival__footer {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 24px;
+  }
+  .artist-grid {
+    grid-template-columns: 1fr;
+  }
+  .artist-portrait {
+    order: -1;
+  }
+  .artist-stats {
+    grid-template-columns: 1fr;
+    gap: 16px;
+  }
+  .sound-head,
+  .academies-head {
+    grid-template-columns: 1fr;
+    gap: 20px;
+  }
+  .archive-head {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+  .proof-grid {
+    grid-template-columns: 1fr;
+  }
+  .academy-portals {
+    grid-template-columns: 1fr;
+  }
+  .academy-portal {
+    min-height: 280px;
+  }
+}

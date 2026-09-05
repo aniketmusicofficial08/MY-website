@@ -165,6 +165,10 @@ h1, h2, h3 { margin: 0; font-weight: 400; line-height: 1.05; }
 /* ------------------------------------------------------------------ fields */
 
 .field { display: grid; gap: .4rem; margin-bottom: 1.1rem; }
+/* Injected into the confirm modal by app.js. Exists as a class so no inline
+   style attribute is generated at runtime, which lets the Content-Security-Policy
+   keep style-src without 'unsafe-inline'. */
+.field--modal { margin-top: 1rem; }
 .field label, .field > span { color: #aaa294; font-size: .6rem; letter-spacing: .14em; text-transform: uppercase; }
 .field input, .field select, .field textarea {
   width: 100%;

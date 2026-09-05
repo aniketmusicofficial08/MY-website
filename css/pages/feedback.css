@@ -1,0 +1,16 @@
+.feedback-arrival{min-height:88svh;display:grid;align-items:end;padding:calc(var(--header-h) + 70px) 0 60px;background:var(--ivory);color:var(--ink)}.feedback-arrival__grid{display:grid;grid-template-columns:minmax(0,1.2fr) .8fr;gap:clamp(40px,8vw,120px);align-items:end}.feedback-arrival .display{max-width:820px}.feedback-arrival .display em{color:var(--burgundy)}.feedback-arrival__note{padding:26px 0;border-block:1px solid var(--line-dark)}.feedback-arrival__note p+p{margin-top:18px}.feedback-arrival__frames{display:flex;gap:8px;margin-top:42px}.feedback-arrival__frames span{height:8px;flex:1;background:var(--ink)}.feedback-arrival__frames span:nth-child(2){background:var(--burgundy)}.feedback-arrival__frames span:nth-child(3){background:var(--amber)}
+.story-archive{background:var(--ink);color:var(--ivory)}.story-archive__head{display:grid;grid-template-columns:.65fr 1.35fr;gap:70px;align-items:end;margin-bottom:60px}.feedback-video-grid{display:grid;grid-template-columns:1.2fr .8fr;grid-auto-rows:minmax(260px,auto);gap:14px}.feedback-video-card{position:relative;min-height:540px}.feedback-video-card:nth-child(2){min-height:390px;margin-top:100px}.feedback-video-card:nth-child(3){grid-column:1/-1;min-height:480px;width:70%;margin-left:auto}.feedback-video-card .media-button{width:100%;height:100%}.feedback-video-card__index{position:absolute;z-index:2;top:16px;left:16px;font-family:var(--condensed);letter-spacing:.16em}.feedback-video-card__meta{position:absolute;z-index:2;right:16px;bottom:16px;left:16px;display:flex;align-items:end;justify-content:space-between;gap:20px;padding-top:80px;background:linear-gradient(transparent,rgba(11,11,11,.84))}.feedback-video-card__meta h3{font-family:var(--display);font-size:clamp(2rem,4vw,4rem);font-weight:500}.feedback-empty{text-align:center;padding:90px 0}.feedback-empty h3{font-family:var(--display);font-size:3rem;font-weight:500}
+.feedback-closing{background:var(--burgundy);color:var(--ivory)}.feedback-closing__grid{display:grid;grid-template-columns:1fr auto;align-items:end;gap:40px}.feedback-closing .headline{max-width:900px}
+@media(max-width:800px){.feedback-arrival__grid,.story-archive__head{grid-template-columns:1fr}.feedback-video-grid{grid-template-columns:1fr}.feedback-video-card,.feedback-video-card:nth-child(2),.feedback-video-card:nth-child(3){grid-column:auto;width:100%;min-height:520px;margin:0}.feedback-closing__grid{grid-template-columns:1fr}}
+@media(max-width:520px){.feedback-arrival{min-height:78svh}.feedback-video-card,.feedback-video-card:nth-child(n){min-height:460px}.feedback-video-card:nth-child(2){min-height:400px}}
+.site-header{color:var(--ink)}.site-header.is-scrolled{color:var(--ivory)}
+
+/* This page's hero is ivory, so the transparent header sits on a light ground. Without
+   re-pointing the nav ink the links render #dcd6cb on #f6f2ea (~1.22:1) and the current
+   page's link renders #f8f6f0 on #f6f2ea (1:1, invisible). The scrolled bar is dark and
+   keeps the defaults. */
+.site-header:not(.is-scrolled) {
+  --nav-ink: rgba(17, 17, 17, 0.72);
+  --nav-ink-strong: var(--text-dark);
+  --nav-cta-ink: var(--accent-burgundy);
+}

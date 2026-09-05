@@ -477,7 +477,7 @@ async function initCalendar() {
         summary: [["Date", fmtEventDate(date)]],
         body: `<p>Blocking makes this date unavailable on the public calendar, so visitors
                  cannot request it.</p>
-               <div class="field" style="margin-top:1rem">
+               <div class="field field--modal">
                  <label for="block-reason">Internal reason (optional)</label>
                  <select id="block-reason" data-block-reason>
                    <option value="">No reason</option>

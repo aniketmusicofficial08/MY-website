@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Calendar keyboard fixture</title>
+  <link rel="stylesheet" href="../css/style.css">
+  <link rel="stylesheet" href="../css/booking.css">
+</head>
+<body>
+  <main>
+    <form data-enquiry-form>
+      <div class="field" data-date-picker>
+        <span class="field__label" id="fixture-date-label">Event Date</span>
+        <button class="date-picker__trigger" type="button" data-date-trigger aria-haspopup="dialog" aria-expanded="false" aria-controls="fixture-date-panel" aria-labelledby="fixture-date-label fixture-date-value">
+          <span id="fixture-date-value" data-date-label>Select a date</span>
+        </button>
+        <div class="date-picker__panel" id="fixture-date-panel" data-date-panel role="dialog" aria-label="Choose your event date" hidden>
+          <div class="date-picker__head">
+            <button class="date-picker__nav" type="button" data-cal-prev aria-label="Previous month">&lsaquo;</button>
+            <strong data-cal-title aria-live="polite"></strong>
+            <button class="date-picker__nav" type="button" data-cal-next aria-label="Next month">&rsaquo;</button>
+          </div>
+          <div class="date-picker__weekdays" aria-hidden="true"><span>S</span><span>M</span><span>T</span><span>W</span><span>T</span><span>F</span><span>S</span></div>
+          <div class="date-picker__grid" data-cal-grid></div>
+          <p class="date-picker__msg" data-cal-msg role="status"></p>
+        </div>
+        <input type="hidden" name="eventDate" value="" data-date-value>
+      </div>
+      <button type="submit">Submit fixture</button>
+      <p data-form-status hidden></p>
+    </form>
+  </main>
+  <script src="calendar-keyboard-fixture.js"></script>
+  <script src="../js/booking.js?v=20260826-p3a2"></script>
+</body>
+</html>

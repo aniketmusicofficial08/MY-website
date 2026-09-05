@@ -27,6 +27,36 @@
   const eventTypeLabel = form.querySelector("#event-type-value");
   const shell = document.querySelector("[data-booking-shell]");
   const successPanel = document.querySelector("[data-enquiry-success]");
+  const stepPips = [...form.querySelectorAll("[data-planner-steps] .step-pip")];
+
+  const updateStepper = (currentStep) => {
+    if (!stepPips.length) return;
+    stepPips.forEach((pip) => {
+      const stepNum = parseInt(pip.dataset.step, 10);
+      pip.classList.toggle("is-active", stepNum === currentStep);
+      pip.classList.toggle("is-complete", stepNum < currentStep);
+    });
+  };
+
+  const computeActiveStep = () => {
+    const active = document.activeElement;
+    if (active === submitBtn) return 5;
+    if (active && active.name === "message") return 4;
+    if (active && ["name", "phone", "email"].includes(active.name)) return 3;
+    if (active && active.name === "location") return 2;
+    if (active && (active.id === "event-type-button" || active === trigger || active.closest?.("[data-date-picker]"))) return 1;
+
+    const values = readForm();
+    if (!values.eventType || !values.eventDate) return 1;
+    if (!values.location) return 2;
+    if (!values.name || !values.phone || !values.email) return 3;
+    if (!values.message) return 4;
+    return 5;
+  };
+
+  form.addEventListener("focusin", () => updateStepper(computeActiveStep()));
+  form.addEventListener("input", () => updateStepper(computeActiveStep()));
+  form.addEventListener("change", () => updateStepper(computeActiveStep()));
 
   const MONTHS = ["January", "February", "March", "April", "May", "June",
     "July", "August", "September", "October", "November", "December"];
@@ -45,6 +75,7 @@
   let viewYear;
   let viewMonth;
   let selected = "";
+  let rovingDate = "";
   let submitting = false;
 
   const localToday = () => {
@@ -99,17 +130,20 @@
     loadedMonths.add(key);
   }
 
-  async function showMonth(year, month, opts) {
+  async function showMonth(year, month, opts = {}) {
+    const { focusDate = "", focusDirection = 1, focus = false, force = false } = opts;
+    const offset = monthsFromToday(year, month);
+    if (offset < 0 || offset > MAX_MONTHS_AHEAD) return;
     viewYear = year;
     viewMonth = month;
     render();
     try {
-      await loadMonth(year, month, opts);
+      await loadMonth(year, month, { force });
       setCalMsg("");
     } catch {
       setCalMsg("Could not load availability. Please try again.");
     }
-    render();
+    render({ focusDate, focusDirection, focus });
   }
 
   /* ---------------------------------------------------------------------- rendering */
@@ -119,7 +153,44 @@
     return (year - ty) * 12 + (month - (tm - 1));
   };
 
-  function render() {
+  const setRovingTarget = (button, { focus = false } = {}) => {
+    if (!grid) return;
+    const selectable = [...grid.querySelectorAll('[data-status="available"]:not([disabled])')];
+    selectable.forEach((day) => day.setAttribute("tabindex", day === button ? "0" : "-1"));
+    rovingDate = button?.dataset.date || "";
+    if (focus && button) button.focus();
+  };
+
+  const chooseRovingTarget = ({ focusDate = "", focusDirection = 1 } = {}) => {
+    if (!grid) return null;
+    const selectable = [...grid.querySelectorAll('[data-status="available"]:not([disabled])')];
+    if (!selectable.length) return null;
+
+    const exact = (iso) => selectable.find((day) => day.dataset.date === iso);
+    const selectedTarget = selected ? exact(selected) : null;
+    if (selectedTarget) return selectedTarget;
+
+    const requestedTarget = focusDate ? exact(focusDate) : null;
+    if (requestedTarget) return requestedTarget;
+
+    if (focusDate) {
+      const ordered = focusDirection < 0 ? [...selectable].reverse() : selectable;
+      const directional = ordered.find((day) => (
+        focusDirection < 0 ? day.dataset.date < focusDate : day.dataset.date > focusDate
+      ));
+      if (directional) return directional;
+    }
+
+    const currentTarget = rovingDate ? exact(rovingDate) : null;
+    if (currentTarget) return currentTarget;
+
+    const todayTarget = exact(today);
+    if (todayTarget) return todayTarget;
+
+    return selectable.find((day) => day.dataset.date >= today) || selectable[0];
+  };
+
+  function render({ focusDate = "", focusDirection = 1, focus = false } = {}) {
     if (!grid || !calTitle) return;
 
     calTitle.textContent = `${MONTHS[viewMonth]} ${viewYear}`;
@@ -155,8 +226,8 @@
 
       parts.push(
         `<button type="button" class="${classes.join(" ")}" data-date="${iso}" data-status="${status}"` +
-        ` tabindex="${isSelected || (!selected && day === 1) ? 0 : -1}"` +
-        `${status === "past" || status === "loading" ? " disabled" : ""}` +
+        ' tabindex="-1"' +
+        `${selectable ? "" : " disabled"}` +
         `${isSelected ? ' aria-current="date"' : ""}` +
         ` aria-label="${prettyDate(iso)}, ${labels[status]}"` +
         `${selectable ? "" : ' aria-disabled="true"'}>${day}</button>`,
@@ -164,18 +235,19 @@
     }
 
     grid.innerHTML = parts.join("");
+    setRovingTarget(chooseRovingTarget({ focusDate, focusDirection }), { focus });
   }
 
   /* ----------------------------------------------------------------- picker control */
 
-  const setPickerOpen = (open) => {
+  const setPickerOpen = async (open) => {
     if (!trigger || !panel) return;
     trigger.setAttribute("aria-expanded", String(open));
     panel.hidden = !open;
     if (open) {
       trigger.removeAttribute("aria-invalid");
       setCalMsg("");
-      showMonth(viewYear, viewMonth);
+      await showMonth(viewYear, viewMonth, { focus: true });
     }
   };
 
@@ -189,6 +261,7 @@
     trigger?.removeAttribute("aria-invalid");
     setPickerOpen(false);
     trigger?.focus();
+    updateStepper(computeActiveStep());
   };
 
   const clearDate = () => {
@@ -206,12 +279,12 @@
 
   prevBtn?.addEventListener("click", () => {
     const d = new Date(viewYear, viewMonth - 1, 1);
-    showMonth(d.getFullYear(), d.getMonth());
+    showMonth(d.getFullYear(), d.getMonth(), { focus: true, focusDirection: -1 });
   });
 
   nextBtn?.addEventListener("click", () => {
     const d = new Date(viewYear, viewMonth + 1, 1);
-    showMonth(d.getFullYear(), d.getMonth());
+    showMonth(d.getFullYear(), d.getMonth(), { focus: true, focusDirection: 1 });
   });
 
   grid?.addEventListener("click", (event) => {
@@ -228,19 +301,51 @@
   });
 
   grid?.addEventListener("keydown", (event) => {
-    const steps = { ArrowLeft: -1, ArrowRight: 1, ArrowUp: -7, ArrowDown: 7 };
-    const step = steps[event.key];
-    if (!step) return;
-    event.preventDefault();
+    const active = document.activeElement.closest?.('[data-status="available"]');
+    if (!active || !grid.contains(active)) return;
 
-    const days = [...grid.querySelectorAll("[data-date]")];
-    const index = days.indexOf(document.activeElement);
-    const next = days[index + step];
-    if (next) {
-      days.forEach((d) => d.setAttribute("tabindex", "-1"));
-      next.setAttribute("tabindex", "0");
-      next.focus();
+    if (["Enter", " "].includes(event.key)) {
+      event.preventDefault();
+      selectDate(active.dataset.date);
+      return;
     }
+
+    const steps = { ArrowLeft: -1, ArrowRight: 1, ArrowUp: -7, ArrowDown: 7 };
+    let target;
+    let direction = 1;
+    const current = new Date(`${active.dataset.date}T12:00:00`);
+
+    if (event.key in steps) {
+      direction = Math.sign(steps[event.key]);
+      target = new Date(current);
+      target.setDate(target.getDate() + steps[event.key]);
+    } else if (event.key === "Home" || event.key === "End") {
+      direction = event.key === "Home" ? -1 : 1;
+      target = new Date(current);
+      target.setDate(target.getDate() + (event.key === "Home" ? -target.getDay() : 6 - target.getDay()));
+    } else if (event.key === "PageUp" || event.key === "PageDown") {
+      direction = event.key === "PageUp" ? -1 : 1;
+      const targetMonth = new Date(current.getFullYear(), current.getMonth() + direction, 1);
+      const targetDay = Math.min(current.getDate(), daysInMonth(targetMonth.getFullYear(), targetMonth.getMonth()));
+      target = new Date(targetMonth.getFullYear(), targetMonth.getMonth(), targetDay, 12);
+    } else {
+      return;
+    }
+
+    event.preventDefault();
+    const targetIso = isoOf(target.getFullYear(), target.getMonth(), target.getDate());
+    rovingDate = targetIso;
+
+    if (target.getFullYear() !== viewYear || target.getMonth() !== viewMonth) {
+      showMonth(target.getFullYear(), target.getMonth(), {
+        focusDate: targetIso,
+        focusDirection: direction,
+        focus: true,
+      });
+      return;
+    }
+
+    setRovingTarget(chooseRovingTarget({ focusDate: targetIso, focusDirection: direction }), { focus: true });
   });
 
   document.addEventListener("keydown", (event) => {
@@ -318,12 +423,15 @@
     form.reset();
     clearDate();
     if (eventTypeInput) eventTypeInput.value = "";
-    if (eventTypeLabel) eventTypeLabel.textContent = "Select an event";
+    // Must match the initial label and the placeholder option, or "Send another
+    // enquiry" leaves the control reading differently from a fresh page load.
+    if (eventTypeLabel) eventTypeLabel.textContent = "Select an event occasion";
     form.querySelectorAll('#event-type-list [role="option"]').forEach((option, index) => {
       option.setAttribute("aria-selected", String(index === 0));
     });
     availability.clear();
     loadedMonths.clear();
+    updateStepper(1);
   }
 
   form.addEventListener("submit", async (event) => {
@@ -397,6 +505,7 @@
     successPanel.querySelector("[data-success-location]").textContent = values.location;
 
     shell.dataset.state = "success";
+    updateStepper(5);
     shell.scrollIntoView({ behavior: reduceMotion ? "auto" : "smooth", block: "center" });
     successPanel.querySelector(".enquiry-success__title")?.focus();
   }
@@ -410,6 +519,7 @@
     successPanel.querySelector("[data-success-location]").textContent = "";
 
     shell.dataset.state = "form";
+    updateStepper(1);
     setStatus("", null);
     setCalMsg("");
     trigger?.removeAttribute("aria-invalid");
@@ -422,6 +532,7 @@
     form.querySelector('[name="name"]')?.focus();
   });
 
-  // Warm the calendar so the first open is instant and `today` comes from the server.
-  showMonth(viewYear, viewMonth).catch(() => {});
+  // Availability is intentionally loaded on deliberate calendar interaction.
+  // This keeps the initial page free of an unnecessary Edge Function request.
+  updateStepper(1);
 })();

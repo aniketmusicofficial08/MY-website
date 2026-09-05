@@ -1,0 +1,68 @@
+# Cloudflare Pages security headers.
+# https://developers.cloudflare.com/pages/configuration/headers/
+#
+# The Content-Security-Policy below is derived from the origins this site actually
+# uses, not from a generic template. Verified inputs:
+#   - zero inline <script> blocks (application/ld+json is data, not executed)
+#   - zero inline event handlers (onclick=, onload=, ...)
+#   - zero inline style="" attributes and zero <style> blocks
+#   - JS only touches CSSOM (element.style.setProperty), which CSP does not govern
+# That is why neither 'unsafe-inline' nor 'unsafe-eval' is required anywhere.
+#
+# External origins in use:
+#   fonts.googleapis.com  stylesheet          -> style-src
+#   fonts.gstatic.com     font files          -> font-src
+#   *.supabase.co         booking/availability -> connect-src
+#   cdn.jsdelivr.net      supabase-js ESM      -> script-src, ADMIN ONLY
+#   data: URIs            CSS grain texture    -> img-src
+#
+# If Cloudflare Turnstile is added later, the required delta is exactly:
+#   script-src  += https://challenges.cloudflare.com
+#   frame-src    = https://challenges.cloudflare.com
+# Do not add those until the widget actually ships.
+
+/*
+  Content-Security-Policy: default-src 'self'; script-src 'self'; style-src 'self' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data:; media-src 'self'; connect-src 'self' https://ynhjbeuwfbdsrmzbpeiy.supabase.co; object-src 'none'; base-uri 'self'; frame-ancestors 'none'; form-action 'self'; upgrade-insecure-requests
+  X-Content-Type-Options: nosniff
+  X-Frame-Options: DENY
+  Referrer-Policy: strict-origin-when-cross-origin
+  Permissions-Policy: accelerometer=(), autoplay=(self), camera=(), display-capture=(), encrypted-media=(), geolocation=(), gyroscope=(), magnetometer=(), microphone=(), midi=(), payment=(), usb=(), xr-spatial-tracking=()
+  Cross-Origin-Opener-Policy: same-origin
+  Cross-Origin-Resource-Policy: same-origin
+  X-Robots-Tag: noindex
+  # HSTS starts WITHOUT includeSubDomains and WITHOUT preload on purpose. Do not add
+  # either until every subdomain (including any future admin. host) is confirmed
+  # HTTPS-only - both are effectively irreversible for the max-age duration.
+  Strict-Transport-Security: max-age=31536000
+
+# The public site must be indexable; the blanket noindex above is a fail-closed
+# default so that any path added later is private until deliberately published.
+/
+  X-Robots-Tag: all
+
+/index.html
+  X-Robots-Tag: all
+
+/feedback.html
+  X-Robots-Tag: all
+
+/ahmedabad-live-singer-band.html
+  X-Robots-Tag: all
+
+/assets/*
+  X-Robots-Tag: all
+  Cache-Control: public, max-age=31536000, immutable
+
+/css/*
+  X-Robots-Tag: all
+
+/js/*
+  X-Robots-Tag: all
+
+# Admin is the only place that loads a third-party script (supabase-js from jsDelivr).
+# It gets its own policy so the public pages never allow an external script origin.
+# Nothing here may be cached or indexed.
+/admin/*
+  Content-Security-Policy: default-src 'self'; script-src 'self' https://cdn.jsdelivr.net; style-src 'self' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data:; media-src 'none'; connect-src 'self' https://ynhjbeuwfbdsrmzbpeiy.supabase.co; object-src 'none'; base-uri 'self'; frame-ancestors 'none'; form-action 'self'; upgrade-insecure-requests
+  Cache-Control: no-store, max-age=0
+  X-Robots-Tag: noindex, nofollow, noarchive

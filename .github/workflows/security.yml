@@ -1,0 +1,85 @@
+# Security and quality gates. Every pull request and every push to main runs these;
+# nothing reaches production without them passing.
+#
+# ACTION PINNING: the two actions below are first-party GitHub actions referenced by
+# major-version tag. Immutable commit-SHA pinning is preferred and is recorded as a
+# manual follow-up in docs/deployment-security.md - pinning requires resolving the
+# real SHAs, and a guessed SHA would simply break CI. To pin:
+#     gh api repos/actions/checkout/git/ref/tags/v4 --jq .object.sha
+#     gh api repos/actions/setup-node/git/ref/tags/v4 --jq .object.sha
+# then replace `@v4` with `@<sha>  # v4`.
+
+name: Security Gates
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+# Least privilege: these jobs only ever read the repository.
+permissions:
+  contents: read
+
+concurrency:
+  group: security-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  repository-policy:
+    name: Secrets, forbidden paths, file-size policy
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0          # full history so the secret scan sees every tracked file
+          persist-credentials: false
+      - name: Repository policy gate
+        run: python tests/check_repo_policy.py
+
+  resource-integrity:
+    name: Local references resolve, case-exactly
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      # Runs on Linux on purpose: it is the only place a case-mismatch that works on
+      # the Windows dev machine will actually fail, which is the point of the gate.
+      - name: Resource integrity gate
+        run: python tests/check_resources.py
+
+  code-security:
+    name: Dangerous sinks and injection surfaces
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Static code security gate
+        run: python tests/check_code_security.py
+
+  booking-contract:
+    name: create-enquiry validation contract
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Build in-process handler from the real Edge Function source
+        run: python tests/build_handler.py supabase/functions/create-enquiry/index.ts tests/.build/create-enquiry.handler.ts
+      - name: Booking endpoint behaviour suite
+        run: node --experimental-strip-types tests/create-enquiry.test.mjs
+
+  security-headers:
+    name: _headers policy is present and strict
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Assert the production header policy has not been weakened
+        run: python tests/check_headers.py
