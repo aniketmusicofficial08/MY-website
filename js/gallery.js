@@ -109,16 +109,40 @@
     if (!event.shiftKey && document.activeElement === items.at(-1)) { event.preventDefault(); items[0].focus(); }
   });
 
+  /* Rails are matched to their controls by name, not by "the first button in the
+     enclosing section". The performances section holds four rails, so a positional
+     lookup would wire every one of them to the first pair of arrows. */
   document.querySelectorAll("[data-performance-rail]").forEach((rail) => {
-    const section = rail.closest("section");
-    const previous = section?.querySelector("[data-rail-prev]");
-    const next = section?.querySelector("[data-rail-next]");
-    const move = (direction) => rail.scrollBy({ left: direction * rail.clientWidth * .82, behavior: reduceMotion ? "auto" : "smooth" });
+    const name = rail.dataset.performanceRail;
+    const scope = name ? document : rail.closest("section") ?? document;
+    const previous = scope.querySelector(name ? `[data-rail-prev="${name}"]` : "[data-rail-prev]");
+    const next = scope.querySelector(name ? `[data-rail-next="${name}"]` : "[data-rail-next]");
+
+    const move = (direction) => rail.scrollBy({
+      left: direction * rail.clientWidth * 0.82,
+      behavior: reduceMotion ? "auto" : "smooth",
+    });
+
+    /* An arrow that cannot move anything is disabled rather than left looking
+       live: a control must not pretend to work. */
+    const syncEnds = () => {
+      const max = rail.scrollWidth - rail.clientWidth;
+      if (previous) previous.disabled = rail.scrollLeft <= 1;
+      if (next) next.disabled = rail.scrollLeft >= max - 1;
+    };
+
     previous?.addEventListener("click", () => move(-1));
     next?.addEventListener("click", () => move(1));
+    rail.addEventListener("scroll", syncEnds, { passive: true });
+    window.addEventListener("resize", syncEnds, { passive: true });
+
     rail.addEventListener("keydown", (event) => {
       if (event.key === "ArrowLeft") { event.preventDefault(); move(-1); }
       if (event.key === "ArrowRight") { event.preventDefault(); move(1); }
+      if (event.key === "Home") { event.preventDefault(); rail.scrollTo({ left: 0, behavior: reduceMotion ? "auto" : "smooth" }); }
+      if (event.key === "End") { event.preventDefault(); rail.scrollTo({ left: rail.scrollWidth, behavior: reduceMotion ? "auto" : "smooth" }); }
     });
+
+    syncEnds();
   });
 })();

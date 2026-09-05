@@ -2,15 +2,22 @@
   "use strict";
 
   const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-  const isFinePointer = window.matchMedia("(hover: hover) and (pointer: fine)").matches;
 
-  /* ------------------------------------------------------------- 1. Reveal Animations */
-  const revealItems = document.querySelectorAll("[data-reveal]");
+  /* ------------------------------------------------------------- 1. Section reveals
+
+     `js-reveal` is what arms the hidden-then-revealed state in motion.css. It is
+     added here, from script, so a page whose JavaScript never runs renders fully
+     visible instead of blank. */
+  const revealItems = [...document.querySelectorAll("[data-reveal]")];
   document.documentElement.classList.add("js-reveal");
 
-  if (reduceMotion || !("IntersectionObserver" in window)) {
+  const showAllReveals = () => {
     document.documentElement.classList.add("reveal-done");
     revealItems.forEach((item) => item.classList.add("is-visible"));
+  };
+
+  if (reduceMotion || !("IntersectionObserver" in window)) {
+    showAllReveals();
   } else {
     const revealObserver = new IntersectionObserver((entries, observer) => {
       entries.forEach((entry) => {
@@ -18,59 +25,46 @@
         entry.target.classList.add("is-visible");
         observer.unobserve(entry.target);
       });
-    }, { threshold: 0.12 });
+    }, { rootMargin: "0px 0px -8% 0px", threshold: 0.05 });
+
     revealItems.forEach((item) => revealObserver.observe(item));
 
+    /* Safety net: if the observer has not fired within 3s (a broken layout, a
+       zero-height container), stop hiding content. */
     window.setTimeout(() => {
-      revealItems.forEach((item) => item.classList.add("is-visible"));
-      document.documentElement.classList.add("reveal-done");
+      if (revealItems.some((item) => !item.classList.contains("is-visible"))) {
+        const stillHidden = revealItems.filter((item) => {
+          const rect = item.getBoundingClientRect();
+          return !item.classList.contains("is-visible") && rect.top < window.innerHeight;
+        });
+        stillHidden.forEach((item) => item.classList.add("is-visible"));
+      }
     }, 3000);
   }
 
-  /* ------------------------------------------------------------- 2. Animated Stats Counters */
-  const counters = document.querySelectorAll("[data-counter]");
-  const animateCounter = (element) => {
-    const target = Number(element.dataset.counter);
-    if (reduceMotion) {
-      element.textContent = String(target);
-      return;
-    }
-    const duration = 1600;
-    const start = performance.now();
-    const tick = (now) => {
-      const progress = Math.min((now - start) / duration, 1);
-      const eased = 1 - Math.pow(1 - progress, 3);
-      element.textContent = String(Math.round(target * eased));
-      if (progress < 1) requestAnimationFrame(tick);
-    };
-    requestAnimationFrame(tick);
-  };
-
-  if ("IntersectionObserver" in window) {
-    const counterObserver = new IntersectionObserver((entries, observer) => {
-      entries.forEach((entry) => {
-        if (!entry.isIntersecting) return;
-        animateCounter(entry.target);
-        observer.unobserve(entry.target);
-      });
-    }, { threshold: 0.6 });
-    counters.forEach((counter) => counterObserver.observe(counter));
-  } else {
-    counters.forEach(animateCounter);
+  /* ------------------------------------------------------------- 2. Hero entrance */
+  const arrival = document.querySelector(".arrival");
+  if (arrival) {
+    // One frame later, so the initial state is painted before the transition runs.
+    requestAnimationFrame(() => requestAnimationFrame(() => arrival.classList.add("is-live")));
   }
 
-  /* ------------------------------------------------------------- 3. Navigation Spy */
+  /* ------------------------------------------------------------- 3. Current-section spy */
   const sections = [...document.querySelectorAll("main section[id]")];
   const navLinks = [...document.querySelectorAll('.nav-menu a[href^="#"]')];
-  if ("IntersectionObserver" in window) {
-    const sectionObserver = new IntersectionObserver((entries) => {
-      const activeEntry = entries
-        .filter((entry) => entry.isIntersecting)
-        .sort((a, b) => b.intersectionRatio - a.intersectionRatio)[0];
-      if (!activeEntry) return;
-      navLinks.forEach((link) => link.toggleAttribute("aria-current", link.getAttribute("href") === `#${activeEntry.target.id}`));
-    }, { rootMargin: "-28% 0px -58%", threshold: [0, 0.1] });
-    sections.forEach((section) => sectionObserver.observe(section));
+
+  if (sections.length && navLinks.length && "IntersectionObserver" in window) {
+    const spy = new IntersectionObserver((entries) => {
+      entries.forEach((entry) => {
+        if (!entry.isIntersecting) return;
+        navLinks.forEach((link) => {
+          const matches = link.getAttribute("href") === `#${entry.target.id}`;
+          if (matches) link.setAttribute("aria-current", "true");
+          else if (link.getAttribute("aria-current") === "true") link.removeAttribute("aria-current");
+        });
+      });
+    }, { rootMargin: "-45% 0px -50% 0px" });
+    sections.forEach((section) => spy.observe(section));
   }
 
   /* ------------------------------------------------------------- 4. Custom Select (Event Occasion) */
@@ -162,151 +156,50 @@
     if (customSelect && !customSelect.contains(event.target)) setSelectOpen(false);
   });
 
-  /* ------------------------------------------------------------- 5. Acoustic Moodboard Switcher (Act 03) */
-  const moodboard = document.querySelector("[data-moodboard]");
-  if (moodboard) {
-    const moodTabs = [...moodboard.querySelectorAll('[role="tab"]')];
-    const moodPanels = [...moodboard.querySelectorAll('[role="tabpanel"]')];
+  /* ------------------------------------------------------------- 5. Scroll ruler
 
-    const switchMood = (tab) => {
-      moodTabs.forEach((item) => {
-        const isSelected = item === tab;
-        item.setAttribute("aria-selected", String(isSelected));
-        item.tabIndex = isSelected ? 0 : -1;
-      });
-      moodPanels.forEach((panel) => {
-        const isMatching = panel.id === tab.getAttribute("aria-controls");
-        panel.hidden = !isMatching;
-        panel.classList.toggle("is-active", isMatching);
-      });
+     A 2px reading-progress rule across the top of the viewport. It writes one
+     custom property on one element and is throttled to the frame rate, so it
+     costs a single style recalculation per frame at most. */
+  const ruler = document.querySelector("[data-scroll-ruler]");
+  if (ruler && !reduceMotion) {
+    let ticking = false;
+
+    const paint = () => {
+      const doc = document.documentElement;
+      const max = doc.scrollHeight - window.innerHeight;
+      const pct = max > 0 ? Math.min(100, Math.max(0, (window.scrollY / max) * 100)) : 0;
+      ruler.style.setProperty("--progress", `${pct.toFixed(2)}%`);
+      ticking = false;
     };
 
-    moodTabs.forEach((tab, index) => {
-      tab.addEventListener("click", () => switchMood(tab));
-      tab.addEventListener("keydown", (event) => {
-        if (!["ArrowLeft", "ArrowRight", "ArrowUp", "ArrowDown", "Home", "End"].includes(event.key)) return;
-        event.preventDefault();
-        const nextIndex = event.key === "Home" ? 0
-          : event.key === "End" ? moodTabs.length - 1
-          : (index + (["ArrowRight", "ArrowDown"].includes(event.key) ? 1 : -1) + moodTabs.length) % moodTabs.length;
-        switchMood(moodTabs[nextIndex]);
-        moodTabs[nextIndex].focus();
-      });
-    });
-  }
-
-  /* ------------------------------------------------------------- 6. Story Chapters Sticky Sync (Act 06) */
-  const storyCards = [...document.querySelectorAll("[data-story-target]")];
-  const storyImages = [...document.querySelectorAll("[data-story-img]")];
-
-  if (storyCards.length && storyImages.length && "IntersectionObserver" in window) {
-    const storyObserver = new IntersectionObserver((entries) => {
-      entries.forEach((entry) => {
-        if (entry.isIntersecting && entry.intersectionRatio >= 0.4) {
-          const targetId = entry.target.dataset.storyTarget;
-          storyCards.forEach((c) => c.classList.toggle("is-active", c === entry.target));
-          storyImages.forEach((img) => img.classList.toggle("is-active", img.dataset.storyImg === targetId));
-        }
-      });
-    }, { rootMargin: "-20% 0px -40%", threshold: [0.4] });
-
-    storyCards.forEach((card) => storyObserver.observe(card));
-  }
-
-  /* ------------------------------------------------------------- 7. Waveform Scroll Progress Line */
-  const waveformBars = [...document.querySelectorAll(".waveform-bar")];
-  if (waveformBars.length) {
-    const updateWaveform = () => {
-      const scrollY = window.scrollY;
-      const maxScroll = document.documentElement.scrollHeight - window.innerHeight;
-      if (maxScroll <= 0) return;
-      const ratio = scrollY / maxScroll;
-      const activeCount = Math.ceil(ratio * waveformBars.length);
-      waveformBars.forEach((bar, idx) => {
-        bar.classList.toggle("is-active", idx < activeCount);
-      });
+    const onScroll = () => {
+      if (ticking) return;
+      ticking = true;
+      requestAnimationFrame(paint);
     };
-    window.addEventListener("scroll", updateWaveform, { passive: true });
-    updateWaveform();
+
+    window.addEventListener("scroll", onScroll, { passive: true });
+    window.addEventListener("resize", onScroll, { passive: true });
+    paint();
+  } else if (ruler) {
+    ruler.hidden = true;
   }
 
-  /* ------------------------------------------------------------- 8. Custom Cursor (Desktop Fine Pointer) */
-  const cursor = document.querySelector("[data-cursor]");
-  if (cursor && isFinePointer && !reduceMotion) {
-    let mouseX = -100;
-    let mouseY = -100;
-    let currentX = -100;
-    let currentY = -100;
+  /* ------------------------------------------------------------- 6. Mobile booking pill
 
-    window.addEventListener("pointermove", (event) => {
-      mouseX = event.clientX;
-      mouseY = event.clientY;
-    }, { passive: true });
-
-    const renderCursor = () => {
-      currentX += (mouseX - currentX) * 0.2;
-      currentY += (mouseY - currentY) * 0.2;
-      cursor.style.transform = `translate(${currentX}px, ${currentY}px)`;
-      requestAnimationFrame(renderCursor);
-    };
-    requestAnimationFrame(renderCursor);
-
-    // Contextual cursor states
-    document.querySelectorAll("a, button, [role='button']").forEach((el) => {
-      el.addEventListener("pointerenter", () => cursor.classList.add("is-hover"));
-      el.addEventListener("pointerleave", () => cursor.classList.remove("is-hover"));
-    });
-
-    document.querySelectorAll("[data-video], .reel-card").forEach((el) => {
-      el.addEventListener("pointerenter", () => {
-        cursor.classList.add("is-media");
-        cursor.textContent = "PLAY";
-      });
-      el.addEventListener("pointerleave", () => {
-        cursor.classList.remove("is-media");
-        cursor.textContent = "";
-      });
-    });
-
-    document.querySelectorAll("[data-full]").forEach((el) => {
-      el.addEventListener("pointerenter", () => {
-        cursor.classList.add("is-media");
-        cursor.textContent = "VIEW";
-      });
-      el.addEventListener("pointerleave", () => {
-        cursor.classList.remove("is-media");
-        cursor.textContent = "";
-      });
-    });
-  }
-
-  /* ------------------------------------------------------------- 9. Magnetic CTA Buttons */
-  if (isFinePointer && !reduceMotion) {
-    document.querySelectorAll(".btn-magnetic").forEach((btn) => {
-      btn.addEventListener("mousemove", (event) => {
-        const rect = btn.getBoundingClientRect();
-        const x = event.clientX - (rect.left + rect.width / 2);
-        const y = event.clientY - (rect.top + rect.height / 2);
-        btn.style.transform = `translate(${x * 0.18}px, ${y * 0.18}px)`;
-      });
-      btn.addEventListener("mouseleave", () => {
-        btn.style.transform = "none";
-      });
-    });
-  }
-
-  /* ------------------------------------------------------------- 10. Mobile Sticky Booking Pill */
-  const mobilePill = document.querySelector("[data-mobile-pill]");
-  const connectSection = document.querySelector("#connect");
-  if (mobilePill && connectSection && "IntersectionObserver" in window) {
+     Hidden while the booking desk is on screen, so it never covers the form it
+     points at. */
+  const pill = document.querySelector("[data-mobile-pill]");
+  const connect = document.querySelector("#connect");
+  if (pill && connect && "IntersectionObserver" in window) {
     const pillObserver = new IntersectionObserver(([entry]) => {
-      mobilePill.classList.toggle("is-hidden", entry.isIntersecting);
-    }, { rootMargin: "0px", threshold: 0.05 });
-    pillObserver.observe(connectSection);
+      pill.classList.toggle("is-hidden", entry.isIntersecting);
+    }, { threshold: 0.08 });
+    pillObserver.observe(connect);
   }
 
-  /* ------------------------------------------------------------- 11. Year Updater */
-  const yearEl = document.querySelector("[data-year]");
-  if (yearEl) yearEl.textContent = String(new Date().getFullYear());
-
+  /* ------------------------------------------------------------- 7. Footer year */
+  const year = document.querySelector("[data-year]");
+  if (year) year.textContent = String(new Date().getFullYear());
 })();

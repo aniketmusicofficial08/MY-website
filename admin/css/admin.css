@@ -1,20 +1,22 @@
 /* Aniket Patel & Band — admin dashboard.
-   Same palette and type as the public site: black, charcoal, gold, cream. */
+   Aligned to the public site's "Live, in every frame" tokens: charcoal ground,
+   ivory text, copper as the working accent. Only the palette and the type stack
+   move; every layout rule, control and workflow below is unchanged. */
 
 :root {
-  --ink: #0a0907;
-  --ink-soft: #11100d;
-  --charcoal: #171510;
-  --cream: #f2ead9;
-  --cream-muted: #b9b09f;
-  --gold: #d6a84f;
-  --gold-light: #f0d38a;
-  --amber: #a95f24;
-  --line: rgba(242, 234, 217, .14);
-  --avail: #6ba97c;
-  --busy: #c4604c;
-  --blocked: #8f7c4a;
-  --serif: "Cormorant Garamond", Georgia, serif;
+  --ink: #17140f;
+  --ink-soft: #1d1913;
+  --charcoal: #221d16;
+  --cream: #f5f1e7;
+  --cream-muted: #c4bcac;
+  --gold: #c8aa76;
+  --gold-light: #e0cca7;
+  --amber: #b4652a;
+  --line: rgba(245, 241, 231, .14);
+  --avail: #4f7d59;
+  --busy: #a8442f;
+  --blocked: #8a7440;
+  --serif: "Playfair Display", "Cormorant Garamond", Georgia, serif;
   --sans: "DM Sans", Arial, sans-serif;
   --ease: cubic-bezier(.2, .8, .2, 1);
 }

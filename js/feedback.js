@@ -47,6 +47,10 @@
     button.setAttribute("aria-label", `Play customer feedback story ${number}`);
     poster.src = story.poster;
     poster.alt = `Customer feedback video poster ${number}`;
+    // Intrinsic size of the supplied posters. Without it the card reserves no
+    // space and the grid shifts as each frame decodes.
+    poster.width = 720;
+    poster.height = 1280;
     poster.loading = "lazy";
     poster.decoding = "async";
     meta.className = "feedback-video-card__meta";

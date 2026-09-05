@@ -69,14 +69,11 @@
 }
 
 .planner-stepper {
-  margin-top: 20px;
-  width: 100%;
-}
-
-.planner-step-indicator {
   display: grid;
   grid-template-columns: repeat(5, 1fr);
   gap: 12px;
+  margin-top: 20px;
+  width: 100%;
 }
 
 .step-pip {
@@ -119,7 +116,7 @@
 }
 
 @media (max-width: 680px) {
-  .planner-step-indicator {
+  .planner-stepper {
     gap: 6px;
   }
   .step-pip {

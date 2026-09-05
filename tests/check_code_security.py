@@ -91,6 +91,36 @@ def main() -> int:
         if "req.headers.get(\"content-type\")" not in text and "Deno.serve" in text:
             warnings.append(f"{rel}  no Content-Type enforcement on the request (tracked as P2)")
 
+    # ---------------------------------------------------------------- regressions
+    # Public-page scripts render only through DOM APIs. The booking calendar used
+    # to build its month grid by interpolating the availability endpoint's
+    # `status` field into an HTML string; these two assertions keep that from
+    # coming back. This is a static check, not a penetration test.
+    booking = ROOT / "js" / "booking.js"
+    if booking.exists():
+        text = booking.read_text(encoding="utf-8", errors="replace")
+        for lineno, line in enumerate(text.splitlines(), 1):
+            if line.strip().startswith(("//", "*", "/*")):
+                continue
+            if ".innerHTML" in line:
+                failures.append(
+                    f"js/booking.js:{lineno}  calendar must render via DOM APIs, not innerHTML"
+                )
+        if "CAL_STATUSES" not in text:
+            failures.append(
+                "js/booking.js  availability `status` must be validated against a closed set"
+            )
+
+    for name in ("js/booking.js", "js/gallery.js", "js/main.js", "js/shell.js", "js/feedback.js"):
+        path = ROOT / name
+        if not path.exists():
+            continue
+        for lineno, line in enumerate(path.read_text(encoding="utf-8", errors="replace").splitlines(), 1):
+            if line.strip().startswith(("//", "*", "/*")):
+                continue
+            if ".innerHTML" in line:
+                failures.append(f"{name}:{lineno}  public script must not assign innerHTML")
+
     print("static code security:")
     for w in warnings:
         print(f"  WARN  {w}")

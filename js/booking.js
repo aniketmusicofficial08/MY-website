@@ -63,6 +63,9 @@
   const WEEKDAYS = ["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"];
   const MAX_MONTHS_AHEAD = 24;
   const EMAIL_RE = /^[^@\s]+@[^@\s]+\.[A-Za-z]{2,}$/;
+  const DATE_RE = /^\d{4}-\d{2}-\d{2}$/;
+  /* The closed set of day states this calendar can render. */
+  const CAL_STATUSES = new Set(["available", "booked", "blocked", "past", "loading"]);
 
   const pad = (n) => String(n).padStart(2, "0");
   const isoOf = (y, m, d) => `${y}-${pad(m + 1)}-${pad(d)}`;
@@ -125,8 +128,18 @@
     const data = await res.json();
     if (!data || !data.ok) throw new Error("availability_unavailable");
 
-    today = data.today;
-    data.days.forEach((day) => availability.set(day.date, day.status));
+    /* The response crosses a trust boundary. `status` is constrained to the set
+       this UI knows how to render, and `date` must be a plain ISO day, so a
+       malformed or hostile payload can never reach the DOM. Anything else is
+       recorded as "blocked", which fails closed: an unknown day is offered as
+       unavailable rather than bookable. */
+    if (typeof data.today === "string" && DATE_RE.test(data.today)) today = data.today;
+    if (Array.isArray(data.days)) {
+      data.days.forEach((day) => {
+        if (!day || typeof day.date !== "string" || !DATE_RE.test(day.date)) return;
+        availability.set(day.date, CAL_STATUSES.has(day.status) ? day.status : "blocked");
+      });
+    }
     loadedMonths.add(key);
   }
 
@@ -200,41 +213,54 @@
 
     const firstWeekday = new Date(viewYear, viewMonth, 1).getDay();
     const total = daysInMonth(viewYear, viewMonth);
-    const parts = [];
+
+    const LABELS = {
+      available: "available",
+      booked: "already booked",
+      blocked: "unavailable",
+      past: "in the past",
+      loading: "loading availability",
+    };
+
+    /* Built with DOM APIs rather than an HTML string. Nothing here is parsed as
+       markup, so `status` - the one value that originates outside this file -
+       cannot escape its attribute even if the ingestion guard were bypassed. */
+    const frag = document.createDocumentFragment();
 
     for (let i = 0; i < firstWeekday; i += 1) {
-      parts.push('<span class="date-picker__day date-picker__day--empty" aria-hidden="true"></span>');
+      const filler = document.createElement("span");
+      filler.className = "date-picker__day date-picker__day--empty";
+      filler.setAttribute("aria-hidden", "true");
+      frag.append(filler);
     }
 
     for (let day = 1; day <= total; day += 1) {
       const iso = isoOf(viewYear, viewMonth, day);
       const known = availability.get(iso);
-      const status = iso < today ? "past" : (known || "loading");
+      const raw = iso < today ? "past" : (known || "loading");
+      // Second gate, at the sink: only a known state ever reaches the DOM.
+      const status = CAL_STATUSES.has(raw) ? raw : "blocked";
       const isSelected = iso === selected;
       const selectable = status === "available";
 
-      const classes = ["date-picker__day", `date-picker__day--${status}`];
-      if (isSelected) classes.push("date-picker__day--selected");
-
-      const labels = {
-        available: "available",
-        booked: "already booked",
-        blocked: "unavailable",
-        past: "in the past",
-        loading: "loading availability",
-      };
-
-      parts.push(
-        `<button type="button" class="${classes.join(" ")}" data-date="${iso}" data-status="${status}"` +
-        ' tabindex="-1"' +
-        `${selectable ? "" : " disabled"}` +
-        `${isSelected ? ' aria-current="date"' : ""}` +
-        ` aria-label="${prettyDate(iso)}, ${labels[status]}"` +
-        `${selectable ? "" : ' aria-disabled="true"'}>${day}</button>`,
-      );
+      const button = document.createElement("button");
+      button.type = "button";
+      button.classList.add("date-picker__day", `date-picker__day--${status}`);
+      if (isSelected) button.classList.add("date-picker__day--selected");
+      button.dataset.date = iso;
+      button.dataset.status = status;
+      button.tabIndex = -1;
+      if (!selectable) {
+        button.disabled = true;
+        button.setAttribute("aria-disabled", "true");
+      }
+      if (isSelected) button.setAttribute("aria-current", "date");
+      button.setAttribute("aria-label", `${prettyDate(iso)}, ${LABELS[status]}`);
+      button.textContent = String(day);
+      frag.append(button);
     }
 
-    grid.innerHTML = parts.join("");
+    grid.replaceChildren(frag);
     setRovingTarget(chooseRovingTarget({ focusDate, focusDirection }), { focus });
   }
 
