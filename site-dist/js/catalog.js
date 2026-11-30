@@ -197,6 +197,19 @@ export const VIDEOS = [
 
 export const PHOTOS = [
   {
+    id: "photo-vocal-spotlight",
+    category: "portraits",
+    categoryLabel: "Acoustic & Portraits",
+    title: "Under the Stage Lights",
+    caption: "A vocalist in an embroidered white jacket sings against a brightly lit stage backdrop.",
+    src: "assets/media/images/vocal-spotlight-1536.webp",
+    srcset: "assets/media/images/vocal-spotlight-600.webp 600w, assets/media/images/vocal-spotlight-1536.webp 1536w",
+    width: 1536,
+    height: 1024,
+    orientation: "landscape",
+    featured: true,
+  },
+  {
     id: "photo-band-night",
     category: "stage-crowd",
     categoryLabel: "Stage, Band & Crowd",
