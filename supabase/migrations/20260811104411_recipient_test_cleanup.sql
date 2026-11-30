@@ -6,7 +6,7 @@
 --
 -- Every delete is scoped by the ZZTEST marker or the throwaway apb-verify.dev domain, so
 -- genuine enquiries, reservations, calendar blocks and audit history are left untouched.
--- The real admin account (aniketmusicofficial08@gmail.com) is never affected.
+-- The real admin account is never affected.
 
 delete from public.booking_audit_log
 where enquiry_id in (select id from public.booking_enquiries where name like 'ZZTEST%')

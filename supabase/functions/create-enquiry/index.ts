@@ -2,7 +2,10 @@
 // No JWT required. All validation is repeated here even though the client also validates,
 // and the authoritative availability re-check happens inside the create_enquiry RPC.
 
-import { createClient } from "jsr:@supabase/supabase-js@2";
+import { createClient } from "jsr:@supabase/supabase-js@2.119.2";
+import { BodyReadError, readJsonObject } from "../_shared/request-body.js";
+import { isValidIsoDate } from "../_shared/date.js";
+import { recordEmailAudit } from "../_shared/email-audit.js";
 
 const EVENT_TYPES = [
   "Weddings", "Corporate Events", "Private Parties", "Birthdays", "Anniversaries",
@@ -10,9 +13,7 @@ const EVENT_TYPES = [
 ];
 
 const OWNER_EMAIL = "aniketmusicofficial08@gmail.com";
-const MAX_BODY_BYTES = 16_000;
 const EMAIL_RE = /^[^@\s]+@[^@\s]+\.[A-Za-z]{2,}$/;
-const DATE_RE = /^\d{4}-\d{2}-\d{2}$/;
 
 const cors = {
   "Access-Control-Allow-Origin": "*",
@@ -20,10 +21,10 @@ const cors = {
   "Access-Control-Allow-Methods": "POST, OPTIONS",
 };
 
-const json = (body: unknown, status = 200) =>
+const json = (body: unknown, status = 200, headers: Record<string, string> = {}) =>
   new Response(JSON.stringify(body), {
     status,
-    headers: { ...cors, "Content-Type": "application/json" },
+    headers: { ...cors, "Content-Type": "application/json", ...headers },
   });
 
 const esc = (value: unknown) =>
@@ -48,7 +49,7 @@ const todayInIndia = () =>
 
 const clean = (value: unknown) => typeof value === "string" ? value.trim().replace(/\s+/g, " ") : "";
 const cleanMultiline = (value: unknown) =>
-  typeof value === "string" ? value.trim().replace(/[ \t]+/g, " ").slice(0, 2000) : "";
+  typeof value === "string" ? value.trim().replace(/[ \t]+/g, " ") : "";
 
 function ownerEmailHtml(row: Record<string, string>) {
   const rows = [
@@ -108,9 +109,8 @@ async function sendOwnerEmail(row: Record<string, string>): Promise<EmailOutcome
       }),
     });
 
-    const text = await res.text();
     let parsed: Record<string, unknown> = {};
-    try { parsed = JSON.parse(text); } catch { parsed = { raw: text.slice(0, 500) }; }
+    try { parsed = await readJsonObject(res); } catch { /* The HTTP outcome remains authoritative. */ }
 
     const detail: Record<string, unknown> = {
       provider: "resend",
@@ -118,28 +118,20 @@ async function sendOwnerEmail(row: Record<string, string>): Promise<EmailOutcome
       from,
       to: OWNER_EMAIL,
       using_fallback_sender: usingFallbackSender,
-      message_id: parsed.id ?? null,
-      error: res.ok ? null : parsed,
-      // Shape of the credential — never any part of its value. Distinguishes a truncated
-      // paste, stray whitespace, or the wrong kind of secret entirely.
-      key_shape: {
-        length: apiKey.length,
-        has_re_prefix: apiKey.startsWith("re_"),
-        has_surrounding_whitespace: apiKey !== apiKey.trim(),
-        has_inner_whitespace: /\s/.test(apiKey.trim()),
-      },
+      message_id: typeof parsed.id === "string" ? parsed.id : null,
+      error: res.ok ? null : "provider_rejected",
     };
 
     if (!res.ok) {
-      console.error("resend_owner_email_failed", res.status, text);
+      console.error("resend_owner_email_failed", res.status);
       return { status: "failed", detail };
     }
     // Resend accepted the message for delivery. This is not proof of inbox delivery.
-    console.log("resend_owner_email_accepted", text);
+    console.log("resend_owner_email_accepted");
     return { status: "sent", detail };
   } catch (err) {
-    console.error("resend_owner_email_error", String(err));
-    return { status: "failed", detail: { provider: "resend", error: String(err) } };
+    console.error("resend_owner_email_error");
+    return { status: "failed", detail: { provider: "resend", error: "provider_unreachable" } };
   }
 }
 
@@ -148,15 +140,7 @@ Deno.serve(async (req: Request) => {
   if (req.method !== "POST") return json({ ok: false, error: "method_not_allowed" }, 405);
 
   try {
-    const raw = await req.text();
-    if (raw.length > MAX_BODY_BYTES) return json({ ok: false, error: "payload_too_large" }, 413);
-
-    let body: Record<string, unknown>;
-    try {
-      body = JSON.parse(raw);
-    } catch {
-      return json({ ok: false, error: "invalid_json" }, 400);
-    }
+    const body = await readJsonObject(req);
 
     // Honeypot: real people never fill this. Answer 200 so bots learn nothing.
     if (clean(body.company) !== "" || clean(body.website) !== "") {
@@ -175,17 +159,13 @@ Deno.serve(async (req: Request) => {
       json({ ok: false, error, field }, 400);
 
     if (name.length < 2 || name.length > 120) return invalid("name");
-    if (phone.length < 6 || phone.length > 32 || !/^[\d+()\-\s]+$/.test(phone)) return invalid("phone");
+    if (phone.length > 32 || !/^[\d+()\-\s]+$/.test(phone) || !/^\d{10,15}$/.test(phone.replace(/\D/g, ""))) return invalid("phone");
     if (email.length > 254 || !EMAIL_RE.test(email)) return invalid("email");
     if (!EVENT_TYPES.includes(eventType)) return invalid("eventType");
-    if (!DATE_RE.test(eventDate)) return invalid("eventDate");
+    if (!isValidIsoDate(eventDate)) return invalid("eventDate");
     if (location.length < 2 || location.length > 200) return invalid("location");
-    if (message.length < 1 || message.length > 2000) return invalid("message");
+    if (message.length > 2000) return invalid("message");
 
-    const parsed = new Date(`${eventDate}T00:00:00Z`);
-    if (Number.isNaN(parsed.getTime()) || parsed.toISOString().slice(0, 10) !== eventDate) {
-      return invalid("eventDate");
-    }
     if (eventDate < todayInIndia()) return invalid("eventDate", "event_date_in_past");
 
     const supabase = createClient(
@@ -206,22 +186,28 @@ Deno.serve(async (req: Request) => {
     });
 
     if (error) {
-      console.error("create_enquiry_rpc_error", error.message);
+      console.error("create_enquiry_rpc_error");
       return json({ ok: false, error: "server_error" }, 500);
     }
     if (!data?.ok) {
       const code = data?.error ?? "server_error";
+      if (code === "rate_limited") {
+        const retry = Math.max(1, Math.min(86400, Number(data.retry_after_seconds) || 3600));
+        return json({ ok: false, error: code }, 429, { "Retry-After": String(Math.ceil(retry)) });
+      }
       const status = code === "date_unavailable" ? 409 : 400;
       return json({ ok: false, error: code }, status);
     }
 
+    // Retries must not create another audit row or send another owner email.
+    if (data.duplicate) return json({ ok: true, enquiryId: null });
     const enquiryId = data.enquiry_id as string;
 
     const outcome = await sendOwnerEmail({
       name, phone, email, event_type: eventType,
       event_date: eventDate, location, message,
     });
-    await supabase.rpc("record_email_attempt", {
+    await recordEmailAudit(supabase, "record_email_attempt", {
       p_enquiry_id: enquiryId,
       p_kind: "new_enquiry",
       p_status: outcome.status,
@@ -232,7 +218,8 @@ Deno.serve(async (req: Request) => {
     // provider details.
     return json({ ok: true, enquiryId });
   } catch (err) {
-    console.error("create_enquiry_unhandled", String(err));
+    if (err instanceof BodyReadError) return json({ ok: false, error: err.message }, err.status);
+    console.error("create_enquiry_unhandled");
     return json({ ok: false, error: "server_error" }, 500);
   }
 });

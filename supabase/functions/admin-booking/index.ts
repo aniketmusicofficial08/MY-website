@@ -4,7 +4,9 @@
 // the auth server, then the resolved user id is checked against admin_users. Only after both
 // pass is the atomic RPC invoked — and the RPC re-verifies admin status itself.
 
-import { createClient } from "jsr:@supabase/supabase-js@2";
+import { createClient } from "jsr:@supabase/supabase-js@2.119.2";
+import { BodyReadError, readJsonObject } from "../_shared/request-body.js";
+import { recordEmailAudit } from "../_shared/email-audit.js";
 
 const ACTIONS = ["approve", "deny", "cancel", "retry_approval_email"] as const;
 type Action = typeof ACTIONS[number];
@@ -134,9 +136,8 @@ async function sendApprovalEmail(row: {
       }),
     });
 
-    const text = await res.text();
     let parsed: Record<string, unknown> = {};
-    try { parsed = JSON.parse(text); } catch { parsed = { raw: text.slice(0, 500) }; }
+    try { parsed = await readJsonObject(res); } catch { /* The HTTP outcome remains authoritative. */ }
 
     const detail = {
       provider: "resend",
@@ -144,20 +145,20 @@ async function sendApprovalEmail(row: {
       from,
       to: row.email,
       using_fallback_sender: usingFallbackSender,
-      message_id: parsed.id ?? null,
-      error: res.ok ? null : parsed,
+      message_id: typeof parsed.id === "string" ? parsed.id : null,
+      error: res.ok ? null : "provider_rejected",
     };
 
     if (!res.ok) {
-      console.error("resend_approval_email_failed", res.status, text);
+      console.error("resend_approval_email_failed", res.status);
       return { status: "failed", detail };
     }
     // Accepted for delivery by the provider. Not proof of inbox delivery.
-    console.log("resend_approval_email_accepted", text);
+    console.log("resend_approval_email_accepted");
     return { status: "sent", detail };
   } catch (err) {
-    console.error("resend_approval_email_error", String(err));
-    return { status: "failed", detail: { provider: "resend", error: String(err) } };
+    console.error("resend_approval_email_error");
+    return { status: "failed", detail: { provider: "resend", error: "provider_unreachable" } };
   }
 }
 
@@ -189,14 +190,14 @@ Deno.serve(async (req: Request) => {
       .eq("active", true)
       .maybeSingle();
     if (adminError) {
-      console.error("admin_lookup_error", adminError.message);
+      console.error("admin_lookup_error");
       return json({ ok: false, error: "server_error" }, 500);
     }
     if (!admin) return json({ ok: false, error: "not_authorized" }, 403);
 
     // The browser may name an action and an enquiry id. Nothing else is ever trusted —
     // in particular, no email address is read from the request body.
-    const body = await req.json().catch(() => ({}));
+    const body = await readJsonObject(req);
     const action = String(body?.action ?? "") as Action;
     const enquiryId = String(body?.enquiryId ?? "");
 
@@ -211,27 +212,36 @@ Deno.serve(async (req: Request) => {
         .eq("id", enquiryId)
         .maybeSingle();
       if (error) {
-        console.error("retry_lookup_error", error.message);
+        console.error("retry_lookup_error");
         return json({ ok: false, error: "server_error" }, 500);
       }
       if (!row) return json({ ok: false, error: "enquiry_not_found" }, 404);
       if (row.status !== "approved") return json({ ok: false, error: "enquiry_not_approved" }, 409);
 
       // The reservation must already exist; retry sends mail only and never re-approves.
-      const { count } = await supabase
+      const { count, error: reservationError } = await supabase
         .from("booking_reservations")
         .select("id", { count: "exact", head: true })
         .eq("enquiry_id", enquiryId)
         .eq("active", true);
+      if (reservationError) {
+        console.error("retry_reservation_lookup_error");
+        return json({ ok: false, error: "server_error" }, 500);
+      }
       if (!count) return json({ ok: false, error: "reservation_missing" }, 409);
 
       const outcome = await sendApprovalEmail(row);
-      await supabase.rpc("record_email_attempt", {
+      const outcomeRecorded = await recordEmailAudit(supabase, "record_email_attempt", {
         p_enquiry_id: enquiryId, p_kind: "approval",
         p_status: outcome.status, p_detail: outcome.detail,
       });
-      await supabase.rpc("log_email_retry", { p_enquiry_id: enquiryId, p_admin_id: user.id });
-      return json({ ok: true, emailStatus: outcome.status });
+      const retryRecorded = await recordEmailAudit(supabase, "log_email_retry", {
+        p_enquiry_id: enquiryId, p_admin_id: user.id,
+      });
+      return json({
+        ok: true, emailStatus: outcome.status,
+        ...(!outcomeRecorded || !retryRecorded ? { emailLoggingFailed: true } : {}),
+      });
     }
 
     const rpcName = action === "approve"
@@ -245,7 +255,7 @@ Deno.serve(async (req: Request) => {
       p_admin_id: user.id,
     });
     if (error) {
-      console.error(`${rpcName}_error`, error.message);
+      console.error(`${rpcName}_error`);
       return json({ ok: false, error: "server_error" }, 500);
     }
     if (!data?.ok) {
@@ -262,14 +272,18 @@ Deno.serve(async (req: Request) => {
       name: data.name, email: data.email, event_type: data.event_type,
       event_date: data.event_date, location: data.location,
     });
-    await supabase.rpc("record_email_attempt", {
+    const outcomeRecorded = await recordEmailAudit(supabase, "record_email_attempt", {
       p_enquiry_id: enquiryId, p_kind: "approval",
       p_status: outcome.status, p_detail: outcome.detail,
     });
 
-    return json({ ok: true, reservationId: data.reservation_id, emailStatus: outcome.status });
+    return json({
+      ok: true, reservationId: data.reservation_id, emailStatus: outcome.status,
+      ...(!outcomeRecorded ? { emailLoggingFailed: true } : {}),
+    });
   } catch (err) {
-    console.error("admin_booking_unhandled", String(err));
+    if (err instanceof BodyReadError) return json({ ok: false, error: err.message }, err.status);
+    console.error("admin_booking_unhandled");
     return json({ ok: false, error: "server_error" }, 500);
   }
 });

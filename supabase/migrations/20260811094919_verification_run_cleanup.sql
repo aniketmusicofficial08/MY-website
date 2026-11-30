@@ -3,7 +3,7 @@
 --
 -- Removes every artefact of the final verification run, scoped strictly to the ZZTEST
 -- markers and the single temporary account used to exercise the admin-side flows. The real
--- admin account (aniketmusicofficial08@gmail.com) and all real data are untouched.
+-- admin account and all real data are untouched.
 --
 -- The temporary account existed only inside that run: created, used to prove the
 -- unauthorized (403) and authorized paths, then deleted here along with its identity and

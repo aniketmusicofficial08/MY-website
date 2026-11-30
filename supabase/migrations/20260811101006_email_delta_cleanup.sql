@@ -3,7 +3,7 @@
 --
 -- Removes the ZZTEST artefacts from the email verification run and the single temporary
 -- admin account used to trigger the approval email. The real admin account
--- (aniketmusicofficial08@gmail.com) and all real data are untouched.
+-- and all real data are untouched.
 --
 -- That temporary account's password was generated inside the database, read back once,
 -- and destroyed with the account. It was never written to any file in this repository.

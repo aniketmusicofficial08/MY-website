@@ -1,0 +1,13 @@
+*.mov binary
+*.MOV binary
+*.mp4 binary
+*.MP4 binary
+*.webp binary
+*.jpeg binary
+*.jpg binary
+*.js text eol=lf
+*.mjs text eol=lf
+*.html text eol=lf
+*.css text eol=lf
+*.toml text eol=lf
+site-dist/admin/vendor/*.js -text -diff -whitespace
