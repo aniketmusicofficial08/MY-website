@@ -86,6 +86,7 @@ try {
     "20260811093247_email_delivery_observability.sql",
     "20261130000100_booking_admission_limits.sql",
     "20261130000200_calendar_occupancy_lock.sql",
+    "20261201000100_admin_membership_privileges.sql",
   ]) await control.query(migration(name));
   await control.query("insert into auth.users(id,email) values ($1,'owner@example.invalid'),($2,'reader@example.invalid')", [owner, nonAdmin]);
   await control.query("insert into public.admin_users(user_id,role) values ($1,'owner')", [owner]);
@@ -176,6 +177,14 @@ try {
   assert.equal((await reader.query("select count(*)::int as n from public.booking_enquiries")).rows[0].n, 0);
   await reader.query("select set_config('request.jwt.claim.sub',$1,false)", [owner]);
   assert.equal((await reader.query("select count(*)::int as n from public.booking_enquiries")).rows[0].n, 1);
+  await assert.rejects(reader.query("select private.is_admin($1)", [nonAdmin]), { code: "42501" });
+  await control.query("insert into public.admin_users(user_id) values ($1)", [nonAdmin]);
+  assert.deepEqual((await reader.query("select user_id from public.admin_users")).rows, [{ user_id: owner }]);
+  await control.query("update public.admin_users set active=false where user_id=$1", [owner]);
+  assert.equal((await reader.query("select user_id from public.admin_users")).rowCount, 0);
+  assert.equal((await reader.query("select id from public.booking_enquiries")).rowCount, 0);
+  await control.query("update public.admin_users set active=true where user_id=$1", [owner]);
+  await control.query("delete from public.admin_users where user_id=$1", [nonAdmin]);
   console.log("PASS: service-only RPC grants, admin authorization, and authenticated RLS.");
 
   await clear();

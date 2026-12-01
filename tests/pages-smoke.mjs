@@ -24,6 +24,7 @@ for (const path of [...pages, "/admin/login.html"]) {
   const html = await result.text();
   assert.equal((html.match(/<h1\b/g) || []).length, 1, path);
   if (path.startsWith("/admin/")) {
+    assert.equal(result.headers.get("referrer-policy"), "no-referrer");
     assert.equal(result.headers.get("cache-control"), "no-store");
     assert.match(result.headers.get("x-robots-tag"), /noindex/);
     assert.match(html, /vendor\/supabase-2\.115\.0\.js/);

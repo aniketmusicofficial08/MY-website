@@ -216,9 +216,11 @@ def run():
         play_media(page)
         enquire(page, backend)
         assistant(page, backend)
+        page.evaluate('localStorage.setItem("apb-admin-auth", "expired-test-session")')
         page.goto(ORIGIN + "/admin/")
         page.wait_for_url("**/admin/login.html*")
         expect(page.get_by_role("button", name="Sign In")).to_be_enabled()
+        assert page.evaluate('localStorage.getItem("apb-admin-auth")') is None
         print("PASS signed-out admin redirect and sign-in page")
         browser.close()
 

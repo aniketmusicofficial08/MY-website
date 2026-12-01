@@ -24,7 +24,7 @@ const cors = {
 const json = (body: unknown, status = 200, headers: Record<string, string> = {}) =>
   new Response(JSON.stringify(body), {
     status,
-    headers: { ...cors, "Content-Type": "application/json", ...headers },
+    headers: { ...cors, "Cache-Control": "no-store", "Content-Type": "application/json", ...headers },
   });
 
 const esc = (value: unknown) =>

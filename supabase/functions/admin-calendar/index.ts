@@ -19,7 +19,7 @@ const cors = {
 const json = (body: unknown, status = 200) =>
   new Response(JSON.stringify(body), {
     status,
-    headers: { ...cors, "Content-Type": "application/json" },
+    headers: { ...cors, "Cache-Control": "no-store", "Content-Type": "application/json" },
   });
 
 Deno.serve(async (req: Request) => {

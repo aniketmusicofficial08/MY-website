@@ -154,6 +154,7 @@ function finish(request, response, route, cacheControl = "no-store") {
   const headers = new Headers(response.headers);
   const isAdmin = route.startsWith("/admin/");
   for (const [name, value] of Object.entries(BASE_HEADERS)) headers.set(name, value);
+  if (isAdmin) headers.set("Referrer-Policy", "no-referrer");
   headers.set("Content-Security-Policy", isAdmin ? ADMIN_CSP : PUBLIC_CSP);
   headers.set("Cache-Control", cacheControl);
   const preview = new URL(request.url).hostname.endsWith(".aniketmusic.pages.dev");

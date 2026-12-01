@@ -8,8 +8,32 @@ const { createClient } = window.APBSupabase;
 
 const cfg = window.SUPABASE_CONFIG;
 
+const storageKey = "apb-admin-auth";
+try {
+  window.localStorage.removeItem(storageKey);
+} catch {
+  // A browser that blocks local storage cannot expose the legacy session here.
+}
+
+// Password sign-in navigates between documents, so it requires working session storage.
+let sessionStore;
+try {
+  window.sessionStorage.setItem("apb-storage-check", "1");
+  window.sessionStorage.removeItem("apb-storage-check");
+  sessionStore = window.sessionStorage;
+} catch {
+  // Keep authentication in memory and explain the browser requirement on the login page.
+}
+export const sessionStorageAvailable = Boolean(sessionStore);
+
 export const supabase = createClient(cfg.url, cfg.publishableKey, {
-  auth: { persistSession: true, autoRefreshToken: true, storageKey: "apb-admin-auth" },
+  auth: {
+    persistSession: sessionStorageAvailable,
+    autoRefreshToken: true,
+    detectSessionInUrl: false,
+    storageKey,
+    storage: sessionStore,
+  },
 });
 
 export const MONTHS = ["January", "February", "March", "April", "May", "June",
@@ -68,6 +92,7 @@ export async function requireAdmin() {
     .from("admin_users")
     .select("user_id, role")
     .eq("user_id", session.user.id)
+    .eq("active", true)
     .maybeSingle();
 
   if (error || !data) {
