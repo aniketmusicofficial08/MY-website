@@ -74,6 +74,7 @@ const ASSET_FILES = new Set([
   "/assets/media/images/crowd-live-768.webp",
   "/assets/media/images/rail/performance-photo-01.webp",
   "/assets/media/images/rail/performance-photo-02.webp",
+  "/assets/media/posters/performance-01-thumb.webp",
   "/assets/media/posters/performance-01.webp",
   "/assets/media/posters/performance-02.webp",
   "/assets/media/posters/performance-03.webp",
