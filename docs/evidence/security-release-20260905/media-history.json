@@ -1,5 +1,5 @@
 {
-  "textHistoryObjectsScanned": 268,
+  "textHistoryObjectsScanned": 281,
   "secretFindings": [],
   "originals": [
     {
@@ -16,19 +16,11 @@
     },
     {
       "path": "assets/media/originals/new-2026-08-12/WhatsApp Image 2026-08-11 at 11.06.35 PM.jpeg",
-      "bytes": 206156,
-      "width": 960,
-      "height": 1280,
-      "exifTags": 0,
-      "gpsPresent": false
+      "bytes": 206156
     },
     {
       "path": "assets/media/originals/new-2026-08-12/WhatsApp Image 2026-08-11 at 11.23.48 PM.jpeg",
-      "bytes": 164541,
-      "width": 960,
-      "height": 1280,
-      "exifTags": 0,
-      "gpsPresent": false
+      "bytes": 164541
     },
     {
       "path": "assets/media/originals/new-2026-08-12/WhatsApp Video 2026-08-11 at 11.08.36 PM.mp4",
@@ -68,43 +60,23 @@
     },
     {
       "path": "assets/media/originals/photos/WhatsApp Image 2026-08-11 at 3.07.51 PM.jpeg",
-      "bytes": 618140,
-      "width": 1960,
-      "height": 3480,
-      "exifTags": 0,
-      "gpsPresent": false
+      "bytes": 618140
     },
     {
       "path": "assets/media/originals/photos/WhatsApp Image 2026-08-11 at 3.11.55 PM.jpeg",
-      "bytes": 84815,
-      "width": 1179,
-      "height": 676,
-      "exifTags": 0,
-      "gpsPresent": false
+      "bytes": 84815
     },
     {
       "path": "assets/media/originals/photos/WhatsApp Image 2026-08-11 at 3.14.09 PM.jpeg",
-      "bytes": 1758121,
-      "width": 4160,
-      "height": 3120,
-      "exifTags": 0,
-      "gpsPresent": false
+      "bytes": 1758121
     },
     {
       "path": "assets/media/originals/photos/WhatsApp Image 2026-08-11 at 3.14.47 PM.jpeg",
-      "bytes": 1378874,
-      "width": 3024,
-      "height": 4032,
-      "exifTags": 0,
-      "gpsPresent": false
+      "bytes": 1378874
     },
     {
       "path": "assets/media/originals/photos/WhatsApp Image 2026-08-11 at 3.15.15 PM.jpeg",
-      "bytes": 84024,
-      "width": 895,
-      "height": 1280,
-      "exifTags": 0,
-      "gpsPresent": false
+      "bytes": 84024
     },
     {
       "path": "assets/media/originals/videos/WhatsApp Video 2026-08-11 at 3.11.26 PM.mp4",

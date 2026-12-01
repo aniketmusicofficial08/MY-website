@@ -123,12 +123,12 @@
                   "workerIndex": 0,
                   "parallelIndex": 0,
                   "status": "passed",
-                  "duration": 15889,
+                  "duration": 12598,
                   "errors": [],
                   "stdout": [],
                   "stderr": [],
                   "retry": 0,
-                  "startTime": "2026-12-01T11:06:11.623Z",
+                  "startTime": "2026-12-01T11:41:26.354Z",
                   "annotations": [],
                   "attachments": []
                 }
@@ -138,8 +138,8 @@
           ],
           "id": "2db8d424d38564b5ab90-a3f7678e84db7a79a110",
           "file": "release.spec.mjs",
-          "line": 19,
-          "column": 69
+          "line": 23,
+          "column": 75
         },
         {
           "title": "/ viewport 1920",
@@ -157,12 +157,12 @@
                   "workerIndex": 0,
                   "parallelIndex": 0,
                   "status": "passed",
-                  "duration": 15053,
+                  "duration": 12086,
                   "errors": [],
                   "stdout": [],
                   "stderr": [],
                   "retry": 0,
-                  "startTime": "2026-12-01T11:06:27.592Z",
+                  "startTime": "2026-12-01T11:41:39.034Z",
                   "annotations": [],
                   "attachments": []
                 }
@@ -172,8 +172,8 @@
           ],
           "id": "2db8d424d38564b5ab90-bad9f00f3ed9cd74b307",
           "file": "release.spec.mjs",
-          "line": 19,
-          "column": 69
+          "line": 23,
+          "column": 75
         },
         {
           "title": "/ viewport 1440",
@@ -191,12 +191,12 @@
                   "workerIndex": 0,
                   "parallelIndex": 0,
                   "status": "passed",
-                  "duration": 14748,
+                  "duration": 11741,
                   "errors": [],
                   "stdout": [],
                   "stderr": [],
                   "retry": 0,
-                  "startTime": "2026-12-01T11:06:42.657Z",
+                  "startTime": "2026-12-01T11:41:51.130Z",
                   "annotations": [],
                   "attachments": []
                 }
@@ -206,8 +206,42 @@
           ],
           "id": "2db8d424d38564b5ab90-053011071ef135a8eb90",
           "file": "release.spec.mjs",
-          "line": 19,
-          "column": 69
+          "line": 23,
+          "column": 75
+        },
+        {
+          "title": "/ viewport 1280",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 45000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "chromium",
+              "projectName": "chromium",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 11754,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-01T11:42:02.879Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "2db8d424d38564b5ab90-d5227146b92dd04d2b47",
+          "file": "release.spec.mjs",
+          "line": 23,
+          "column": 75
         },
         {
           "title": "/ viewport 1024",
@@ -225,12 +259,12 @@
                   "workerIndex": 0,
                   "parallelIndex": 0,
                   "status": "passed",
-                  "duration": 18364,
+                  "duration": 16128,
                   "errors": [],
                   "stdout": [],
                   "stderr": [],
                   "retry": 0,
-                  "startTime": "2026-12-01T11:06:57.417Z",
+                  "startTime": "2026-12-01T11:42:14.643Z",
                   "annotations": [],
                   "attachments": []
                 }
@@ -240,8 +274,8 @@
           ],
           "id": "2db8d424d38564b5ab90-23b3612b7866056bede9",
           "file": "release.spec.mjs",
-          "line": 19,
-          "column": 69
+          "line": 23,
+          "column": 75
         },
         {
           "title": "/ viewport 768",
@@ -259,12 +293,12 @@
                   "workerIndex": 0,
                   "parallelIndex": 0,
                   "status": "passed",
-                  "duration": 19525,
+                  "duration": 17424,
                   "errors": [],
                   "stdout": [],
                   "stderr": [],
                   "retry": 0,
-                  "startTime": "2026-12-01T11:07:15.788Z",
+                  "startTime": "2026-12-01T11:42:30.779Z",
                   "annotations": [],
                   "attachments": []
                 }
@@ -274,8 +308,8 @@
           ],
           "id": "2db8d424d38564b5ab90-72e27520139a7deb08da",
           "file": "release.spec.mjs",
-          "line": 19,
-          "column": 69
+          "line": 23,
+          "column": 75
         },
         {
           "title": "/ viewport 390",
@@ -293,12 +327,12 @@
                   "workerIndex": 0,
                   "parallelIndex": 0,
                   "status": "passed",
-                  "duration": 18986,
+                  "duration": 16968,
                   "errors": [],
                   "stdout": [],
                   "stderr": [],
                   "retry": 0,
-                  "startTime": "2026-12-01T11:07:35.321Z",
+                  "startTime": "2026-12-01T11:42:48.211Z",
                   "annotations": [],
                   "attachments": []
                 }
@@ -308,8 +342,8 @@
           ],
           "id": "2db8d424d38564b5ab90-746982a3cafa5f5f286e",
           "file": "release.spec.mjs",
-          "line": 19,
-          "column": 69
+          "line": 23,
+          "column": 75
         },
         {
           "title": "/ viewport 360",
@@ -327,12 +361,12 @@
                   "workerIndex": 0,
                   "parallelIndex": 0,
                   "status": "passed",
-                  "duration": 16773,
+                  "duration": 14908,
                   "errors": [],
                   "stdout": [],
                   "stderr": [],
                   "retry": 0,
-                  "startTime": "2026-12-01T11:07:54.316Z",
+                  "startTime": "2026-12-01T11:43:05.187Z",
                   "annotations": [],
                   "attachments": []
                 }
@@ -342,8 +376,8 @@
           ],
           "id": "2db8d424d38564b5ab90-c656cd5885a0413c6529",
           "file": "release.spec.mjs",
-          "line": 19,
-          "column": 69
+          "line": 23,
+          "column": 75
         },
         {
           "title": "/ viewport 320",
@@ -361,12 +395,12 @@
                   "workerIndex": 0,
                   "parallelIndex": 0,
                   "status": "passed",
-                  "duration": 16972,
+                  "duration": 14807,
                   "errors": [],
                   "stdout": [],
                   "stderr": [],
                   "retry": 0,
-                  "startTime": "2026-12-01T11:08:11.096Z",
+                  "startTime": "2026-12-01T11:43:20.103Z",
                   "annotations": [],
                   "attachments": []
                 }
@@ -376,8 +410,8 @@
           ],
           "id": "2db8d424d38564b5ab90-80c8fd29652422dc336b",
           "file": "release.spec.mjs",
-          "line": 19,
-          "column": 69
+          "line": 23,
+          "column": 75
         },
         {
           "title": "/feedback.html viewport 2560",
@@ -395,12 +429,12 @@
                   "workerIndex": 0,
                   "parallelIndex": 0,
                   "status": "passed",
-                  "duration": 2747,
+                  "duration": 1901,
                   "errors": [],
                   "stdout": [],
                   "stderr": [],
                   "retry": 0,
-                  "startTime": "2026-12-01T11:08:28.076Z",
+                  "startTime": "2026-12-01T11:43:34.919Z",
                   "annotations": [],
                   "attachments": []
                 }
@@ -410,8 +444,8 @@
           ],
           "id": "2db8d424d38564b5ab90-4289c087c6b17414ff35",
           "file": "release.spec.mjs",
-          "line": 19,
-          "column": 69
+          "line": 23,
+          "column": 75
         },
         {
           "title": "/feedback.html viewport 1920",
@@ -429,12 +463,12 @@
                   "workerIndex": 0,
                   "parallelIndex": 0,
                   "status": "passed",
-                  "duration": 2349,
+                  "duration": 1919,
                   "errors": [],
                   "stdout": [],
                   "stderr": [],
                   "retry": 0,
-                  "startTime": "2026-12-01T11:08:30.830Z",
+                  "startTime": "2026-12-01T11:43:36.828Z",
                   "annotations": [],
                   "attachments": []
                 }
@@ -444,8 +478,8 @@
           ],
           "id": "2db8d424d38564b5ab90-3b94a29c034e49b505e8",
           "file": "release.spec.mjs",
-          "line": 19,
-          "column": 69
+          "line": 23,
+          "column": 75
         },
         {
           "title": "/feedback.html viewport 1440",
@@ -463,12 +497,12 @@
                   "workerIndex": 0,
                   "parallelIndex": 0,
                   "status": "passed",
-                  "duration": 2358,
+                  "duration": 1873,
                   "errors": [],
                   "stdout": [],
                   "stderr": [],
                   "retry": 0,
-                  "startTime": "2026-12-01T11:08:33.186Z",
+                  "startTime": "2026-12-01T11:43:38.753Z",
                   "annotations": [],
                   "attachments": []
                 }
@@ -478,8 +512,42 @@
           ],
           "id": "2db8d424d38564b5ab90-f880ed4968203d58861f",
           "file": "release.spec.mjs",
-          "line": 19,
-          "column": 69
+          "line": 23,
+          "column": 75
+        },
+        {
+          "title": "/feedback.html viewport 1280",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 45000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "chromium",
+              "projectName": "chromium",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 1820,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-01T11:43:40.633Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "2db8d424d38564b5ab90-d3d2ae2a11ebc652479d",
+          "file": "release.spec.mjs",
+          "line": 23,
+          "column": 75
         },
         {
           "title": "/feedback.html viewport 1024",
@@ -497,12 +565,12 @@
                   "workerIndex": 0,
                   "parallelIndex": 0,
                   "status": "passed",
-                  "duration": 2053,
+                  "duration": 1714,
                   "errors": [],
                   "stdout": [],
                   "stderr": [],
                   "retry": 0,
-                  "startTime": "2026-12-01T11:08:35.550Z",
+                  "startTime": "2026-12-01T11:43:42.459Z",
                   "annotations": [],
                   "attachments": []
                 }
@@ -512,8 +580,8 @@
           ],
           "id": "2db8d424d38564b5ab90-150d5ae62d208ad97929",
           "file": "release.spec.mjs",
-          "line": 19,
-          "column": 69
+          "line": 23,
+          "column": 75
         },
         {
           "title": "/feedback.html viewport 768",
@@ -531,12 +599,12 @@
                   "workerIndex": 0,
                   "parallelIndex": 0,
                   "status": "passed",
-                  "duration": 2989,
+                  "duration": 2303,
                   "errors": [],
                   "stdout": [],
                   "stderr": [],
                   "retry": 0,
-                  "startTime": "2026-12-01T11:08:37.610Z",
+                  "startTime": "2026-12-01T11:43:44.180Z",
                   "annotations": [],
                   "attachments": []
                 }
@@ -546,8 +614,8 @@
           ],
           "id": "2db8d424d38564b5ab90-c858c886c25f98e46727",
           "file": "release.spec.mjs",
-          "line": 19,
-          "column": 69
+          "line": 23,
+          "column": 75
         },
         {
           "title": "/feedback.html viewport 390",
@@ -565,12 +633,12 @@
                   "workerIndex": 0,
                   "parallelIndex": 0,
                   "status": "passed",
-                  "duration": 4186,
+                  "duration": 4036,
                   "errors": [],
                   "stdout": [],
                   "stderr": [],
                   "retry": 0,
-                  "startTime": "2026-12-01T11:08:40.606Z",
+                  "startTime": "2026-12-01T11:43:46.489Z",
                   "annotations": [],
                   "attachments": []
                 }
@@ -580,8 +648,8 @@
           ],
           "id": "2db8d424d38564b5ab90-0abb2106f1cf29808d7c",
           "file": "release.spec.mjs",
-          "line": 19,
-          "column": 69
+          "line": 23,
+          "column": 75
         },
         {
           "title": "/feedback.html viewport 360",
@@ -599,12 +667,12 @@
                   "workerIndex": 0,
                   "parallelIndex": 0,
                   "status": "passed",
-                  "duration": 3630,
+                  "duration": 3093,
                   "errors": [],
                   "stdout": [],
                   "stderr": [],
                   "retry": 0,
-                  "startTime": "2026-12-01T11:08:44.798Z",
+                  "startTime": "2026-12-01T11:43:50.532Z",
                   "annotations": [],
                   "attachments": []
                 }
@@ -614,8 +682,8 @@
           ],
           "id": "2db8d424d38564b5ab90-0704cb7c8dab9cc23c86",
           "file": "release.spec.mjs",
-          "line": 19,
-          "column": 69
+          "line": 23,
+          "column": 75
         },
         {
           "title": "/feedback.html viewport 320",
@@ -633,12 +701,12 @@
                   "workerIndex": 0,
                   "parallelIndex": 0,
                   "status": "passed",
-                  "duration": 3391,
+                  "duration": 3009,
                   "errors": [],
                   "stdout": [],
                   "stderr": [],
                   "retry": 0,
-                  "startTime": "2026-12-01T11:08:48.435Z",
+                  "startTime": "2026-12-01T11:43:53.632Z",
                   "annotations": [],
                   "attachments": []
                 }
@@ -648,8 +716,8 @@
           ],
           "id": "2db8d424d38564b5ab90-c56d3d991cd7fe1fd3ec",
           "file": "release.spec.mjs",
-          "line": 19,
-          "column": 69
+          "line": 23,
+          "column": 75
         },
         {
           "title": "/ahmedabad-live-singer-band.html viewport 2560",
@@ -667,12 +735,12 @@
                   "workerIndex": 0,
                   "parallelIndex": 0,
                   "status": "passed",
-                  "duration": 6193,
+                  "duration": 5006,
                   "errors": [],
                   "stdout": [],
                   "stderr": [],
                   "retry": 0,
-                  "startTime": "2026-12-01T11:08:51.832Z",
+                  "startTime": "2026-12-01T11:43:56.647Z",
                   "annotations": [],
                   "attachments": []
                 }
@@ -682,8 +750,8 @@
           ],
           "id": "2db8d424d38564b5ab90-9024970416844bfe7ae5",
           "file": "release.spec.mjs",
-          "line": 19,
-          "column": 69
+          "line": 23,
+          "column": 75
         },
         {
           "title": "/ahmedabad-live-singer-band.html viewport 1920",
@@ -701,12 +769,12 @@
                   "workerIndex": 0,
                   "parallelIndex": 0,
                   "status": "passed",
-                  "duration": 6229,
+                  "duration": 4954,
                   "errors": [],
                   "stdout": [],
                   "stderr": [],
                   "retry": 0,
-                  "startTime": "2026-12-01T11:08:58.032Z",
+                  "startTime": "2026-12-01T11:44:01.660Z",
                   "annotations": [],
                   "attachments": []
                 }
@@ -716,8 +784,8 @@
           ],
           "id": "2db8d424d38564b5ab90-bed35bbb0aa80b727102",
           "file": "release.spec.mjs",
-          "line": 19,
-          "column": 69
+          "line": 23,
+          "column": 75
         },
         {
           "title": "/ahmedabad-live-singer-band.html viewport 1440",
@@ -735,12 +803,12 @@
                   "workerIndex": 0,
                   "parallelIndex": 0,
                   "status": "passed",
-                  "duration": 6024,
+                  "duration": 4757,
                   "errors": [],
                   "stdout": [],
                   "stderr": [],
                   "retry": 0,
-                  "startTime": "2026-12-01T11:09:04.269Z",
+                  "startTime": "2026-12-01T11:44:06.622Z",
                   "annotations": [],
                   "attachments": []
                 }
@@ -750,8 +818,42 @@
           ],
           "id": "2db8d424d38564b5ab90-0006968f6ff86fc7bb18",
           "file": "release.spec.mjs",
-          "line": 19,
-          "column": 69
+          "line": 23,
+          "column": 75
+        },
+        {
+          "title": "/ahmedabad-live-singer-band.html viewport 1280",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 45000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "chromium",
+              "projectName": "chromium",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 4549,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-01T11:44:11.386Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "2db8d424d38564b5ab90-b31ea414f5859456dd6f",
+          "file": "release.spec.mjs",
+          "line": 23,
+          "column": 75
         },
         {
           "title": "/ahmedabad-live-singer-band.html viewport 1024",
@@ -769,12 +871,12 @@
                   "workerIndex": 0,
                   "parallelIndex": 0,
                   "status": "passed",
-                  "duration": 5592,
+                  "duration": 4435,
                   "errors": [],
                   "stdout": [],
                   "stderr": [],
                   "retry": 0,
-                  "startTime": "2026-12-01T11:09:10.300Z",
+                  "startTime": "2026-12-01T11:44:15.941Z",
                   "annotations": [],
                   "attachments": []
                 }
@@ -784,8 +886,8 @@
           ],
           "id": "2db8d424d38564b5ab90-dd017160efd14b033461",
           "file": "release.spec.mjs",
-          "line": 19,
-          "column": 69
+          "line": 23,
+          "column": 75
         },
         {
           "title": "/ahmedabad-live-singer-band.html viewport 768",
@@ -803,12 +905,12 @@
                   "workerIndex": 0,
                   "parallelIndex": 0,
                   "status": "passed",
-                  "duration": 6304,
+                  "duration": 5197,
                   "errors": [],
                   "stdout": [],
                   "stderr": [],
                   "retry": 0,
-                  "startTime": "2026-12-01T11:09:15.898Z",
+                  "startTime": "2026-12-01T11:44:20.383Z",
                   "annotations": [],
                   "attachments": []
                 }
@@ -818,8 +920,8 @@
           ],
           "id": "2db8d424d38564b5ab90-1c238583821127d6bfa1",
           "file": "release.spec.mjs",
-          "line": 19,
-          "column": 69
+          "line": 23,
+          "column": 75
         },
         {
           "title": "/ahmedabad-live-singer-band.html viewport 390",
@@ -837,12 +939,12 @@
                   "workerIndex": 0,
                   "parallelIndex": 0,
                   "status": "passed",
-                  "duration": 8031,
+                  "duration": 7059,
                   "errors": [],
                   "stdout": [],
                   "stderr": [],
                   "retry": 0,
-                  "startTime": "2026-12-01T11:09:22.209Z",
+                  "startTime": "2026-12-01T11:44:25.588Z",
                   "annotations": [],
                   "attachments": []
                 }
@@ -852,8 +954,8 @@
           ],
           "id": "2db8d424d38564b5ab90-bb09999107517eb969ab",
           "file": "release.spec.mjs",
-          "line": 19,
-          "column": 69
+          "line": 23,
+          "column": 75
         },
         {
           "title": "/ahmedabad-live-singer-band.html viewport 360",
@@ -871,12 +973,12 @@
                   "workerIndex": 0,
                   "parallelIndex": 0,
                   "status": "passed",
-                  "duration": 6775,
+                  "duration": 5686,
                   "errors": [],
                   "stdout": [],
                   "stderr": [],
                   "retry": 0,
-                  "startTime": "2026-12-01T11:09:30.248Z",
+                  "startTime": "2026-12-01T11:44:32.653Z",
                   "annotations": [],
                   "attachments": []
                 }
@@ -886,8 +988,8 @@
           ],
           "id": "2db8d424d38564b5ab90-533e081d0f920de4c928",
           "file": "release.spec.mjs",
-          "line": 19,
-          "column": 69
+          "line": 23,
+          "column": 75
         },
         {
           "title": "/ahmedabad-live-singer-band.html viewport 320",
@@ -905,12 +1007,12 @@
                   "workerIndex": 0,
                   "parallelIndex": 0,
                   "status": "passed",
-                  "duration": 6425,
+                  "duration": 5809,
                   "errors": [],
                   "stdout": [],
                   "stderr": [],
                   "retry": 0,
-                  "startTime": "2026-12-01T11:09:37.033Z",
+                  "startTime": "2026-12-01T11:44:38.346Z",
                   "annotations": [],
                   "attachments": []
                 }
@@ -920,8 +1022,8 @@
           ],
           "id": "2db8d424d38564b5ab90-971253169bc3e2a23962",
           "file": "release.spec.mjs",
-          "line": 19,
-          "column": 69
+          "line": 23,
+          "column": 75
         },
         {
           "title": "hostile calendar status remains disabled and cannot inject markup",
@@ -939,12 +1041,12 @@
                   "workerIndex": 0,
                   "parallelIndex": 0,
                   "status": "passed",
-                  "duration": 1467,
+                  "duration": 2834,
                   "errors": [],
                   "stdout": [],
                   "stderr": [],
                   "retry": 0,
-                  "startTime": "2026-12-01T11:09:43.465Z",
+                  "startTime": "2026-12-01T11:44:44.162Z",
                   "annotations": [],
                   "attachments": []
                 }
@@ -954,7 +1056,7 @@
           ],
           "id": "2db8d424d38564b5ab90-50b1c5d8d9c92292ed1e",
           "file": "release.spec.mjs",
-          "line": 49,
+          "line": 76,
           "column": 1
         },
         {
@@ -973,12 +1075,12 @@
                   "workerIndex": 0,
                   "parallelIndex": 0,
                   "status": "passed",
-                  "duration": 1554,
+                  "duration": 1155,
                   "errors": [],
                   "stdout": [],
                   "stderr": [],
                   "retry": 0,
-                  "startTime": "2026-12-01T11:09:44.938Z",
+                  "startTime": "2026-12-01T11:44:47.003Z",
                   "annotations": [],
                   "attachments": []
                 }
@@ -988,7 +1090,7 @@
           ],
           "id": "2db8d424d38564b5ab90-ce67440621db5715e8c5",
           "file": "release.spec.mjs",
-          "line": 59,
+          "line": 86,
           "column": 1
         },
         {
@@ -1007,12 +1109,12 @@
                   "workerIndex": 0,
                   "parallelIndex": 0,
                   "status": "passed",
-                  "duration": 3360,
+                  "duration": 3662,
                   "errors": [],
                   "stdout": [],
                   "stderr": [],
                   "retry": 0,
-                  "startTime": "2026-12-01T11:09:46.499Z",
+                  "startTime": "2026-12-01T11:44:48.165Z",
                   "annotations": [],
                   "attachments": []
                 }
@@ -1022,7 +1124,7 @@
           ],
           "id": "2db8d424d38564b5ab90-f8f207babbe4c91d0b7e",
           "file": "release.spec.mjs",
-          "line": 101,
+          "line": 128,
           "column": 1
         },
         {
@@ -1041,12 +1143,12 @@
                   "workerIndex": 0,
                   "parallelIndex": 0,
                   "status": "passed",
-                  "duration": 3459,
+                  "duration": 3726,
                   "errors": [],
                   "stdout": [],
                   "stderr": [],
                   "retry": 0,
-                  "startTime": "2026-12-01T11:09:49.866Z",
+                  "startTime": "2026-12-01T11:44:51.833Z",
                   "annotations": [],
                   "attachments": []
                 }
@@ -1056,7 +1158,7 @@
           ],
           "id": "2db8d424d38564b5ab90-f7daf301493f641cc371",
           "file": "release.spec.mjs",
-          "line": 109,
+          "line": 136,
           "column": 1
         },
         {
@@ -1075,12 +1177,12 @@
                   "workerIndex": 0,
                   "parallelIndex": 0,
                   "status": "passed",
-                  "duration": 949,
+                  "duration": 749,
                   "errors": [],
                   "stdout": [],
                   "stderr": [],
                   "retry": 0,
-                  "startTime": "2026-12-01T11:09:53.331Z",
+                  "startTime": "2026-12-01T11:44:55.565Z",
                   "annotations": [],
                   "attachments": []
                 }
@@ -1090,7 +1192,7 @@
           ],
           "id": "2db8d424d38564b5ab90-eb62f8df39dd5f1c2de9",
           "file": "release.spec.mjs",
-          "line": 130,
+          "line": 157,
           "column": 1
         },
         {
@@ -1109,12 +1211,12 @@
                   "workerIndex": 0,
                   "parallelIndex": 0,
                   "status": "passed",
-                  "duration": 3671,
+                  "duration": 3721,
                   "errors": [],
                   "stdout": [],
                   "stderr": [],
                   "retry": 0,
-                  "startTime": "2026-12-01T11:09:54.287Z",
+                  "startTime": "2026-12-01T11:44:56.320Z",
                   "annotations": [],
                   "attachments": []
                 }
@@ -1124,7 +1226,7 @@
           ],
           "id": "2db8d424d38564b5ab90-fd39318c4d17d3e7de5e",
           "file": "release.spec.mjs",
-          "line": 134,
+          "line": 161,
           "column": 1
         },
         {
@@ -1143,12 +1245,12 @@
                   "workerIndex": 0,
                   "parallelIndex": 0,
                   "status": "passed",
-                  "duration": 1051,
+                  "duration": 1565,
                   "errors": [],
                   "stdout": [],
                   "stderr": [],
                   "retry": 0,
-                  "startTime": "2026-12-01T11:09:57.964Z",
+                  "startTime": "2026-12-01T11:45:00.047Z",
                   "annotations": [],
                   "attachments": []
                 }
@@ -1158,7 +1260,7 @@
           ],
           "id": "2db8d424d38564b5ab90-f04d9fe401dc8dc220c5",
           "file": "release.spec.mjs",
-          "line": 156,
+          "line": 183,
           "column": 1
         },
         {
@@ -1177,12 +1279,12 @@
                   "workerIndex": 0,
                   "parallelIndex": 0,
                   "status": "passed",
-                  "duration": 1181,
+                  "duration": 1197,
                   "errors": [],
                   "stdout": [],
                   "stderr": [],
                   "retry": 0,
-                  "startTime": "2026-12-01T11:09:59.021Z",
+                  "startTime": "2026-12-01T11:45:01.618Z",
                   "annotations": [],
                   "attachments": []
                 }
@@ -1192,7 +1294,7 @@
           ],
           "id": "2db8d424d38564b5ab90-23d70ef1a7dbdd00a770",
           "file": "release.spec.mjs",
-          "line": 191,
+          "line": 218,
           "column": 1
         },
         {
@@ -1211,12 +1313,12 @@
                   "workerIndex": 0,
                   "parallelIndex": 0,
                   "status": "passed",
-                  "duration": 684,
+                  "duration": 787,
                   "errors": [],
                   "stdout": [],
                   "stderr": [],
                   "retry": 0,
-                  "startTime": "2026-12-01T11:10:00.209Z",
+                  "startTime": "2026-12-01T11:45:02.823Z",
                   "annotations": [],
                   "attachments": []
                 }
@@ -1226,7 +1328,7 @@
           ],
           "id": "2db8d424d38564b5ab90-1e173759d7dd56576a38",
           "file": "release.spec.mjs",
-          "line": 206,
+          "line": 233,
           "column": 1
         },
         {
@@ -1245,12 +1347,12 @@
                   "workerIndex": 0,
                   "parallelIndex": 0,
                   "status": "passed",
-                  "duration": 566,
+                  "duration": 578,
                   "errors": [],
                   "stdout": [],
                   "stderr": [],
                   "retry": 0,
-                  "startTime": "2026-12-01T11:10:00.900Z",
+                  "startTime": "2026-12-01T11:45:03.618Z",
                   "annotations": [],
                   "attachments": []
                 }
@@ -1260,7 +1362,7 @@
           ],
           "id": "2db8d424d38564b5ab90-f8de53c854b3dd57318c",
           "file": "release.spec.mjs",
-          "line": 218,
+          "line": 253,
           "column": 1
         },
         {
@@ -1279,12 +1381,12 @@
                   "workerIndex": 1,
                   "parallelIndex": 0,
                   "status": "passed",
-                  "duration": 3884,
+                  "duration": 4579,
                   "errors": [],
                   "stdout": [],
                   "stderr": [],
                   "retry": 0,
-                  "startTime": "2026-12-01T11:10:02.873Z",
+                  "startTime": "2026-12-01T11:45:05.550Z",
                   "annotations": [],
                   "attachments": []
                 }
@@ -1294,8 +1396,8 @@
           ],
           "id": "2db8d424d38564b5ab90-754f27b413c1e5457692",
           "file": "release.spec.mjs",
-          "line": 19,
-          "column": 69
+          "line": 23,
+          "column": 75
         },
         {
           "title": "/ viewport 1920",
@@ -1313,12 +1415,12 @@
                   "workerIndex": 1,
                   "parallelIndex": 0,
                   "status": "passed",
-                  "duration": 2597,
+                  "duration": 7036,
                   "errors": [],
                   "stdout": [],
                   "stderr": [],
                   "retry": 0,
-                  "startTime": "2026-12-01T11:10:07.108Z",
+                  "startTime": "2026-12-01T11:45:10.473Z",
                   "annotations": [],
                   "attachments": []
                 }
@@ -1328,8 +1430,8 @@
           ],
           "id": "2db8d424d38564b5ab90-779050ed882df035c184",
           "file": "release.spec.mjs",
-          "line": 19,
-          "column": 69
+          "line": 23,
+          "column": 75
         },
         {
           "title": "/ viewport 1440",
@@ -1347,12 +1449,12 @@
                   "workerIndex": 1,
                   "parallelIndex": 0,
                   "status": "passed",
-                  "duration": 3079,
+                  "duration": 2879,
                   "errors": [],
                   "stdout": [],
                   "stderr": [],
                   "retry": 0,
-                  "startTime": "2026-12-01T11:10:09.717Z",
+                  "startTime": "2026-12-01T11:45:17.516Z",
                   "annotations": [],
                   "attachments": []
                 }
@@ -1362,8 +1464,42 @@
           ],
           "id": "2db8d424d38564b5ab90-b8b4ae61c4bf7b3b5bba",
           "file": "release.spec.mjs",
-          "line": 19,
-          "column": 69
+          "line": 23,
+          "column": 75
+        },
+        {
+          "title": "/ viewport 1280",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 45000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "firefox",
+              "projectName": "firefox",
+              "results": [
+                {
+                  "workerIndex": 1,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 2895,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-01T11:45:20.402Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "2db8d424d38564b5ab90-fe7fa72c6bcecae4ca5d",
+          "file": "release.spec.mjs",
+          "line": 23,
+          "column": 75
         },
         {
           "title": "/ viewport 1024",
@@ -1381,12 +1517,12 @@
                   "workerIndex": 1,
                   "parallelIndex": 0,
                   "status": "passed",
-                  "duration": 2316,
+                  "duration": 3247,
                   "errors": [],
                   "stdout": [],
                   "stderr": [],
                   "retry": 0,
-                  "startTime": "2026-12-01T11:10:12.808Z",
+                  "startTime": "2026-12-01T11:45:23.304Z",
                   "annotations": [],
                   "attachments": []
                 }
@@ -1396,8 +1532,8 @@
           ],
           "id": "2db8d424d38564b5ab90-d865ee5da102683da6a6",
           "file": "release.spec.mjs",
-          "line": 19,
-          "column": 69
+          "line": 23,
+          "column": 75
         },
         {
           "title": "/ viewport 768",
@@ -1415,12 +1551,12 @@
                   "workerIndex": 1,
                   "parallelIndex": 0,
                   "status": "passed",
-                  "duration": 2441,
+                  "duration": 2536,
                   "errors": [],
                   "stdout": [],
                   "stderr": [],
                   "retry": 0,
-                  "startTime": "2026-12-01T11:10:15.130Z",
+                  "startTime": "2026-12-01T11:45:26.558Z",
                   "annotations": [],
                   "attachments": []
                 }
@@ -1430,8 +1566,8 @@
           ],
           "id": "2db8d424d38564b5ab90-4343bbc701afbe4dfa7e",
           "file": "release.spec.mjs",
-          "line": 19,
-          "column": 69
+          "line": 23,
+          "column": 75
         },
         {
           "title": "/ viewport 390",
@@ -1449,12 +1585,12 @@
                   "workerIndex": 1,
                   "parallelIndex": 0,
                   "status": "passed",
-                  "duration": 2434,
+                  "duration": 3277,
                   "errors": [],
                   "stdout": [],
                   "stderr": [],
                   "retry": 0,
-                  "startTime": "2026-12-01T11:10:17.577Z",
+                  "startTime": "2026-12-01T11:45:29.100Z",
                   "annotations": [],
                   "attachments": []
                 }
@@ -1464,8 +1600,8 @@
           ],
           "id": "2db8d424d38564b5ab90-e977f8d48b99daf2ceaa",
           "file": "release.spec.mjs",
-          "line": 19,
-          "column": 69
+          "line": 23,
+          "column": 75
         },
         {
           "title": "/ viewport 360",
@@ -1483,12 +1619,12 @@
                   "workerIndex": 1,
                   "parallelIndex": 0,
                   "status": "passed",
-                  "duration": 2469,
+                  "duration": 3032,
                   "errors": [],
                   "stdout": [],
                   "stderr": [],
                   "retry": 0,
-                  "startTime": "2026-12-01T11:10:20.018Z",
+                  "startTime": "2026-12-01T11:45:32.384Z",
                   "annotations": [],
                   "attachments": []
                 }
@@ -1498,8 +1634,8 @@
           ],
           "id": "2db8d424d38564b5ab90-73cfc339d211143925ed",
           "file": "release.spec.mjs",
-          "line": 19,
-          "column": 69
+          "line": 23,
+          "column": 75
         },
         {
           "title": "/ viewport 320",
@@ -1517,12 +1653,12 @@
                   "workerIndex": 1,
                   "parallelIndex": 0,
                   "status": "passed",
-                  "duration": 2381,
+                  "duration": 3075,
                   "errors": [],
                   "stdout": [],
                   "stderr": [],
                   "retry": 0,
-                  "startTime": "2026-12-01T11:10:22.494Z",
+                  "startTime": "2026-12-01T11:45:35.422Z",
                   "annotations": [],
                   "attachments": []
                 }
@@ -1532,8 +1668,8 @@
           ],
           "id": "2db8d424d38564b5ab90-71e2759d7e64362838ba",
           "file": "release.spec.mjs",
-          "line": 19,
-          "column": 69
+          "line": 23,
+          "column": 75
         },
         {
           "title": "/feedback.html viewport 2560",
@@ -1551,12 +1687,12 @@
                   "workerIndex": 1,
                   "parallelIndex": 0,
                   "status": "passed",
-                  "duration": 1063,
+                  "duration": 1806,
                   "errors": [],
                   "stdout": [],
                   "stderr": [],
                   "retry": 0,
-                  "startTime": "2026-12-01T11:10:24.881Z",
+                  "startTime": "2026-12-01T11:45:38.504Z",
                   "annotations": [],
                   "attachments": []
                 }
@@ -1566,8 +1702,8 @@
           ],
           "id": "2db8d424d38564b5ab90-c0b133071ce1361c798d",
           "file": "release.spec.mjs",
-          "line": 19,
-          "column": 69
+          "line": 23,
+          "column": 75
         },
         {
           "title": "/feedback.html viewport 1920",
@@ -1585,12 +1721,12 @@
                   "workerIndex": 1,
                   "parallelIndex": 0,
                   "status": "passed",
-                  "duration": 1853,
+                  "duration": 1104,
                   "errors": [],
                   "stdout": [],
                   "stderr": [],
                   "retry": 0,
-                  "startTime": "2026-12-01T11:10:25.951Z",
+                  "startTime": "2026-12-01T11:45:40.316Z",
                   "annotations": [],
                   "attachments": []
                 }
@@ -1600,8 +1736,8 @@
           ],
           "id": "2db8d424d38564b5ab90-134725ac9ef39a751591",
           "file": "release.spec.mjs",
-          "line": 19,
-          "column": 69
+          "line": 23,
+          "column": 75
         },
         {
           "title": "/feedback.html viewport 1440",
@@ -1619,12 +1755,12 @@
                   "workerIndex": 1,
                   "parallelIndex": 0,
                   "status": "passed",
-                  "duration": 1018,
+                  "duration": 1643,
                   "errors": [],
                   "stdout": [],
                   "stderr": [],
                   "retry": 0,
-                  "startTime": "2026-12-01T11:10:27.811Z",
+                  "startTime": "2026-12-01T11:45:41.427Z",
                   "annotations": [],
                   "attachments": []
                 }
@@ -1634,8 +1770,42 @@
           ],
           "id": "2db8d424d38564b5ab90-ac6460e7fe660a4d803a",
           "file": "release.spec.mjs",
-          "line": 19,
-          "column": 69
+          "line": 23,
+          "column": 75
+        },
+        {
+          "title": "/feedback.html viewport 1280",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 45000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "firefox",
+              "projectName": "firefox",
+              "results": [
+                {
+                  "workerIndex": 1,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 1676,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-01T11:45:43.077Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "2db8d424d38564b5ab90-9f87ed90d441f39f0d71",
+          "file": "release.spec.mjs",
+          "line": 23,
+          "column": 75
         },
         {
           "title": "/feedback.html viewport 1024",
@@ -1653,12 +1823,12 @@
                   "workerIndex": 1,
                   "parallelIndex": 0,
                   "status": "passed",
-                  "duration": 871,
+                  "duration": 1700,
                   "errors": [],
                   "stdout": [],
                   "stderr": [],
                   "retry": 0,
-                  "startTime": "2026-12-01T11:10:28.836Z",
+                  "startTime": "2026-12-01T11:45:44.760Z",
                   "annotations": [],
                   "attachments": []
                 }
@@ -1668,8 +1838,8 @@
           ],
           "id": "2db8d424d38564b5ab90-fa267fa3b60545ae6003",
           "file": "release.spec.mjs",
-          "line": 19,
-          "column": 69
+          "line": 23,
+          "column": 75
         },
         {
           "title": "/feedback.html viewport 768",
@@ -1687,12 +1857,12 @@
                   "workerIndex": 1,
                   "parallelIndex": 0,
                   "status": "passed",
-                  "duration": 1665,
+                  "duration": 1110,
                   "errors": [],
                   "stdout": [],
                   "stderr": [],
                   "retry": 0,
-                  "startTime": "2026-12-01T11:10:29.713Z",
+                  "startTime": "2026-12-01T11:45:46.466Z",
                   "annotations": [],
                   "attachments": []
                 }
@@ -1702,8 +1872,8 @@
           ],
           "id": "2db8d424d38564b5ab90-fd04f8773489f4a2eb7e",
           "file": "release.spec.mjs",
-          "line": 19,
-          "column": 69
+          "line": 23,
+          "column": 75
         },
         {
           "title": "/feedback.html viewport 390",
@@ -1721,12 +1891,12 @@
                   "workerIndex": 1,
                   "parallelIndex": 0,
                   "status": "passed",
-                  "duration": 1878,
+                  "duration": 1200,
                   "errors": [],
                   "stdout": [],
                   "stderr": [],
                   "retry": 0,
-                  "startTime": "2026-12-01T11:10:31.385Z",
+                  "startTime": "2026-12-01T11:45:47.584Z",
                   "annotations": [],
                   "attachments": []
                 }
@@ -1736,8 +1906,8 @@
           ],
           "id": "2db8d424d38564b5ab90-57278c6bf0e273ce8860",
           "file": "release.spec.mjs",
-          "line": 19,
-          "column": 69
+          "line": 23,
+          "column": 75
         },
         {
           "title": "/feedback.html viewport 360",
@@ -1755,12 +1925,12 @@
                   "workerIndex": 1,
                   "parallelIndex": 0,
                   "status": "passed",
-                  "duration": 889,
+                  "duration": 910,
                   "errors": [],
                   "stdout": [],
                   "stderr": [],
                   "retry": 0,
-                  "startTime": "2026-12-01T11:10:33.270Z",
+                  "startTime": "2026-12-01T11:45:48.790Z",
                   "annotations": [],
                   "attachments": []
                 }
@@ -1770,8 +1940,8 @@
           ],
           "id": "2db8d424d38564b5ab90-c53ba3eda6d1a02ec6e3",
           "file": "release.spec.mjs",
-          "line": 19,
-          "column": 69
+          "line": 23,
+          "column": 75
         },
         {
           "title": "/feedback.html viewport 320",
@@ -1789,12 +1959,12 @@
                   "workerIndex": 1,
                   "parallelIndex": 0,
                   "status": "passed",
-                  "duration": 1679,
+                  "duration": 843,
                   "errors": [],
                   "stdout": [],
                   "stderr": [],
                   "retry": 0,
-                  "startTime": "2026-12-01T11:10:34.165Z",
+                  "startTime": "2026-12-01T11:45:49.707Z",
                   "annotations": [],
                   "attachments": []
                 }
@@ -1804,8 +1974,8 @@
           ],
           "id": "2db8d424d38564b5ab90-756ae38b6fb0f103652e",
           "file": "release.spec.mjs",
-          "line": 19,
-          "column": 69
+          "line": 23,
+          "column": 75
         },
         {
           "title": "/ahmedabad-live-singer-band.html viewport 2560",
@@ -1823,12 +1993,12 @@
                   "workerIndex": 1,
                   "parallelIndex": 0,
                   "status": "passed",
-                  "duration": 1816,
+                  "duration": 2147,
                   "errors": [],
                   "stdout": [],
                   "stderr": [],
                   "retry": 0,
-                  "startTime": "2026-12-01T11:10:35.851Z",
+                  "startTime": "2026-12-01T11:45:50.556Z",
                   "annotations": [],
                   "attachments": []
                 }
@@ -1838,8 +2008,8 @@
           ],
           "id": "2db8d424d38564b5ab90-b3067cd298cf6b45bfc9",
           "file": "release.spec.mjs",
-          "line": 19,
-          "column": 69
+          "line": 23,
+          "column": 75
         },
         {
           "title": "/ahmedabad-live-singer-band.html viewport 1920",
@@ -1857,12 +2027,12 @@
                   "workerIndex": 1,
                   "parallelIndex": 0,
                   "status": "passed",
-                  "duration": 1805,
+                  "duration": 3050,
                   "errors": [],
                   "stdout": [],
                   "stderr": [],
                   "retry": 0,
-                  "startTime": "2026-12-01T11:10:37.673Z",
+                  "startTime": "2026-12-01T11:45:52.711Z",
                   "annotations": [],
                   "attachments": []
                 }
@@ -1872,8 +2042,8 @@
           ],
           "id": "2db8d424d38564b5ab90-f7bebe0400f379dc1b51",
           "file": "release.spec.mjs",
-          "line": 19,
-          "column": 69
+          "line": 23,
+          "column": 75
         },
         {
           "title": "/ahmedabad-live-singer-band.html viewport 1440",
@@ -1891,12 +2061,12 @@
                   "workerIndex": 1,
                   "parallelIndex": 0,
                   "status": "passed",
-                  "duration": 1822,
+                  "duration": 2136,
                   "errors": [],
                   "stdout": [],
                   "stderr": [],
                   "retry": 0,
-                  "startTime": "2026-12-01T11:10:39.485Z",
+                  "startTime": "2026-12-01T11:45:55.768Z",
                   "annotations": [],
                   "attachments": []
                 }
@@ -1906,8 +2076,42 @@
           ],
           "id": "2db8d424d38564b5ab90-3841bdc920948cf787db",
           "file": "release.spec.mjs",
-          "line": 19,
-          "column": 69
+          "line": 23,
+          "column": 75
+        },
+        {
+          "title": "/ahmedabad-live-singer-band.html viewport 1280",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 45000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "firefox",
+              "projectName": "firefox",
+              "results": [
+                {
+                  "workerIndex": 1,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 1793,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-01T11:45:57.911Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "2db8d424d38564b5ab90-f689a6df64c922dde397",
+          "file": "release.spec.mjs",
+          "line": 23,
+          "column": 75
         },
         {
           "title": "/ahmedabad-live-singer-band.html viewport 1024",
@@ -1925,12 +2129,12 @@
                   "workerIndex": 1,
                   "parallelIndex": 0,
                   "status": "passed",
-                  "duration": 3268,
+                  "duration": 1781,
                   "errors": [],
                   "stdout": [],
                   "stderr": [],
                   "retry": 0,
-                  "startTime": "2026-12-01T11:10:41.313Z",
+                  "startTime": "2026-12-01T11:45:59.711Z",
                   "annotations": [],
                   "attachments": []
                 }
@@ -1940,8 +2144,8 @@
           ],
           "id": "2db8d424d38564b5ab90-91afafad02b9134b53e5",
           "file": "release.spec.mjs",
-          "line": 19,
-          "column": 69
+          "line": 23,
+          "column": 75
         },
         {
           "title": "/ahmedabad-live-singer-band.html viewport 768",
@@ -1959,12 +2163,12 @@
                   "workerIndex": 1,
                   "parallelIndex": 0,
                   "status": "passed",
-                  "duration": 1993,
+                  "duration": 1768,
                   "errors": [],
                   "stdout": [],
                   "stderr": [],
                   "retry": 0,
-                  "startTime": "2026-12-01T11:10:44.589Z",
+                  "startTime": "2026-12-01T11:46:01.499Z",
                   "annotations": [],
                   "attachments": []
                 }
@@ -1974,8 +2178,8 @@
           ],
           "id": "2db8d424d38564b5ab90-13c6a178b1277c6c4bba",
           "file": "release.spec.mjs",
-          "line": 19,
-          "column": 69
+          "line": 23,
+          "column": 75
         },
         {
           "title": "/ahmedabad-live-singer-band.html viewport 390",
@@ -1993,12 +2197,12 @@
                   "workerIndex": 1,
                   "parallelIndex": 0,
                   "status": "passed",
-                  "duration": 1823,
+                  "duration": 2173,
                   "errors": [],
                   "stdout": [],
                   "stderr": [],
                   "retry": 0,
-                  "startTime": "2026-12-01T11:10:46.588Z",
+                  "startTime": "2026-12-01T11:46:03.276Z",
                   "annotations": [],
                   "attachments": []
                 }
@@ -2008,8 +2212,8 @@
           ],
           "id": "2db8d424d38564b5ab90-9e3cc283be3f2e666c78",
           "file": "release.spec.mjs",
-          "line": 19,
-          "column": 69
+          "line": 23,
+          "column": 75
         },
         {
           "title": "/ahmedabad-live-singer-band.html viewport 360",
@@ -2027,12 +2231,12 @@
                   "workerIndex": 1,
                   "parallelIndex": 0,
                   "status": "passed",
-                  "duration": 1782,
+                  "duration": 1759,
                   "errors": [],
                   "stdout": [],
                   "stderr": [],
                   "retry": 0,
-                  "startTime": "2026-12-01T11:10:48.417Z",
+                  "startTime": "2026-12-01T11:46:05.455Z",
                   "annotations": [],
                   "attachments": []
                 }
@@ -2042,8 +2246,8 @@
           ],
           "id": "2db8d424d38564b5ab90-12dd4e0f26d3ee67c8a9",
           "file": "release.spec.mjs",
-          "line": 19,
-          "column": 69
+          "line": 23,
+          "column": 75
         },
         {
           "title": "/ahmedabad-live-singer-band.html viewport 320",
@@ -2061,12 +2265,12 @@
                   "workerIndex": 1,
                   "parallelIndex": 0,
                   "status": "passed",
-                  "duration": 1704,
+                  "duration": 2040,
                   "errors": [],
                   "stdout": [],
                   "stderr": [],
                   "retry": 0,
-                  "startTime": "2026-12-01T11:10:50.206Z",
+                  "startTime": "2026-12-01T11:46:07.227Z",
                   "annotations": [],
                   "attachments": []
                 }
@@ -2076,8 +2280,8 @@
           ],
           "id": "2db8d424d38564b5ab90-ab63bccf056a56d1b9c4",
           "file": "release.spec.mjs",
-          "line": 19,
-          "column": 69
+          "line": 23,
+          "column": 75
         },
         {
           "title": "hostile calendar status remains disabled and cannot inject markup",
@@ -2095,12 +2299,12 @@
                   "workerIndex": 1,
                   "parallelIndex": 0,
                   "status": "passed",
-                  "duration": 1493,
+                  "duration": 2292,
                   "errors": [],
                   "stdout": [],
                   "stderr": [],
                   "retry": 0,
-                  "startTime": "2026-12-01T11:10:51.916Z",
+                  "startTime": "2026-12-01T11:46:09.274Z",
                   "annotations": [],
                   "attachments": []
                 }
@@ -2110,7 +2314,7 @@
           ],
           "id": "2db8d424d38564b5ab90-b4a262e2846291d7cd16",
           "file": "release.spec.mjs",
-          "line": 49,
+          "line": 76,
           "column": 1
         },
         {
@@ -2129,12 +2333,12 @@
                   "workerIndex": 1,
                   "parallelIndex": 0,
                   "status": "passed",
-                  "duration": 1349,
+                  "duration": 1235,
                   "errors": [],
                   "stdout": [],
                   "stderr": [],
                   "retry": 0,
-                  "startTime": "2026-12-01T11:10:53.415Z",
+                  "startTime": "2026-12-01T11:46:11.572Z",
                   "annotations": [],
                   "attachments": []
                 }
@@ -2144,7 +2348,7 @@
           ],
           "id": "2db8d424d38564b5ab90-3f8641835e6f16da1062",
           "file": "release.spec.mjs",
-          "line": 59,
+          "line": 86,
           "column": 1
         },
         {
@@ -2163,12 +2367,12 @@
                   "workerIndex": 1,
                   "parallelIndex": 0,
                   "status": "passed",
-                  "duration": 2481,
+                  "duration": 4116,
                   "errors": [],
                   "stdout": [],
                   "stderr": [],
                   "retry": 0,
-                  "startTime": "2026-12-01T11:10:54.770Z",
+                  "startTime": "2026-12-01T11:46:12.814Z",
                   "annotations": [],
                   "attachments": []
                 }
@@ -2178,7 +2382,7 @@
           ],
           "id": "2db8d424d38564b5ab90-4e12f0e2051ef40a4f23",
           "file": "release.spec.mjs",
-          "line": 101,
+          "line": 128,
           "column": 1
         },
         {
@@ -2197,12 +2401,12 @@
                   "workerIndex": 1,
                   "parallelIndex": 0,
                   "status": "passed",
-                  "duration": 3171,
+                  "duration": 3878,
                   "errors": [],
                   "stdout": [],
                   "stderr": [],
                   "retry": 0,
-                  "startTime": "2026-12-01T11:10:57.258Z",
+                  "startTime": "2026-12-01T11:46:16.936Z",
                   "annotations": [],
                   "attachments": []
                 }
@@ -2212,7 +2416,7 @@
           ],
           "id": "2db8d424d38564b5ab90-cbfabe6a23f762adf23f",
           "file": "release.spec.mjs",
-          "line": 109,
+          "line": 136,
           "column": 1
         },
         {
@@ -2231,12 +2435,12 @@
                   "workerIndex": 1,
                   "parallelIndex": 0,
                   "status": "passed",
-                  "duration": 1016,
+                  "duration": 824,
                   "errors": [],
                   "stdout": [],
                   "stderr": [],
                   "retry": 0,
-                  "startTime": "2026-12-01T11:11:00.435Z",
+                  "startTime": "2026-12-01T11:46:20.821Z",
                   "annotations": [],
                   "attachments": []
                 }
@@ -2246,7 +2450,7 @@
           ],
           "id": "2db8d424d38564b5ab90-f310d34cb97937615509",
           "file": "release.spec.mjs",
-          "line": 130,
+          "line": 157,
           "column": 1
         },
         {
@@ -2265,12 +2469,12 @@
                   "workerIndex": 1,
                   "parallelIndex": 0,
                   "status": "passed",
-                  "duration": 4006,
+                  "duration": 3690,
                   "errors": [],
                   "stdout": [],
                   "stderr": [],
                   "retry": 0,
-                  "startTime": "2026-12-01T11:11:01.457Z",
+                  "startTime": "2026-12-01T11:46:21.651Z",
                   "annotations": [],
                   "attachments": []
                 }
@@ -2280,7 +2484,7 @@
           ],
           "id": "2db8d424d38564b5ab90-17eede156e9935f4aaec",
           "file": "release.spec.mjs",
-          "line": 134,
+          "line": 161,
           "column": 1
         },
         {
@@ -2299,12 +2503,12 @@
                   "workerIndex": 1,
                   "parallelIndex": 0,
                   "status": "passed",
-                  "duration": 1475,
+                  "duration": 1184,
                   "errors": [],
                   "stdout": [],
                   "stderr": [],
                   "retry": 0,
-                  "startTime": "2026-12-01T11:11:05.472Z",
+                  "startTime": "2026-12-01T11:46:25.348Z",
                   "annotations": [],
                   "attachments": []
                 }
@@ -2314,7 +2518,7 @@
           ],
           "id": "2db8d424d38564b5ab90-ef81a2dce1c34ac725f5",
           "file": "release.spec.mjs",
-          "line": 156,
+          "line": 183,
           "column": 1
         },
         {
@@ -2333,12 +2537,12 @@
                   "workerIndex": 1,
                   "parallelIndex": 0,
                   "status": "passed",
-                  "duration": 1277,
+                  "duration": 1207,
                   "errors": [],
                   "stdout": [],
                   "stderr": [],
                   "retry": 0,
-                  "startTime": "2026-12-01T11:11:06.954Z",
+                  "startTime": "2026-12-01T11:46:26.539Z",
                   "annotations": [],
                   "attachments": []
                 }
@@ -2348,7 +2552,7 @@
           ],
           "id": "2db8d424d38564b5ab90-20ab99a250f5c1d8fcaf",
           "file": "release.spec.mjs",
-          "line": 191,
+          "line": 218,
           "column": 1
         },
         {
@@ -2367,12 +2571,12 @@
                   "workerIndex": 1,
                   "parallelIndex": 0,
                   "status": "passed",
-                  "duration": 859,
+                  "duration": 850,
                   "errors": [],
                   "stdout": [],
                   "stderr": [],
                   "retry": 0,
-                  "startTime": "2026-12-01T11:11:08.238Z",
+                  "startTime": "2026-12-01T11:46:27.753Z",
                   "annotations": [],
                   "attachments": []
                 }
@@ -2382,7 +2586,7 @@
           ],
           "id": "2db8d424d38564b5ab90-14fba49b665784d7c150",
           "file": "release.spec.mjs",
-          "line": 206,
+          "line": 233,
           "column": 1
         },
         {
@@ -2401,12 +2605,12 @@
                   "workerIndex": 1,
                   "parallelIndex": 0,
                   "status": "passed",
-                  "duration": 665,
+                  "duration": 662,
                   "errors": [],
                   "stdout": [],
                   "stderr": [],
                   "retry": 0,
-                  "startTime": "2026-12-01T11:11:09.104Z",
+                  "startTime": "2026-12-01T11:46:28.610Z",
                   "annotations": [],
                   "attachments": []
                 }
@@ -2416,7 +2620,7 @@
           ],
           "id": "2db8d424d38564b5ab90-147b10109ac5a3b6904c",
           "file": "release.spec.mjs",
-          "line": 218,
+          "line": 253,
           "column": 1
         },
         {
@@ -2435,12 +2639,12 @@
                   "workerIndex": 2,
                   "parallelIndex": 0,
                   "status": "passed",
-                  "duration": 7252,
+                  "duration": 7235,
                   "errors": [],
                   "stdout": [],
                   "stderr": [],
                   "retry": 0,
-                  "startTime": "2026-12-01T11:11:10.477Z",
+                  "startTime": "2026-12-01T11:46:29.981Z",
                   "annotations": [],
                   "attachments": []
                 }
@@ -2450,8 +2654,8 @@
           ],
           "id": "2db8d424d38564b5ab90-d0b3463cbabb330f1d29",
           "file": "release.spec.mjs",
-          "line": 19,
-          "column": 69
+          "line": 23,
+          "column": 75
         },
         {
           "title": "/ viewport 1920",
@@ -2469,12 +2673,12 @@
                   "workerIndex": 2,
                   "parallelIndex": 0,
                   "status": "passed",
-                  "duration": 7251,
+                  "duration": 7595,
                   "errors": [],
                   "stdout": [],
                   "stderr": [],
                   "retry": 0,
-                  "startTime": "2026-12-01T11:11:17.788Z",
+                  "startTime": "2026-12-01T11:46:37.292Z",
                   "annotations": [],
                   "attachments": []
                 }
@@ -2484,8 +2688,8 @@
           ],
           "id": "2db8d424d38564b5ab90-6f20f09ee46950edf203",
           "file": "release.spec.mjs",
-          "line": 19,
-          "column": 69
+          "line": 23,
+          "column": 75
         },
         {
           "title": "/ viewport 1440",
@@ -2503,12 +2707,12 @@
                   "workerIndex": 2,
                   "parallelIndex": 0,
                   "status": "passed",
-                  "duration": 9634,
+                  "duration": 8771,
                   "errors": [],
                   "stdout": [],
                   "stderr": [],
                   "retry": 0,
-                  "startTime": "2026-12-01T11:11:25.047Z",
+                  "startTime": "2026-12-01T11:46:44.896Z",
                   "annotations": [],
                   "attachments": []
                 }
@@ -2518,8 +2722,42 @@
           ],
           "id": "2db8d424d38564b5ab90-f9627300c983adfd1005",
           "file": "release.spec.mjs",
-          "line": 19,
-          "column": 69
+          "line": 23,
+          "column": 75
+        },
+        {
+          "title": "/ viewport 1280",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 45000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "webkit",
+              "projectName": "webkit",
+              "results": [
+                {
+                  "workerIndex": 2,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 9976,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-01T11:46:53.674Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "2db8d424d38564b5ab90-2e77ef7dead9645e27ac",
+          "file": "release.spec.mjs",
+          "line": 23,
+          "column": 75
         },
         {
           "title": "/ viewport 1024",
@@ -2537,12 +2775,12 @@
                   "workerIndex": 2,
                   "parallelIndex": 0,
                   "status": "passed",
-                  "duration": 8282,
+                  "duration": 8739,
                   "errors": [],
                   "stdout": [],
                   "stderr": [],
                   "retry": 0,
-                  "startTime": "2026-12-01T11:11:34.689Z",
+                  "startTime": "2026-12-01T11:47:03.656Z",
                   "annotations": [],
                   "attachments": []
                 }
@@ -2552,8 +2790,8 @@
           ],
           "id": "2db8d424d38564b5ab90-91af7f76c088021a01bd",
           "file": "release.spec.mjs",
-          "line": 19,
-          "column": 69
+          "line": 23,
+          "column": 75
         },
         {
           "title": "/ viewport 768",
@@ -2571,12 +2809,12 @@
                   "workerIndex": 2,
                   "parallelIndex": 0,
                   "status": "passed",
-                  "duration": 8387,
+                  "duration": 8838,
                   "errors": [],
                   "stdout": [],
                   "stderr": [],
                   "retry": 0,
-                  "startTime": "2026-12-01T11:11:42.977Z",
+                  "startTime": "2026-12-01T11:47:12.403Z",
                   "annotations": [],
                   "attachments": []
                 }
@@ -2586,8 +2824,8 @@
           ],
           "id": "2db8d424d38564b5ab90-a4a71f7f4df18161fbbb",
           "file": "release.spec.mjs",
-          "line": 19,
-          "column": 69
+          "line": 23,
+          "column": 75
         },
         {
           "title": "/ viewport 390",
@@ -2605,12 +2843,12 @@
                   "workerIndex": 2,
                   "parallelIndex": 0,
                   "status": "passed",
-                  "duration": 9462,
+                  "duration": 8866,
                   "errors": [],
                   "stdout": [],
                   "stderr": [],
                   "retry": 0,
-                  "startTime": "2026-12-01T11:11:51.371Z",
+                  "startTime": "2026-12-01T11:47:21.247Z",
                   "annotations": [],
                   "attachments": []
                 }
@@ -2620,8 +2858,8 @@
           ],
           "id": "2db8d424d38564b5ab90-cf4d65cf8aef93c3849e",
           "file": "release.spec.mjs",
-          "line": 19,
-          "column": 69
+          "line": 23,
+          "column": 75
         },
         {
           "title": "/ viewport 360",
@@ -2639,12 +2877,12 @@
                   "workerIndex": 2,
                   "parallelIndex": 0,
                   "status": "passed",
-                  "duration": 8628,
+                  "duration": 8533,
                   "errors": [],
                   "stdout": [],
                   "stderr": [],
                   "retry": 0,
-                  "startTime": "2026-12-01T11:12:00.840Z",
+                  "startTime": "2026-12-01T11:47:30.123Z",
                   "annotations": [],
                   "attachments": []
                 }
@@ -2654,8 +2892,8 @@
           ],
           "id": "2db8d424d38564b5ab90-8f6ea0564100d7b000ab",
           "file": "release.spec.mjs",
-          "line": 19,
-          "column": 69
+          "line": 23,
+          "column": 75
         },
         {
           "title": "/ viewport 320",
@@ -2673,12 +2911,12 @@
                   "workerIndex": 2,
                   "parallelIndex": 0,
                   "status": "passed",
-                  "duration": 9760,
+                  "duration": 8215,
                   "errors": [],
                   "stdout": [],
                   "stderr": [],
                   "retry": 0,
-                  "startTime": "2026-12-01T11:12:09.474Z",
+                  "startTime": "2026-12-01T11:47:38.662Z",
                   "annotations": [],
                   "attachments": []
                 }
@@ -2688,8 +2926,8 @@
           ],
           "id": "2db8d424d38564b5ab90-6706e716581a7a1a1f07",
           "file": "release.spec.mjs",
-          "line": 19,
-          "column": 69
+          "line": 23,
+          "column": 75
         },
         {
           "title": "/feedback.html viewport 2560",
@@ -2707,12 +2945,12 @@
                   "workerIndex": 2,
                   "parallelIndex": 0,
                   "status": "passed",
-                  "duration": 4114,
+                  "duration": 4116,
                   "errors": [],
                   "stdout": [],
                   "stderr": [],
                   "retry": 0,
-                  "startTime": "2026-12-01T11:12:19.243Z",
+                  "startTime": "2026-12-01T11:47:46.884Z",
                   "annotations": [],
                   "attachments": []
                 }
@@ -2722,8 +2960,8 @@
           ],
           "id": "2db8d424d38564b5ab90-9ede336c5aca469ba250",
           "file": "release.spec.mjs",
-          "line": 19,
-          "column": 69
+          "line": 23,
+          "column": 75
         },
         {
           "title": "/feedback.html viewport 1920",
@@ -2741,12 +2979,12 @@
                   "workerIndex": 2,
                   "parallelIndex": 0,
                   "status": "passed",
-                  "duration": 4126,
+                  "duration": 4091,
                   "errors": [],
                   "stdout": [],
                   "stderr": [],
                   "retry": 0,
-                  "startTime": "2026-12-01T11:12:23.364Z",
+                  "startTime": "2026-12-01T11:47:51.007Z",
                   "annotations": [],
                   "attachments": []
                 }
@@ -2756,8 +2994,8 @@
           ],
           "id": "2db8d424d38564b5ab90-04d323113b63276bce8a",
           "file": "release.spec.mjs",
-          "line": 19,
-          "column": 69
+          "line": 23,
+          "column": 75
         },
         {
           "title": "/feedback.html viewport 1440",
@@ -2775,12 +3013,12 @@
                   "workerIndex": 2,
                   "parallelIndex": 0,
                   "status": "passed",
-                  "duration": 3918,
+                  "duration": 4171,
                   "errors": [],
                   "stdout": [],
                   "stderr": [],
                   "retry": 0,
-                  "startTime": "2026-12-01T11:12:27.497Z",
+                  "startTime": "2026-12-01T11:47:55.104Z",
                   "annotations": [],
                   "attachments": []
                 }
@@ -2790,8 +3028,42 @@
           ],
           "id": "2db8d424d38564b5ab90-987f19089a0b1ee2e7b3",
           "file": "release.spec.mjs",
-          "line": 19,
-          "column": 69
+          "line": 23,
+          "column": 75
+        },
+        {
+          "title": "/feedback.html viewport 1280",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 45000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "webkit",
+              "projectName": "webkit",
+              "results": [
+                {
+                  "workerIndex": 2,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 4108,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-01T11:47:59.281Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "2db8d424d38564b5ab90-e5acd6d46d915b36e836",
+          "file": "release.spec.mjs",
+          "line": 23,
+          "column": 75
         },
         {
           "title": "/feedback.html viewport 1024",
@@ -2809,12 +3081,12 @@
                   "workerIndex": 2,
                   "parallelIndex": 0,
                   "status": "passed",
-                  "duration": 3966,
+                  "duration": 3731,
                   "errors": [],
                   "stdout": [],
                   "stderr": [],
                   "retry": 0,
-                  "startTime": "2026-12-01T11:12:31.422Z",
+                  "startTime": "2026-12-01T11:48:03.397Z",
                   "annotations": [],
                   "attachments": []
                 }
@@ -2824,8 +3096,8 @@
           ],
           "id": "2db8d424d38564b5ab90-5babc7c49d8d35a904ff",
           "file": "release.spec.mjs",
-          "line": 19,
-          "column": 69
+          "line": 23,
+          "column": 75
         },
         {
           "title": "/feedback.html viewport 768",
@@ -2843,12 +3115,12 @@
                   "workerIndex": 2,
                   "parallelIndex": 0,
                   "status": "passed",
-                  "duration": 3805,
+                  "duration": 3873,
                   "errors": [],
                   "stdout": [],
                   "stderr": [],
                   "retry": 0,
-                  "startTime": "2026-12-01T11:12:35.395Z",
+                  "startTime": "2026-12-01T11:48:07.135Z",
                   "annotations": [],
                   "attachments": []
                 }
@@ -2858,8 +3130,8 @@
           ],
           "id": "2db8d424d38564b5ab90-74460d8caa62915d3ffd",
           "file": "release.spec.mjs",
-          "line": 19,
-          "column": 69
+          "line": 23,
+          "column": 75
         },
         {
           "title": "/feedback.html viewport 390",
@@ -2877,12 +3149,12 @@
                   "workerIndex": 2,
                   "parallelIndex": 0,
                   "status": "passed",
-                  "duration": 3574,
+                  "duration": 3901,
                   "errors": [],
                   "stdout": [],
                   "stderr": [],
                   "retry": 0,
-                  "startTime": "2026-12-01T11:12:39.206Z",
+                  "startTime": "2026-12-01T11:48:11.015Z",
                   "annotations": [],
                   "attachments": []
                 }
@@ -2892,8 +3164,8 @@
           ],
           "id": "2db8d424d38564b5ab90-9d79776c1421a11f0c78",
           "file": "release.spec.mjs",
-          "line": 19,
-          "column": 69
+          "line": 23,
+          "column": 75
         },
         {
           "title": "/feedback.html viewport 360",
@@ -2911,12 +3183,12 @@
                   "workerIndex": 2,
                   "parallelIndex": 0,
                   "status": "passed",
-                  "duration": 4133,
+                  "duration": 4038,
                   "errors": [],
                   "stdout": [],
                   "stderr": [],
                   "retry": 0,
-                  "startTime": "2026-12-01T11:12:42.789Z",
+                  "startTime": "2026-12-01T11:48:14.923Z",
                   "annotations": [],
                   "attachments": []
                 }
@@ -2926,8 +3198,8 @@
           ],
           "id": "2db8d424d38564b5ab90-25af35ec45ae99013364",
           "file": "release.spec.mjs",
-          "line": 19,
-          "column": 69
+          "line": 23,
+          "column": 75
         },
         {
           "title": "/feedback.html viewport 320",
@@ -2945,12 +3217,12 @@
                   "workerIndex": 2,
                   "parallelIndex": 0,
                   "status": "passed",
-                  "duration": 4018,
+                  "duration": 3956,
                   "errors": [],
                   "stdout": [],
                   "stderr": [],
                   "retry": 0,
-                  "startTime": "2026-12-01T11:12:46.930Z",
+                  "startTime": "2026-12-01T11:48:18.967Z",
                   "annotations": [],
                   "attachments": []
                 }
@@ -2960,8 +3232,8 @@
           ],
           "id": "2db8d424d38564b5ab90-b3a8b6bbb9141dabba2f",
           "file": "release.spec.mjs",
-          "line": 19,
-          "column": 69
+          "line": 23,
+          "column": 75
         },
         {
           "title": "/ahmedabad-live-singer-band.html viewport 2560",
@@ -2979,12 +3251,12 @@
                   "workerIndex": 2,
                   "parallelIndex": 0,
                   "status": "passed",
-                  "duration": 4479,
+                  "duration": 5048,
                   "errors": [],
                   "stdout": [],
                   "stderr": [],
                   "retry": 0,
-                  "startTime": "2026-12-01T11:12:50.955Z",
+                  "startTime": "2026-12-01T11:48:22.929Z",
                   "annotations": [],
                   "attachments": []
                 }
@@ -2994,8 +3266,8 @@
           ],
           "id": "2db8d424d38564b5ab90-aa685f958d5b10f69628",
           "file": "release.spec.mjs",
-          "line": 19,
-          "column": 69
+          "line": 23,
+          "column": 75
         },
         {
           "title": "/ahmedabad-live-singer-band.html viewport 1920",
@@ -3013,12 +3285,12 @@
                   "workerIndex": 2,
                   "parallelIndex": 0,
                   "status": "passed",
-                  "duration": 4095,
+                  "duration": 5098,
                   "errors": [],
                   "stdout": [],
                   "stderr": [],
                   "retry": 0,
-                  "startTime": "2026-12-01T11:12:55.440Z",
+                  "startTime": "2026-12-01T11:48:27.984Z",
                   "annotations": [],
                   "attachments": []
                 }
@@ -3028,8 +3300,8 @@
           ],
           "id": "2db8d424d38564b5ab90-78f99818698ada5e6e48",
           "file": "release.spec.mjs",
-          "line": 19,
-          "column": 69
+          "line": 23,
+          "column": 75
         },
         {
           "title": "/ahmedabad-live-singer-band.html viewport 1440",
@@ -3047,12 +3319,12 @@
                   "workerIndex": 2,
                   "parallelIndex": 0,
                   "status": "passed",
-                  "duration": 4473,
+                  "duration": 4852,
                   "errors": [],
                   "stdout": [],
                   "stderr": [],
                   "retry": 0,
-                  "startTime": "2026-12-01T11:12:59.542Z",
+                  "startTime": "2026-12-01T11:48:33.088Z",
                   "annotations": [],
                   "attachments": []
                 }
@@ -3062,8 +3334,42 @@
           ],
           "id": "2db8d424d38564b5ab90-59f50017d1f1091ba989",
           "file": "release.spec.mjs",
-          "line": 19,
-          "column": 69
+          "line": 23,
+          "column": 75
+        },
+        {
+          "title": "/ahmedabad-live-singer-band.html viewport 1280",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 45000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "webkit",
+              "projectName": "webkit",
+              "results": [
+                {
+                  "workerIndex": 2,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 4678,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-01T11:48:37.949Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "2db8d424d38564b5ab90-b7b4e91241fbbb9590d6",
+          "file": "release.spec.mjs",
+          "line": 23,
+          "column": 75
         },
         {
           "title": "/ahmedabad-live-singer-band.html viewport 1024",
@@ -3081,12 +3387,12 @@
                   "workerIndex": 2,
                   "parallelIndex": 0,
                   "status": "passed",
-                  "duration": 4736,
+                  "duration": 5070,
                   "errors": [],
                   "stdout": [],
                   "stderr": [],
                   "retry": 0,
-                  "startTime": "2026-12-01T11:13:04.022Z",
+                  "startTime": "2026-12-01T11:48:42.634Z",
                   "annotations": [],
                   "attachments": []
                 }
@@ -3096,8 +3402,8 @@
           ],
           "id": "2db8d424d38564b5ab90-2d8ea6ae3402de28f5b2",
           "file": "release.spec.mjs",
-          "line": 19,
-          "column": 69
+          "line": 23,
+          "column": 75
         },
         {
           "title": "/ahmedabad-live-singer-band.html viewport 768",
@@ -3115,12 +3421,12 @@
                   "workerIndex": 2,
                   "parallelIndex": 0,
                   "status": "passed",
-                  "duration": 4879,
+                  "duration": 4467,
                   "errors": [],
                   "stdout": [],
                   "stderr": [],
                   "retry": 0,
-                  "startTime": "2026-12-01T11:13:08.764Z",
+                  "startTime": "2026-12-01T11:48:47.711Z",
                   "annotations": [],
                   "attachments": []
                 }
@@ -3130,8 +3436,8 @@
           ],
           "id": "2db8d424d38564b5ab90-839cf309fc403a35788a",
           "file": "release.spec.mjs",
-          "line": 19,
-          "column": 69
+          "line": 23,
+          "column": 75
         },
         {
           "title": "/ahmedabad-live-singer-band.html viewport 390",
@@ -3149,12 +3455,12 @@
                   "workerIndex": 2,
                   "parallelIndex": 0,
                   "status": "passed",
-                  "duration": 4514,
+                  "duration": 4813,
                   "errors": [],
                   "stdout": [],
                   "stderr": [],
                   "retry": 0,
-                  "startTime": "2026-12-01T11:13:13.650Z",
+                  "startTime": "2026-12-01T11:48:52.184Z",
                   "annotations": [],
                   "attachments": []
                 }
@@ -3164,8 +3470,8 @@
           ],
           "id": "2db8d424d38564b5ab90-203200afaa4a8737c045",
           "file": "release.spec.mjs",
-          "line": 19,
-          "column": 69
+          "line": 23,
+          "column": 75
         },
         {
           "title": "/ahmedabad-live-singer-band.html viewport 360",
@@ -3183,12 +3489,12 @@
                   "workerIndex": 2,
                   "parallelIndex": 0,
                   "status": "passed",
-                  "duration": 4593,
+                  "duration": 4517,
                   "errors": [],
                   "stdout": [],
                   "stderr": [],
                   "retry": 0,
-                  "startTime": "2026-12-01T11:13:18.173Z",
+                  "startTime": "2026-12-01T11:48:57.004Z",
                   "annotations": [],
                   "attachments": []
                 }
@@ -3198,8 +3504,8 @@
           ],
           "id": "2db8d424d38564b5ab90-862b091330531929c724",
           "file": "release.spec.mjs",
-          "line": 19,
-          "column": 69
+          "line": 23,
+          "column": 75
         },
         {
           "title": "/ahmedabad-live-singer-band.html viewport 320",
@@ -3217,12 +3523,12 @@
                   "workerIndex": 2,
                   "parallelIndex": 0,
                   "status": "passed",
-                  "duration": 4697,
+                  "duration": 4178,
                   "errors": [],
                   "stdout": [],
                   "stderr": [],
                   "retry": 0,
-                  "startTime": "2026-12-01T11:13:22.773Z",
+                  "startTime": "2026-12-01T11:49:01.527Z",
                   "annotations": [],
                   "attachments": []
                 }
@@ -3232,8 +3538,8 @@
           ],
           "id": "2db8d424d38564b5ab90-8b4779b873bc98513fe4",
           "file": "release.spec.mjs",
-          "line": 19,
-          "column": 69
+          "line": 23,
+          "column": 75
         },
         {
           "title": "hostile calendar status remains disabled and cannot inject markup",
@@ -3251,12 +3557,12 @@
                   "workerIndex": 2,
                   "parallelIndex": 0,
                   "status": "passed",
-                  "duration": 3642,
+                  "duration": 5232,
                   "errors": [],
                   "stdout": [],
                   "stderr": [],
                   "retry": 0,
-                  "startTime": "2026-12-01T11:13:27.477Z",
+                  "startTime": "2026-12-01T11:49:05.711Z",
                   "annotations": [],
                   "attachments": []
                 }
@@ -3266,7 +3572,7 @@
           ],
           "id": "2db8d424d38564b5ab90-7883467a137403afb33b",
           "file": "release.spec.mjs",
-          "line": 49,
+          "line": 76,
           "column": 1
         },
         {
@@ -3285,12 +3591,12 @@
                   "workerIndex": 2,
                   "parallelIndex": 0,
                   "status": "passed",
-                  "duration": 4101,
+                  "duration": 4223,
                   "errors": [],
                   "stdout": [],
                   "stderr": [],
                   "retry": 0,
-                  "startTime": "2026-12-01T11:13:31.126Z",
+                  "startTime": "2026-12-01T11:49:10.950Z",
                   "annotations": [],
                   "attachments": []
                 }
@@ -3300,7 +3606,7 @@
           ],
           "id": "2db8d424d38564b5ab90-def7727cedd9489a0ace",
           "file": "release.spec.mjs",
-          "line": 59,
+          "line": 86,
           "column": 1
         },
         {
@@ -3319,12 +3625,12 @@
                   "workerIndex": 2,
                   "parallelIndex": 0,
                   "status": "passed",
-                  "duration": 5710,
+                  "duration": 6263,
                   "errors": [],
                   "stdout": [],
                   "stderr": [],
                   "retry": 0,
-                  "startTime": "2026-12-01T11:13:35.233Z",
+                  "startTime": "2026-12-01T11:49:15.180Z",
                   "annotations": [],
                   "attachments": []
                 }
@@ -3334,7 +3640,7 @@
           ],
           "id": "2db8d424d38564b5ab90-9d6aec7e5dc229a3a7b5",
           "file": "release.spec.mjs",
-          "line": 101,
+          "line": 128,
           "column": 1
         },
         {
@@ -3353,12 +3659,12 @@
                   "workerIndex": 2,
                   "parallelIndex": 0,
                   "status": "passed",
-                  "duration": 6573,
+                  "duration": 6399,
                   "errors": [],
                   "stdout": [],
                   "stderr": [],
                   "retry": 0,
-                  "startTime": "2026-12-01T11:13:40.950Z",
+                  "startTime": "2026-12-01T11:49:21.450Z",
                   "annotations": [],
                   "attachments": []
                 }
@@ -3368,7 +3674,7 @@
           ],
           "id": "2db8d424d38564b5ab90-38d0b1e71bd03f3b70c7",
           "file": "release.spec.mjs",
-          "line": 109,
+          "line": 136,
           "column": 1
         },
         {
@@ -3387,12 +3693,12 @@
                   "workerIndex": 2,
                   "parallelIndex": 0,
                   "status": "passed",
-                  "duration": 2901,
+                  "duration": 2801,
                   "errors": [],
                   "stdout": [],
                   "stderr": [],
                   "retry": 0,
-                  "startTime": "2026-12-01T11:13:47.529Z",
+                  "startTime": "2026-12-01T11:49:27.856Z",
                   "annotations": [],
                   "attachments": []
                 }
@@ -3402,7 +3708,7 @@
           ],
           "id": "2db8d424d38564b5ab90-a89073c0c78c315970f7",
           "file": "release.spec.mjs",
-          "line": 130,
+          "line": 157,
           "column": 1
         },
         {
@@ -3421,12 +3727,12 @@
                   "workerIndex": 2,
                   "parallelIndex": 0,
                   "status": "passed",
-                  "duration": 8138,
+                  "duration": 6237,
                   "errors": [],
                   "stdout": [],
                   "stderr": [],
                   "retry": 0,
-                  "startTime": "2026-12-01T11:13:50.437Z",
+                  "startTime": "2026-12-01T11:49:30.663Z",
                   "annotations": [],
                   "attachments": []
                 }
@@ -3436,7 +3742,7 @@
           ],
           "id": "2db8d424d38564b5ab90-106cbcddcc2c4061dd0b",
           "file": "release.spec.mjs",
-          "line": 134,
+          "line": 161,
           "column": 1
         },
         {
@@ -3455,12 +3761,12 @@
                   "workerIndex": 2,
                   "parallelIndex": 0,
                   "status": "passed",
-                  "duration": 3666,
+                  "duration": 3589,
                   "errors": [],
                   "stdout": [],
                   "stderr": [],
                   "retry": 0,
-                  "startTime": "2026-12-01T11:13:58.582Z",
+                  "startTime": "2026-12-01T11:49:36.907Z",
                   "annotations": [],
                   "attachments": []
                 }
@@ -3470,7 +3776,7 @@
           ],
           "id": "2db8d424d38564b5ab90-6aac96c4f7fbb027100c",
           "file": "release.spec.mjs",
-          "line": 156,
+          "line": 183,
           "column": 1
         },
         {
@@ -3489,12 +3795,12 @@
                   "workerIndex": 2,
                   "parallelIndex": 0,
                   "status": "passed",
-                  "duration": 3399,
+                  "duration": 3383,
                   "errors": [],
                   "stdout": [],
                   "stderr": [],
                   "retry": 0,
-                  "startTime": "2026-12-01T11:14:02.255Z",
+                  "startTime": "2026-12-01T11:49:40.504Z",
                   "annotations": [],
                   "attachments": []
                 }
@@ -3504,7 +3810,7 @@
           ],
           "id": "2db8d424d38564b5ab90-7edb563065974399a627",
           "file": "release.spec.mjs",
-          "line": 191,
+          "line": 218,
           "column": 1
         },
         {
@@ -3523,12 +3829,12 @@
                   "workerIndex": 2,
                   "parallelIndex": 0,
                   "status": "passed",
-                  "duration": 2882,
+                  "duration": 2969,
                   "errors": [],
                   "stdout": [],
                   "stderr": [],
                   "retry": 0,
-                  "startTime": "2026-12-01T11:14:05.661Z",
+                  "startTime": "2026-12-01T11:49:43.896Z",
                   "annotations": [],
                   "attachments": []
                 }
@@ -3538,7 +3844,7 @@
           ],
           "id": "2db8d424d38564b5ab90-a7f20773aa0e14edbe56",
           "file": "release.spec.mjs",
-          "line": 206,
+          "line": 233,
           "column": 1
         },
         {
@@ -3557,12 +3863,12 @@
                   "workerIndex": 2,
                   "parallelIndex": 0,
                   "status": "passed",
-                  "duration": 3023,
+                  "duration": 2718,
                   "errors": [],
                   "stdout": [],
                   "stderr": [],
                   "retry": 0,
-                  "startTime": "2026-12-01T11:14:08.553Z",
+                  "startTime": "2026-12-01T11:49:46.879Z",
                   "annotations": [],
                   "attachments": []
                 }
@@ -3572,7 +3878,7 @@
           ],
           "id": "2db8d424d38564b5ab90-09ad56ce924f1f71222a",
           "file": "release.spec.mjs",
-          "line": 218,
+          "line": 253,
           "column": 1
         }
       ]
@@ -3580,9 +3886,9 @@
   ],
   "errors": [],
   "stats": {
-    "startTime": "2026-12-01T11:06:11.064Z",
-    "duration": 480981.785,
-    "expected": 102,
+    "startTime": "2026-12-01T11:41:25.846Z",
+    "duration": 504301.476,
+    "expected": 111,
     "skipped": 0,
     "unexpected": 0,
     "flaky": 0

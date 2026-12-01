@@ -7,7 +7,7 @@
    bottom-anchored bar is the page's signature composition. */
 .arrival {
   position: relative;
-  min-height: 100svh;
+  min-height: clamp(540px, 100svh, 800px);
   display: grid;
   grid-template-rows: auto 1fr auto;
   overflow: hidden;
@@ -30,7 +30,7 @@
   width: 100%;
   height: 100%;
   object-fit: cover;
-  object-position: 34% 17%;
+  object-position: 34% 24%;
 }
 
 /* Dark where the type sits, open where the face is. */
@@ -46,7 +46,7 @@
 .arrival__top {
   position: relative;
   z-index: 2;
-  padding-top: calc(var(--header-h) + clamp(20px, 3.4vw, 42px));
+  padding-top: calc(var(--header-h) + clamp(14px, 2vw, 26px));
 }
 
 .arrival__eyebrow {
@@ -78,7 +78,7 @@
 }
 
 .arrival__title {
-  margin-bottom: clamp(14px, 2vw, 24px);
+  margin-bottom: clamp(10px, 1.4vw, 18px);
   color: var(--on-char);
 }
 
@@ -86,9 +86,9 @@
 .arrival__line em { color: var(--amber); }
 
 .arrival__positioning {
-  max-width: 30ch;
+  max-width: 34ch;
   font-family: var(--display);
-  font-size: clamp(1.1rem, 1.7vw, 1.6rem);
+  font-size: clamp(0.98rem, 1.25vw, 1.24rem);
   font-style: italic;
   font-weight: 400;
   line-height: 1.36;
@@ -100,23 +100,23 @@
   position: relative;
   z-index: 2;
   align-self: end;
-  padding-block: clamp(18px, 2.4vw, 30px) clamp(24px, 3.2vw, 42px);
+  padding-block: clamp(14px, 1.8vw, 22px) clamp(68px, 6vw, 82px);
 }
 
 .arrival__bar-inner {
   display: flex;
   align-items: flex-end;
   justify-content: space-between;
-  gap: clamp(22px, 4vw, 60px);
+  gap: clamp(18px, 3vw, 44px);
   flex-wrap: wrap;
-  padding-top: clamp(16px, 2.2vw, 26px);
+  padding-top: clamp(12px, 1.6vw, 20px);
   border-top: 1px solid var(--rule-light);
 }
 
 .arrival__facts {
   display: flex;
   align-items: flex-start;
-  gap: clamp(24px, 4vw, 56px);
+  gap: clamp(20px, 3vw, 44px);
   flex-wrap: wrap;
 }
 
@@ -124,7 +124,7 @@
 
 .arrival__fact b {
   font-family: var(--display);
-  font-size: clamp(1.5rem, 2.6vw, 2.3rem);
+  font-size: clamp(1.25rem, 2vw, 1.75rem);
   font-weight: 700;
   line-height: 1;
   letter-spacing: -0.02em;
@@ -152,7 +152,7 @@
 .artist {
   display: grid;
   grid-template-columns: minmax(0, 0.82fr) minmax(0, 1.18fr);
-  gap: clamp(36px, 6vw, 96px);
+  gap: clamp(28px, 4.5vw, 64px);
   align-items: start;
 }
 
@@ -168,7 +168,7 @@
 }
 
 .artist__portrait figcaption {
-  margin-top: 18px;
+  margin-top: 14px;
   font-family: var(--condensed);
   font-size: var(--t-label);
   font-weight: 600;
@@ -180,25 +180,25 @@
 .artist__copy .headline { max-width: 16ch; }
 
 .artist__quote {
-  margin: 30px 0;
-  padding-left: 22px;
+  margin: 22px 0;
+  padding-left: 18px;
   border-left: 2px solid var(--copper);
   font-family: var(--display);
-  font-size: clamp(1.3rem, 2.2vw, 1.95rem);
+  font-size: clamp(1.12rem, 1.65vw, 1.5rem);
   font-style: italic;
   font-weight: 500;
   line-height: 1.32;
   color: var(--on-ivory);
 }
 
-.artist__copy .lede + .lede { margin-top: 16px; }
+.artist__copy .lede + .lede { margin-top: 14px; }
 
 .artist__meta {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 22px;
-  margin-top: 38px;
-  padding-top: 28px;
+  gap: 18px;
+  margin-top: 28px;
+  padding-top: 22px;
   border-top: 1px solid var(--rule-dark);
 }
 
@@ -218,7 +218,7 @@
   min-width: 0;
   overflow-wrap: anywhere;
   font-family: var(--display);
-  font-size: clamp(1.15rem, 1.7vw, 1.5rem);
+  font-size: clamp(1rem, 1.35vw, 1.25rem);
   font-weight: 600;
   line-height: 1.2;
 }
@@ -242,9 +242,9 @@
   display: flex;
   align-items: flex-end;
   justify-content: space-between;
-  gap: 32px;
+  gap: 24px;
   flex-wrap: wrap;
-  margin-bottom: clamp(30px, 4vw, 52px);
+  margin-bottom: clamp(22px, 3vw, 36px);
 }
 
 .perf-head .lede { max-width: 40ch; }
@@ -253,8 +253,8 @@
    Stage, Solo and Band are genuinely different products, so they are not
    collapsed into one filtered grid. */
 .formation + .formation {
-  margin-top: clamp(48px, 6vw, 84px);
-  padding-top: clamp(40px, 5vw, 70px);
+  margin-top: clamp(34px, 4vw, 56px);
+  padding-top: clamp(28px, 3.5vw, 48px);
   border-top: 1px solid var(--rule-light-soft);
 }
 
@@ -262,21 +262,21 @@
   display: flex;
   align-items: flex-end;
   justify-content: space-between;
-  gap: 24px;
+  gap: 20px;
   flex-wrap: wrap;
-  margin-bottom: 24px;
+  margin-bottom: 18px;
 }
 
 .formation__title {
   display: flex;
   align-items: baseline;
-  gap: 16px;
+  gap: 14px;
   flex-wrap: wrap;
 }
 
 .formation__title h3 {
   font-family: var(--display);
-  font-size: clamp(1.7rem, 3.1vw, 2.9rem);
+  font-size: clamp(1.35rem, 2.2vw, 2rem);
   font-weight: 600;
   letter-spacing: -0.02em;
   line-height: 1;
@@ -310,10 +310,10 @@
 .archive-grid {
   display: grid;
   grid-template-columns: repeat(4, minmax(0, 1fr));
-  gap: 16px;
+  gap: 14px;
 }
 
-.archive-grid .media-button { aspect-ratio: 3 / 4; }
+.archive-grid .media-button { aspect-ratio: 4 / 5; }
 .archive-grid > *:nth-child(1) { grid-column: span 2; grid-row: span 2; }
 .archive-grid > *:nth-child(1) .media-button { aspect-ratio: 1 / 1; height: 100%; }
 .archive-grid > *:nth-child(4) { grid-column: span 2; }
@@ -330,7 +330,7 @@
 .events-grid {
   display: grid;
   grid-template-columns: minmax(0, 1fr) minmax(0, 1.05fr);
-  gap: clamp(34px, 5vw, 80px);
+  gap: clamp(28px, 4.5vw, 60px);
   align-items: start;
 }
 
@@ -338,10 +338,10 @@
 
 .event-row {
   display: grid;
-  grid-template-columns: 54px minmax(0, 1fr);
-  gap: 20px;
+  grid-template-columns: 48px minmax(0, 1fr);
+  gap: 16px;
   align-items: baseline;
-  padding: 24px 0;
+  padding: 18px 0;
   border-bottom: 1px solid var(--rule-dark);
 }
 
@@ -355,9 +355,9 @@
 }
 
 .event-row h3 {
-  margin-bottom: 8px;
+  margin-bottom: 6px;
   font-family: var(--display);
-  font-size: clamp(1.3rem, 2.2vw, 1.85rem);
+  font-size: clamp(1.15rem, 1.7vw, 1.5rem);
   font-weight: 600;
   letter-spacing: -0.018em;
   line-height: 1.12;
@@ -365,11 +365,11 @@
 
 .event-row p {
   max-width: 52ch;
-  font-size: 0.97rem;
+  font-size: 0.94rem;
   color: var(--on-ivory-mid);
 }
 
-.events-aside { position: sticky; top: calc(var(--header-h) + 28px); }
+.events-aside { position: sticky; top: calc(var(--header-h) + 24px); }
 
 .events-aside figure { position: relative; }
 
@@ -381,16 +381,16 @@
 }
 
 .events-aside__panel {
-  margin-top: 30px;
-  padding: 28px;
+  margin-top: 22px;
+  padding: 22px;
   background: var(--char);
   color: var(--on-char);
 }
 
 .events-aside__panel h3 {
-  margin-bottom: 12px;
+  margin-bottom: 10px;
   font-family: var(--display);
-  font-size: 1.45rem;
+  font-size: 1.25rem;
   font-weight: 600;
 }
 
@@ -492,45 +492,45 @@
 .voices-grid {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 18px;
+  gap: 16px;
 }
 
-.voices-grid .media-button { aspect-ratio: 3 / 4; }
+.voices-grid .media-button { aspect-ratio: 4 / 5; }
 
 .voices-note {
-  margin-top: 30px;
-  padding-top: 22px;
+  margin-top: 24px;
+  padding-top: 18px;
   border-top: 1px solid var(--rule-light-soft);
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 24px;
+  gap: 20px;
   flex-wrap: wrap;
 }
 
 .voices-note p {
   max-width: 58ch;
-  font-size: 0.95rem;
+  font-size: 0.94rem;
   color: var(--on-char-dim);
 }
 
 /* ========================================================= 08 · ACADEMIES */
 
-.academies-head { max-width: 44ch; margin-bottom: clamp(28px, 3.6vw, 48px); }
+.academies-head { max-width: 44ch; margin-bottom: clamp(22px, 3vw, 36px); }
 
 .academy-portals {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 20px;
+  gap: 18px;
 }
 
 .academy-portal {
   position: relative;
   display: grid;
   align-content: space-between;
-  gap: 40px;
-  min-height: 280px;
-  padding: 32px;
+  gap: 24px;
+  min-height: 200px;
+  padding: 24px;
   background: var(--ivory);
   border: 1px solid var(--rule-dark);
   color: var(--on-ivory);
@@ -546,8 +546,8 @@
   position: absolute;
   right: -60px;
   bottom: -60px;
-  width: 180px;
-  height: 180px;
+  width: 160px;
+  height: 160px;
   border: 1px solid var(--rule-copper);
   border-radius: 50%;
   transition: transform var(--d-ui) var(--ease-out);
@@ -569,7 +569,7 @@
 
 .academy-portal h3 {
   font-family: var(--display);
-  font-size: clamp(1.9rem, 3.4vw, 3rem);
+  font-size: clamp(1.4rem, 2.2vw, 2.05rem);
   font-weight: 600;
   line-height: 1;
   letter-spacing: -0.028em;
@@ -591,8 +591,8 @@
 /* ============================================================ breakpoints */
 
 @media (max-width: 1024px) {
-  .artist { grid-template-columns: 1fr; gap: 40px; }
-  .artist__portrait { max-width: 520px; }
+  .artist { grid-template-columns: 1fr; gap: 32px; }
+  .artist__portrait { max-width: 480px; }
   .events-grid { grid-template-columns: 1fr; }
   .events-aside { position: static; }
   .events-aside img { aspect-ratio: 4 / 3; }
@@ -608,17 +608,16 @@
 }
 
 @media (max-width: 840px) {
-  /* The sticky booking pill is fixed 18px from the bottom and ~50px tall. The
-     hero's own actions sit at the bottom of a 100svh section, so without this
-     reservation the pill lands on top of "Watch Live". */
-  .arrival__bar { padding-bottom: calc(96px + env(safe-area-inset-bottom, 0px)); }
+  /* Reserve space above both the sticky booking pill (~58px top) and the
+     inquiry assistant launcher (~112px top) so hero buttons never overlap. */
+  .arrival__bar { padding-bottom: calc(124px + env(safe-area-inset-bottom, 0px)); }
 }
 
 @media (max-width: 768px) {
   .arrival__bar-inner { flex-direction: column; align-items: stretch; }
   .arrival__actions { width: 100%; }
   .arrival__actions .button { flex: 1 1 auto; }
-  .artist__meta { grid-template-columns: 1fr; gap: 16px; }
+  .artist__meta { grid-template-columns: 1fr; gap: 14px; }
   .artist__meta div {
     display: flex;
     align-items: baseline;
@@ -627,14 +626,14 @@
     padding-bottom: 12px;
     border-bottom: 1px solid var(--rule-dark-soft);
   }
-  .archive-strip[data-performance-rail] { grid-auto-columns: 82%; }
+  .archive-strip[data-performance-rail] { grid-auto-columns: 76%; }
   .voices-grid { grid-template-columns: 1fr; }
   .academy-portals { grid-template-columns: 1fr; }
   .formation__head { align-items: flex-start; }
 }
 
 @media (max-width: 560px) {
-  .arrival__facts { gap: 20px 28px; }
+  .arrival__facts { gap: 18px 24px; }
   .arrival__actions { flex-direction: column; align-items: stretch; }
   .archive-grid { grid-template-columns: 1fr; }
   .archive-grid > *:nth-child(1),
@@ -653,13 +652,17 @@
 
 @media (max-width: 400px) {
   .artist__meta div { flex-direction: column; align-items: flex-start; gap: 4px; }
-  .academy-portal { min-height: 220px; padding: 24px; gap: 24px; }
+  .academy-portal { min-height: 170px; padding: 20px; gap: 18px; }
 }
 
 @media (max-height: 580px) and (max-width: 960px) {
   .arrival { min-height: 100svh; }
-  .arrival__top { padding-top: calc(var(--header-h) + 10px); }
-  .arrival__title { font-size: clamp(2.2rem, 7.2vw, 3.8rem); margin-bottom: 8px; }
-  .arrival__bar { padding-block: 12px 18px; }
-  .arrival__bar-inner { padding-top: 12px; gap: 14px; }
+  .arrival__top { padding-top: calc(var(--header-h) + 8px); }
+  .arrival__title { font-size: clamp(1.8rem, 5.2vw, 2.7rem); margin-bottom: 6px; }
+  .arrival__bar { padding-block: 10px calc(70px + env(safe-area-inset-bottom, 0px)); }
+  .arrival__bar-inner { padding-top: 10px; gap: 12px; }
+}
+
+@media (max-height: 580px) and (max-width: 840px) {
+  .arrival__bar { padding-bottom: calc(124px + env(safe-area-inset-bottom, 0px)); }
 }

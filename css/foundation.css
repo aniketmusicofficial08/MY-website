@@ -58,20 +58,20 @@
   --sans: "DM Sans", "Inter", system-ui, -apple-system, sans-serif;
 
   /* ------------------------------------------------------------ type scale */
-  --t-masthead: clamp(3rem, 10.4vw, 11.6rem);
-  --t-display: clamp(2.9rem, 7.4vw, 7rem);
-  --t-headline: clamp(2rem, 4.2vw, 3.9rem);
-  --t-subhead: clamp(1.25rem, 2vw, 1.85rem);
-  --t-lede: clamp(1.06rem, 1.25vw, 1.28rem);
-  --t-body: 1rem;
-  --t-label: 0.72rem;
+  --t-masthead: clamp(2.1rem, 6.2vw, 6.4rem);
+  --t-display: clamp(1.9rem, 4.4vw, 4.1rem);
+  --t-headline: clamp(1.55rem, 2.8vw, 2.55rem);
+  --t-subhead: clamp(1.1rem, 1.5vw, 1.45rem);
+  --t-lede: clamp(0.95rem, 1.05vw, 1.08rem);
+  --t-body: clamp(0.92rem, 0.95vw, 1rem);
+  --t-label: 0.68rem;
 
   /* ---------------------------------------------------------- space + grid */
-  --gutter: clamp(20px, 4vw, 56px);
-  --shell: min(1420px, calc(100vw - (var(--gutter) * 2)));
-  --shell-narrow: min(940px, calc(100vw - (var(--gutter) * 2)));
-  --band: clamp(72px, 8.5vw, 148px);
-  --header-h: 76px;
+  --gutter: clamp(18px, 3.2vw, 44px);
+  --shell: min(1180px, calc(100vw - (var(--gutter) * 2)));
+  --shell-narrow: min(820px, calc(100vw - (var(--gutter) * 2)));
+  --band: clamp(48px, 5.2vw, 88px);
+  --header-h: 64px;
 
   /* ---------------------------------------------------------------- motion */
   --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
@@ -253,8 +253,8 @@ ul, ol { margin: 0; padding: 0; list-style: none; }
   font-family: var(--display);
   font-weight: 700;
   font-size: var(--t-masthead);
-  line-height: 0.82;
-  letter-spacing: -0.045em;
+  line-height: 0.88;
+  letter-spacing: -0.035em;
   text-transform: uppercase;
 }
 
@@ -262,17 +262,17 @@ ul, ol { margin: 0; padding: 0; list-style: none; }
   font-family: var(--display);
   font-weight: 600;
   font-size: var(--t-display);
-  line-height: 0.92;
-  letter-spacing: -0.035em;
+  line-height: 0.96;
+  letter-spacing: -0.03em;
 }
 
 .headline {
   font-family: var(--display);
   font-weight: 600;
   font-size: var(--t-headline);
-  line-height: 1.02;
-  letter-spacing: -0.025em;
-  margin-bottom: 24px;
+  line-height: 1.06;
+  letter-spacing: -0.022em;
+  margin-bottom: 18px;
 }
 
 .display em,
@@ -450,7 +450,7 @@ ul, ol { margin: 0; padding: 0; list-style: none; }
   --nav-ink: var(--on-char-mid);
   --nav-ink-strong: var(--on-char);
   --nav-cta-ink: var(--amber);
-  height: 66px;
+  height: 58px;
   background: rgba(23, 20, 15, 0.94);
   border-bottom-color: var(--rule-light-soft);
   backdrop-filter: blur(16px);
@@ -462,23 +462,23 @@ ul, ol { margin: 0; padding: 0; list-style: none; }
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 28px;
+  gap: 20px;
 }
 
 .brand {
   display: inline-flex;
   align-items: center;
-  gap: 12px;
+  gap: 10px;
   text-decoration: none;
   color: var(--nav-ink-strong);
 }
 
-.brand__logo { width: 40px; height: 40px; flex: none; }
+.brand__logo { width: 34px; height: 34px; flex: none; }
 
 .brand__name {
   display: grid;
   font-family: var(--display);
-  font-size: 1.05rem;
+  font-size: 0.96rem;
   font-weight: 700;
   line-height: 1.05;
   letter-spacing: -0.01em;
@@ -488,23 +488,23 @@ ul, ol { margin: 0; padding: 0; list-style: none; }
   font-family: var(--display);
   font-style: italic;
   font-weight: 400;
-  font-size: 0.82rem;
+  font-size: 0.76rem;
   color: var(--nav-cta-ink);
 }
 
 .nav-menu {
   display: flex;
   align-items: center;
-  gap: clamp(14px, 1.9vw, 32px);
+  gap: clamp(12px, 1.6vw, 24px);
 }
 
 .nav-menu > a {
   position: relative;
-  padding: 6px 0;
+  padding: 5px 0;
   font-family: var(--condensed);
-  font-size: 0.9rem;
+  font-size: 0.8rem;
   font-weight: 600;
-  letter-spacing: 0.13em;
+  letter-spacing: 0.11em;
   text-transform: uppercase;
   text-decoration: none;
   color: var(--nav-ink);
@@ -529,7 +529,7 @@ ul, ol { margin: 0; padding: 0; list-style: none; }
 .nav-menu > a[aria-current="page"]::after { right: 0; }
 
 .nav-menu .nav-menu__cta {
-  padding: 10px 20px;
+  padding: 8px 15px;
   border: 1px solid var(--nav-cta-ink);
   color: var(--nav-cta-ink);
   transition: background var(--d-control) var(--ease-snap),
@@ -582,20 +582,20 @@ ul, ol { margin: 0; padding: 0; list-style: none; }
 
 .footer__scene {
   position: relative;
-  padding-block: clamp(88px, 12vw, 180px);
+  padding-block: clamp(56px, 7.5vw, 112px);
   background: linear-gradient(90deg, rgba(23, 20, 15, 0.94) 0%, rgba(23, 20, 15, 0.55) 55%, rgba(23, 20, 15, 0.3) 100%),
               url("../assets/media/images/crowd-live-1179.webp") center / cover no-repeat;
 }
 
-.footer__scene-copy { max-width: 780px; }
-.footer__scene-copy .display { margin-bottom: 26px; }
-.footer__scene-copy .lede { margin-bottom: 32px; }
+.footer__scene-copy { max-width: 680px; }
+.footer__scene-copy .display { margin-bottom: 20px; }
+.footer__scene-copy .lede { margin-bottom: 26px; }
 
 .footer__grid {
   display: grid;
   grid-template-columns: 1.4fr repeat(3, minmax(0, 1fr));
-  gap: clamp(30px, 4vw, 60px);
-  padding-block: clamp(52px, 6vw, 84px);
+  gap: clamp(24px, 3.5vw, 48px);
+  padding-block: clamp(40px, 4.5vw, 64px);
   border-top: 1px solid var(--rule-light-soft);
 }
 
@@ -693,14 +693,14 @@ ul, ol { margin: 0; padding: 0; list-style: none; }
 /* ============================================================ breakpoints */
 
 @media (max-width: 1080px) and (min-width: 841px) {
-  .nav { gap: 16px; }
-  .nav-menu { gap: clamp(10px, 1.4vw, 18px); }
-  .nav-menu > a { font-size: 0.82rem; letter-spacing: 0.09em; white-space: nowrap; }
-  .nav-menu .nav-menu__cta { padding: 8px 14px; }
+  .nav { gap: 14px; }
+  .nav-menu { gap: clamp(9px, 1.3vw, 16px); }
+  .nav-menu > a { font-size: 0.76rem; letter-spacing: 0.08em; white-space: nowrap; }
+  .nav-menu .nav-menu__cta { padding: 7px 12px; }
 }
 
 @media (max-width: 1024px) {
-  :root { --header-h: 70px; }
+  :root { --header-h: 60px; }
   .footer__grid { grid-template-columns: 1fr 1fr; }
 }
 
@@ -796,6 +796,6 @@ ul, ol { margin: 0; padding: 0; list-style: none; }
 @media (max-width: 400px) {
   :root {
     --gutter: 16px;
-    --t-masthead: clamp(2.4rem, 11vw, 3.1rem);
+    --t-masthead: clamp(1.95rem, 9.2vw, 2.45rem);
   }
 }

@@ -15,14 +15,41 @@ async function stubBackend(page, status = "available") {
 
 test.beforeEach(async ({ page }) => { await stubBackend(page); });
 
+function boxesOverlap(a, b) {
+  return !(a.x + a.width <= b.x || b.x + b.width <= a.x || a.y + a.height <= b.y || b.y + b.height <= a.y);
+}
+
 for (const path of ["/", "/feedback.html", "/ahmedabad-live-singer-band.html"]) {
-  for (const width of [2560, 1920, 1440, 1024, 768, 390, 360, 320]) test(`${path} viewport ${width}`, async ({ page }, info) => {
+  for (const width of [2560, 1920, 1440, 1280, 1024, 768, 390, 360, 320]) test(`${path} viewport ${width}`, async ({ page }, info) => {
     const errors = [];
     page.on("pageerror", (error) => errors.push(error.message));
-    await page.setViewportSize({ width, height: 900 });
+    const height = width === 1280 ? 720 : width <= 390 ? 760 : 900;
+    await page.setViewportSize({ width, height });
     await page.goto(path);
     await page.evaluate(async () => { await document.fonts.ready; });
     expect(await page.evaluate(() => document.documentElement.scrollWidth - innerWidth)).toBeLessThanOrEqual(1);
+    if (path === "/") {
+      const launcherBox = await page.locator(".inquiry-chat__launcher").boundingBox();
+      expect(launcherBox).toBeTruthy();
+      const ctaCount = await page.locator(".arrival__actions .button").count();
+      expect(ctaCount).toBeGreaterThanOrEqual(2);
+      for (let i = 0; i < ctaCount; i++) {
+        const ctaBox = await page.locator(".arrival__actions .button").nth(i).boundingBox();
+        expect(ctaBox).toBeTruthy();
+        expect(boxesOverlap(launcherBox, ctaBox)).toBe(false);
+      }
+      if (width >= 841) {
+        const navWrap = await page.evaluate(() => {
+          const header = document.querySelector(".site-header")?.getBoundingClientRect();
+          const links = [...document.querySelectorAll(".nav-menu > a")];
+          return Boolean(header && links.every((a) => a.getBoundingClientRect().height <= 46 && a.getBoundingClientRect().bottom <= header.bottom + 2));
+        });
+        expect(navWrap).toBe(true);
+      }
+      if (width === 1280 && info.project.name === "chromium") {
+        await page.screenshot({ path: "docs/evidence/security-release-20260905/chromium-home-1280x720.png" });
+      }
+    }
     for (let y = 0; y < await page.evaluate(() => document.body.scrollHeight); y += 500) {
       await page.evaluate((top) => window.scrollTo(0, top), y);
     }
@@ -206,6 +233,14 @@ test("inquiry chatbot transfers booking draft across pages to index", async ({ p
 test("landscape mobile keeps inquiry chatbot and admin login inside viewport", async ({ page }) => {
   await page.setViewportSize({ width: 844, height: 390 });
   await page.goto("/");
+  const launcherBox = await page.locator(".inquiry-chat__launcher").boundingBox();
+  expect(launcherBox).toBeTruthy();
+  const ctaCount = await page.locator(".arrival__actions .button").count();
+  for (let i = 0; i < ctaCount; i++) {
+    const ctaBox = await page.locator(".arrival__actions .button").nth(i).boundingBox();
+    expect(ctaBox).toBeTruthy();
+    expect(boxesOverlap(launcherBox, ctaBox)).toBe(false);
+  }
   await page.locator(".inquiry-chat__launcher").click();
   const panelBox = await page.locator("#inquiry-chat-panel").boundingBox();
   expect(panelBox).toBeTruthy();
