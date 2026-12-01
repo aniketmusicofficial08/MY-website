@@ -54,9 +54,41 @@
     return 5;
   };
 
+  const clearFieldError = (field) => {
+    const errEl = form.querySelector(`[data-field-error="${field}"]`);
+    if (errEl) {
+      errEl.textContent = "";
+      errEl.hidden = true;
+    }
+    if (field === "eventType") eventTypeTrigger?.removeAttribute("aria-invalid");
+    else if (field === "eventDate") trigger?.removeAttribute("aria-invalid");
+    else form.querySelector(`[name="${field}"]`)?.removeAttribute("aria-invalid");
+  };
+
+  const clearAllFieldErrors = () => {
+    ["eventType", "eventDate", "location", "name", "phone", "email", "message"].forEach(clearFieldError);
+  };
+
+  const setFieldError = (field, message) => {
+    const errEl = form.querySelector(`[data-field-error="${field}"]`);
+    if (errEl) {
+      errEl.textContent = message;
+      errEl.hidden = false;
+    }
+    if (field === "eventType") eventTypeTrigger?.setAttribute("aria-invalid", "true");
+    else if (field === "eventDate") trigger?.setAttribute("aria-invalid", "true");
+    else form.querySelector(`[name="${field}"]`)?.setAttribute("aria-invalid", "true");
+  };
+
   form.addEventListener("focusin", () => updateStepper(computeActiveStep()));
-  form.addEventListener("input", () => updateStepper(computeActiveStep()));
-  form.addEventListener("change", () => updateStepper(computeActiveStep()));
+  form.addEventListener("input", (event) => {
+    if (event.target?.name) clearFieldError(event.target.name);
+    updateStepper(computeActiveStep());
+  });
+  form.addEventListener("change", (event) => {
+    if (event.target?.name) clearFieldError(event.target.name);
+    updateStepper(computeActiveStep());
+  });
 
   const MONTHS = ["January", "February", "March", "April", "May", "June",
     "July", "August", "September", "October", "November", "December"];
@@ -307,7 +339,7 @@
       dateLabel.textContent = prettyDate(iso);
       dateLabel.classList.add("is-set");
     }
-    trigger?.removeAttribute("aria-invalid");
+    clearFieldError("eventDate");
     setPickerOpen(false);
     trigger?.focus();
     updateStepper(computeActiveStep());
@@ -317,7 +349,7 @@
     selected = "";
     if (dateInput) dateInput.value = "";
     if (dateLabel) {
-      dateLabel.textContent = "Select a date";
+      dateLabel.textContent = "Check live calendar availability";
       dateLabel.classList.remove("is-set");
     }
   };
@@ -451,10 +483,6 @@
   }
 
   function validate(values) {
-    if (values.name.length < 2 || values.name.length > 120 || CONTROL_MULTI_RE.test(values.name)) return "name";
-    const digits = values.phone.replace(/\D/g, "").length;
-    if (!/^[\d+()\-\s]{6,32}$/.test(values.phone) || digits < 6 || digits > 15) return "phone";
-    if (values.email.length > 254 || !EMAIL_RE.test(values.email)) return "email";
     if (!values.eventType) return "eventType";
     if (!validIsoDate(values.eventDate) || values.eventDate < today || values.eventDate > addDaysIso(today, 730)) {
       return "eventDate";
@@ -462,6 +490,10 @@
     if (values.location.length < 2 || values.location.length > 200 || CONTROL_MULTI_RE.test(values.location)) {
       return "location";
     }
+    if (values.name.length < 2 || values.name.length > 120 || CONTROL_MULTI_RE.test(values.name)) return "name";
+    const digits = values.phone.replace(/\D/g, "").length;
+    if (!/^[\d+()\-\s]{6,32}$/.test(values.phone) || digits < 6 || digits > 15) return "phone";
+    if (values.email.length > 254 || !EMAIL_RE.test(values.email)) return "email";
     if (values.message.length < 1 || values.message.length > 2000 || CONTROL_MULTI_RE.test(values.message)) {
       return "message";
     }
@@ -470,12 +502,10 @@
 
   function focusField(field) {
     if (field === "eventType") {
-      eventTypeTrigger?.setAttribute("aria-invalid", "true");
       eventTypeTrigger?.focus();
       return;
     }
     if (field === "eventDate") {
-      trigger?.setAttribute("aria-invalid", "true");
       trigger?.focus();
       return;
     }
@@ -485,6 +515,7 @@
   function resetForm() {
     form.reset();
     clearDate();
+    clearAllFieldErrors();
     if (eventTypeInput) eventTypeInput.value = "";
     // Must match the initial label and the placeholder option, or "Send another
     // enquiry" leaves the control reading differently from a fresh page load.
@@ -504,9 +535,11 @@
     event.preventDefault();
     if (submitting) return;
 
+    clearAllFieldErrors();
     const values = readForm();
     const invalidField = validate(values);
     if (invalidField) {
+      setFieldError(invalidField, FIELD_MESSAGES[invalidField]);
       setStatus(FIELD_MESSAGES[invalidField], "error");
       focusField(invalidField);
       return;
@@ -540,8 +573,6 @@
         setStatus(`Please wait ${Number(data?.retryAfter) || 60} seconds before trying again. Your details are retained.`, "error");
         return;
       }
-      // Keep the idempotency key only for transient retries (408/429/5xx). Non-retryable
-      // 4xx outcomes must get a fresh key so edits or unblocked dates are never stuck on replay.
       if (res.status >= 400 && res.status < 500 && res.status !== 408) {
         requestId = "";
       }
@@ -549,13 +580,16 @@
         clearDate();
         availability.clear();
         loadedMonths.clear();
+        setFieldError("eventDate", ERROR_MESSAGES.date_unavailable);
         setStatus(ERROR_MESSAGES.date_unavailable, "error");
         setPickerOpen(true);
         return;
       }
 
       if (code === "invalid_input" && data?.field) {
-        setStatus(FIELD_MESSAGES[data.field] ?? "Please check your details and try again.", "error");
+        const msg = FIELD_MESSAGES[data.field] ?? "Please check your details and try again.";
+        setFieldError(data.field, msg);
+        setStatus(msg, "error");
         focusField(data.field);
         return;
       }
@@ -564,7 +598,7 @@
     } catch {
       setStatus("We could not reach the server. Please check your connection and try again.", "error");
     } finally {
-            submitting = false;
+      submitting = false;
       if (submitBtn) {
         submitBtn.disabled = false;
         submitBtn.removeAttribute("aria-busy");

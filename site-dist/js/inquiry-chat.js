@@ -327,8 +327,9 @@
 
     const formOnPage = document.querySelector("[data-enquiry-form]");
     if (formOnPage) {
+      const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
       setOpen(false, { restoreFocus: false });
-      document.getElementById("connect")?.scrollIntoView({ behavior: "smooth", block: "start" });
+      document.getElementById("connect")?.scrollIntoView({ behavior: reduceMotion ? "auto" : "smooth", block: "start" });
       document.dispatchEvent(new CustomEvent("apb:prefill-booking", { detail: payload }));
       return;
     }
@@ -336,7 +337,7 @@
     try {
       sessionStorage.setItem(DRAFT_STORAGE_KEY, JSON.stringify(payload));
     } catch { /* ignore storage restrictions */ }
-    location.assign("index.html#connect");
+    location.assign("/#connect");
   }
 
   /* ------------------------------------------------------------- responder */
@@ -378,7 +379,7 @@
       if (!result) {
         draft.eventDate = detectedDate;
         refreshDraftBar();
-        const deskHref = document.querySelector("[data-enquiry-form]") ? "#connect" : "index.html#connect";
+        const deskHref = document.querySelector("[data-enquiry-form]") ? "#connect" : "/#connect";
         addMessage(
           "bot",
           `I noted ${formatDate(detectedDate)}, though the live availability calendar could not be reached right now. You can double-check in the Booking Desk or message +91 88665 66520 on WhatsApp.`,
@@ -506,9 +507,25 @@
     renderQuickPrompts(QUICK_PROMPTS);
   }
 
+  function syncViewportClearance() {
+    const enquiryForm = document.querySelector("[data-enquiry-form]");
+    const active = document.activeElement;
+    const focusedForm = Boolean(enquiryForm && active && enquiryForm.contains(active) && ["INPUT", "TEXTAREA", "SELECT", "BUTTON"].includes(active.tagName));
+    const vv = window.visualViewport;
+    const keyboardOpen = Boolean(vv && vv.height < window.innerHeight * 0.78);
+    root.classList.toggle("is-typing-form", panel.hidden && (focusedForm || keyboardOpen));
+    if (!panel.hidden && vv) {
+      panel.style.maxHeight = `${Math.max(240, Math.floor(vv.height - 86))}px`;
+    } else {
+      panel.style.removeProperty("max-height");
+    }
+  }
+
   function setOpen(open, { restoreFocus = true } = {}) {
     panel.hidden = !open;
+    root.classList.toggle("is-open", open);
     launcher.setAttribute("aria-expanded", String(open));
+    syncViewportClearance();
     if (open) {
       if (!log.childElementCount) resetConversation();
       input.focus();
@@ -516,6 +533,11 @@
       launcher.focus();
     }
   }
+
+  document.addEventListener("focusin", syncViewportClearance);
+  document.addEventListener("focusout", () => setTimeout(syncViewportClearance, 60));
+  window.visualViewport?.addEventListener("resize", syncViewportClearance, { passive: true });
+  window.visualViewport?.addEventListener("scroll", syncViewportClearance, { passive: true });
 
   launcher.addEventListener("click", () => setOpen(panel.hidden));
   closeBtn.addEventListener("click", () => setOpen(false));

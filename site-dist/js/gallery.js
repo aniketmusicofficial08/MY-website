@@ -48,8 +48,9 @@
   };
 
   document.querySelectorAll("[data-video]").forEach((trigger) => {
-    trigger.addEventListener("click", () => {
+    trigger.addEventListener("click", (event) => {
       if (!videoModal || !video) return;
+      event.preventDefault();
       video.src = trigger.dataset.video || "";
       video.poster = trigger.dataset.poster || "";
       if (videoCaption) videoCaption.textContent = trigger.dataset.label || "Performance video";

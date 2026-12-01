@@ -41,23 +41,11 @@
 
 /* ------------------------------------------------------- hero entrance */
 
-/* The masthead resolves line by line. It is a one-shot entrance, not a loop. */
+/* Hero renders immediately at full opacity and natural scale so LCP and
+   first paint are never delayed. */
 .js-reveal .arrival__line {
   display: block;
-  opacity: 0;
-  transform: translateY(0.22em);
-  transition: opacity 700ms var(--ease-out), transform 700ms var(--ease-out);
 }
-
-.js-reveal .arrival.is-live .arrival__line { opacity: 1; transform: none; }
-.js-reveal .arrival.is-live .arrival__line:nth-child(2) { transition-delay: 90ms; }
-
-.js-reveal .arrival__media img {
-  transform: scale(1.06);
-  transition: transform 1400ms var(--ease-out);
-}
-
-.js-reveal .arrival.is-live .arrival__media img { transform: scale(1); }
 
 /* ------------------------------------------------------------ frame draw */
 

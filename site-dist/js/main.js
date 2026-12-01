@@ -188,15 +188,25 @@
 
   /* ------------------------------------------------------------- 6. Mobile booking pill
 
-     Hidden while the booking desk is on screen, so it never covers the form it
-     points at. */
+     Shown only while browsing mid-page — hidden on both the hero and the
+     booking desk so it never covers hero buttons or form fields. */
   const pill = document.querySelector("[data-mobile-pill]");
   const connect = document.querySelector("#connect");
+  const heroSection = document.querySelector("#home");
   if (pill && connect && "IntersectionObserver" in window) {
-    const pillObserver = new IntersectionObserver(([entry]) => {
-      pill.classList.toggle("is-hidden", entry.isIntersecting);
+    let connectVisible = false;
+    let heroVisible = Boolean(heroSection);
+    const syncPill = () => pill.classList.toggle("is-hidden", heroVisible || connectVisible);
+    const pillObserver = new IntersectionObserver((entries) => {
+      entries.forEach((entry) => {
+        if (entry.target === connect) connectVisible = entry.isIntersecting;
+        if (entry.target === heroSection) heroVisible = entry.isIntersecting;
+      });
+      syncPill();
     }, { threshold: 0.08 });
     pillObserver.observe(connect);
+    if (heroSection) pillObserver.observe(heroSection);
+    syncPill();
   }
 
   /* ------------------------------------------------------------- 7. Footer year */

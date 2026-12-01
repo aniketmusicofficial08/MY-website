@@ -4,6 +4,7 @@
   const body = document.body;
   const header = document.querySelector("[data-header]");
   const navToggle = document.querySelector(".nav-toggle");
+  const navLabel = navToggle?.querySelector(".nav-toggle__label");
   const navMenu = document.querySelector(".nav-menu");
   const mobileQuery = window.matchMedia("(max-width: 840px)");
   const background = [...body.children].filter((element) => element !== header);
@@ -45,6 +46,7 @@
     if (shouldOpen) menuTrigger = document.activeElement instanceof HTMLElement ? document.activeElement : navToggle;
     navToggle.setAttribute("aria-expanded", String(shouldOpen));
     navToggle.setAttribute("aria-label", shouldOpen ? "Close navigation menu" : "Open navigation menu");
+    if (navLabel) navLabel.textContent = shouldOpen ? "Close" : "Menu";
     navMenu.classList.toggle("is-open", shouldOpen);
     navMenu.toggleAttribute("role", shouldOpen);
     if (shouldOpen) {
@@ -99,9 +101,6 @@
   });
 
   if (header && "IntersectionObserver" in window) {
-    // The homepage arrival section is `.arrival`; the two secondary pages still use
-    // `.hero`. Without both, the header never gains `is-scrolled`, so it stays
-    // transparent with ivory text over the ivory chapters - unreadable.
     const marker = document.querySelector(".hero, .arrival");
     if (marker) {
       const observer = new IntersectionObserver(([entry]) => {
