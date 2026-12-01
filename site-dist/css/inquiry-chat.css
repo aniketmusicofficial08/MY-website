@@ -2,8 +2,8 @@
 
 .inquiry-chat {
   position: fixed;
-  right: clamp(14px, 2.4vw, 26px);
-  bottom: clamp(16px, 2.5vw, 26px);
+  right: clamp(14px, 2vw, 24px);
+  bottom: clamp(12px, 1.8vw, 20px);
   z-index: 98;
   font-family: var(--sans);
 }
@@ -11,19 +11,19 @@
 .inquiry-chat__launcher {
   display: inline-flex;
   align-items: center;
-  gap: 10px;
-  padding: 12px 18px;
+  gap: 8px;
+  padding: 9px 14px;
   background: var(--char);
   border: 1px solid var(--rule-copper);
   border-radius: var(--r-md);
   color: var(--on-char);
   font-family: var(--condensed);
-  font-size: 0.88rem;
+  font-size: 0.76rem;
   font-weight: 600;
-  letter-spacing: 0.14em;
+  letter-spacing: 0.13em;
   text-transform: uppercase;
   cursor: pointer;
-  box-shadow: 0 14px 34px rgba(12, 10, 7, 0.36);
+  box-shadow: 0 12px 28px rgba(12, 10, 7, 0.36);
   transition: transform var(--d-control) var(--ease-snap),
               border-color var(--d-control) var(--ease-snap),
               background var(--d-control) var(--ease-snap);
@@ -37,11 +37,11 @@
 }
 
 .inquiry-chat__dot {
-  width: 8px;
-  height: 8px;
+  width: 7px;
+  height: 7px;
   border-radius: 50%;
   background: var(--amber);
-  box-shadow: 0 0 0 4px rgba(217, 145, 59, 0.18);
+  box-shadow: 0 0 0 3px rgba(217, 145, 59, 0.18);
   flex-shrink: 0;
 }
 
@@ -51,12 +51,12 @@
 
 .inquiry-chat__panel {
   position: fixed;
-  right: clamp(12px, 2.4vw, 26px);
-  bottom: clamp(74px, 8vw, 84px);
+  right: clamp(12px, 2vw, 24px);
+  bottom: clamp(62px, 6.5vw, 72px);
   z-index: 99;
-  width: min(392px, calc(100vw - 24px));
-  max-height: min(560px, calc(100vh - 110px));
-  max-height: min(560px, calc(100dvh - 110px));
+  width: min(350px, calc(100vw - 24px));
+  max-height: min(490px, calc(100vh - 100px));
+  max-height: min(490px, calc(100dvh - 100px));
   display: flex;
   flex-direction: column;
   background: var(--char);
@@ -304,34 +304,34 @@
 @media (max-width: 840px) {
   .inquiry-chat {
     right: 12px;
-    bottom: calc(76px + env(safe-area-inset-bottom, 0px));
+    bottom: calc(74px + env(safe-area-inset-bottom, 0px));
   }
 
   .inquiry-chat__launcher {
-    padding: 10px 14px;
-    font-size: 0.8rem;
+    padding: 8px 12px;
+    font-size: 0.72rem;
   }
 
   .inquiry-chat__panel {
     left: 12px;
     right: 12px;
-    bottom: calc(74px + env(safe-area-inset-bottom, 0px));
+    bottom: calc(72px + env(safe-area-inset-bottom, 0px));
     width: auto;
-    max-height: min(500px, calc(100vh - 148px));
-    max-height: min(500px, calc(100dvh - 148px));
+    max-height: min(460px, calc(100vh - 144px));
+    max-height: min(460px, calc(100dvh - 144px));
   }
 }
 
 @media (max-width: 400px) {
   .inquiry-chat {
     right: 10px;
-    bottom: calc(74px + env(safe-area-inset-bottom, 0px));
+    bottom: calc(72px + env(safe-area-inset-bottom, 0px));
   }
 
   .inquiry-chat__launcher {
-    padding: 9px 12px;
-    gap: 7px;
-    font-size: 0.75rem;
+    padding: 7px 10px;
+    gap: 6px;
+    font-size: 0.68rem;
   }
 
   .inquiry-chat__panel {

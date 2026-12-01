@@ -7,7 +7,7 @@
 
 .local-arrival {
   position: relative;
-  min-height: 92svh;
+  min-height: clamp(460px, 76svh, 680px);
   display: grid;
   align-items: end;
   overflow: hidden;
@@ -34,7 +34,7 @@
 .local-arrival__copy {
   position: relative;
   z-index: 1;
-  padding: calc(var(--header-h) + 72px) 0 clamp(40px, 5vw, 68px);
+  padding: calc(var(--header-h) + clamp(36px, 5vw, 56px)) 0 clamp(32px, 4vw, 52px);
 }
 
 .local-arrival .chapter-index { color: var(--amber); }
@@ -42,20 +42,20 @@
 .local-arrival .display em { color: var(--amber); }
 
 .local-arrival__foot {
-  max-width: 860px;
+  max-width: 780px;
   display: flex;
   align-items: flex-end;
   justify-content: space-between;
-  gap: clamp(22px, 4vw, 48px);
+  gap: clamp(18px, 3vw, 36px);
   flex-wrap: wrap;
-  margin-top: clamp(28px, 4vw, 48px);
-  padding-top: 26px;
+  margin-top: clamp(22px, 3vw, 36px);
+  padding-top: 20px;
   border-top: 1px solid var(--rule-light);
 }
 
 .local-arrival__foot p {
   max-width: 44ch;
-  font-size: clamp(1.02rem, 1.5vw, 1.22rem);
+  font-size: clamp(0.95rem, 1.2vw, 1.1rem);
   color: var(--on-char-mid);
 }
 
@@ -147,10 +147,10 @@
 
 .local-occasion-list h3 {
   font-family: var(--display);
-  font-size: clamp(1.5rem, 2.8vw, 2.5rem);
+  font-size: clamp(1.25rem, 2vw, 1.85rem);
   font-weight: 600;
   letter-spacing: -0.02em;
-  line-height: 1.06;
+  line-height: 1.08;
 }
 
 .local-occasion-list p {
@@ -255,7 +255,7 @@
 /* ------------------------------------------------------------------ final */
 
 .local-final {
-  padding: clamp(88px, 12vw, 190px) 0;
+  padding: clamp(56px, 8vw, 112px) 0;
   background:
     linear-gradient(100deg, rgba(15, 13, 9, 0.94) 0%, rgba(15, 13, 9, 0.5) 60%, rgba(15, 13, 9, 0.28) 100%),
     url("../../assets/media/images/crowd-live-1179.webp") center / cover;
@@ -268,12 +268,12 @@
 
 .local-final p:not(.chapter-index) {
   max-width: 44ch;
-  margin-top: 24px;
-  font-size: 1.1rem;
+  margin-top: 20px;
+  font-size: 1rem;
   color: var(--on-char-mid);
 }
 
-.local-final .button { margin-top: 30px; }
+.local-final .button { margin-top: 24px; }
 
 /* ------------------------------------------------------------ breakpoints */
 
@@ -284,20 +284,20 @@
   .local-stage__grid,
   .local-faq__grid { grid-template-columns: 1fr; }
   .local-arrival__foot { display: grid; }
-  .local-repertoire__grid { gap: 56px; }
+  .local-repertoire__grid { gap: 40px; }
   .local-repertoire figure { max-width: 620px; }
   .local-occasion-list article { grid-template-columns: 46px minmax(0, 1fr); gap: 16px; }
   .local-occasion-list article p { grid-column: 2; }
 }
 
 @media (max-width: 560px) {
-  .local-arrival { min-height: 84svh; }
+  .local-arrival { min-height: clamp(440px, 76svh, 620px); }
   .local-arrival__foot .button { width: 100%; }
   .local-occasion-list article { grid-template-columns: 34px minmax(0, 1fr); gap: 12px; }
   .local-occasion-list article > * { min-width: 0; overflow-wrap: anywhere; }
   .local-faq summary { font-size: 0.98rem; padding: 18px 40px 18px 0; }
   .local-faq details p { padding: 0 18px 20px 0; }
   .local-stage__actions { align-items: flex-start; flex-direction: column; }
-  /* Clear the sticky booking pill on the pages that show one. */
-  .local-final { padding-bottom: calc(110px + env(safe-area-inset-bottom, 0px)); }
+  /* Clear the sticky booking pill and assistant launcher on small screens. */
+  .local-final { padding-bottom: calc(124px + env(safe-area-inset-bottom, 0px)); }
 }

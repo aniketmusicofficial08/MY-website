@@ -6,10 +6,10 @@
 /* ------------------------------------------------------------- the arrival */
 
 .feedback-arrival {
-  min-height: 74svh;
+  min-height: clamp(420px, 58svh, 580px);
   display: grid;
   align-items: end;
-  padding: calc(var(--header-h) + clamp(56px, 8vw, 110px)) 0 clamp(48px, 6vw, 84px);
+  padding: calc(var(--header-h) + clamp(36px, 5vw, 68px)) 0 clamp(32px, 4.5vw, 56px);
   background: var(--ivory);
   color: var(--on-ivory);
 }
@@ -84,7 +84,7 @@
   min-height: 0;
 }
 
-.feedback-video-card .media-button { aspect-ratio: 3 / 4; height: 100%; }
+.feedback-video-card .media-button { aspect-ratio: 4 / 5; height: 100%; }
 
 .feedback-video-card__index {
   position: absolute;
@@ -189,5 +189,5 @@
 }
 
 @media (max-width: 840px) {
-  .feedback-closing { padding-bottom: calc(104px + env(safe-area-inset-bottom, 0px)); }
+  .feedback-closing { padding-bottom: calc(124px + env(safe-area-inset-bottom, 0px)); }
 }

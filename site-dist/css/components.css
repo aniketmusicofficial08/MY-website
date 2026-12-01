@@ -10,15 +10,15 @@
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  gap: 10px;
-  min-height: 50px;
-  padding: 14px 28px;
+  gap: 8px;
+  min-height: 44px;
+  padding: 11px 22px;
   border: 1px solid transparent;
   border-radius: 0;
   font-family: var(--condensed);
-  font-size: 0.95rem;
+  font-size: 0.82rem;
   font-weight: 600;
-  letter-spacing: 0.14em;
+  letter-spacing: 0.13em;
   text-transform: uppercase;
   text-decoration: none;
   cursor: pointer;
@@ -192,8 +192,8 @@
 .archive-strip {
   display: grid;
   grid-auto-flow: column;
-  grid-auto-columns: minmax(0, 300px);
-  gap: 18px;
+  grid-auto-columns: minmax(0, 260px);
+  gap: 16px;
   overflow-x: auto;
   overscroll-behavior-x: contain;
   scroll-snap-type: x proximity;
@@ -210,7 +210,7 @@
 .archive-strip::-webkit-scrollbar-thumb { background: var(--rule-copper); }
 
 .archive-strip > * { scroll-snap-align: start; }
-.archive-strip .media-button { aspect-ratio: 3 / 4; }
+.archive-strip .media-button { aspect-ratio: 4 / 5; }
 
 .archive-controls {
   display: flex;
@@ -221,8 +221,8 @@
 .archive-controls button {
   display: grid;
   place-items: center;
-  width: 48px;
-  height: 48px;
+  width: 44px;
+  height: 44px;
   background: transparent;
   border: 1px solid currentColor;
   color: inherit;
@@ -347,20 +347,20 @@
     position: fixed;
     z-index: 95;
     left: 50%;
-    bottom: calc(18px + env(safe-area-inset-bottom, 0px));
+    bottom: calc(16px + env(safe-area-inset-bottom, 0px));
     transform: translateX(-50%);
     display: inline-flex;
     align-items: center;
     gap: 8px;
-    padding: 13px 22px;
+    padding: 10px 18px;
     white-space: nowrap;
     background: var(--copper);
     border: 1px solid rgba(255, 255, 255, 0.22);
     color: #fff;
     font-family: var(--condensed);
-    font-size: 0.9rem;
+    font-size: 0.82rem;
     font-weight: 600;
-    letter-spacing: 0.14em;
+    letter-spacing: 0.13em;
     text-transform: uppercase;
     text-decoration: none;
     box-shadow: 0 12px 30px rgba(12, 10, 7, 0.4);
@@ -378,7 +378,7 @@
      page it would otherwise sit on top of the footer's last row. */
   .footer__bottom { padding-bottom: calc(96px + env(safe-area-inset-bottom, 0px)); }
 
-  .archive-strip { grid-auto-columns: 78vw; }
+  .archive-strip { grid-auto-columns: 74vw; }
   .media-modal { padding: 16px; padding-bottom: 74px; }
   .media-modal__inner video,
   .media-modal__inner img { max-height: min(68dvh, 720px); }
@@ -395,7 +395,8 @@
 
 @media (max-width: 400px) {
   .button {
-    padding: 12px 18px;
-    font-size: 0.88rem;
+    min-height: 40px;
+    padding: 10px 16px;
+    font-size: 0.8rem;
   }
 }
