@@ -17,15 +17,16 @@
   <title>Aniket Patel &amp; Band | Live Music in Ahmedabad</title>
   <link rel="canonical" href="https://aniketmusic.pages.dev/">
   <link rel="icon" href="assets/icons/favicon.svg" type="image/svg+xml">
+  <link rel="preload" as="image" href="assets/media/images/aniket-hero-480.webp" fetchpriority="high" media="(max-width: 600px)">
+  <link rel="preload" as="image" href="assets/media/images/aniket-hero-768.webp" fetchpriority="high" media="(min-width: 601px)" imagesrcset="assets/media/images/aniket-hero-768.webp 768w, assets/media/images/aniket-hero-1200.webp 1200w" imagesizes="50vw">
   <link rel="preload" as="font" type="font/woff2" href="assets/fonts/dm-sans-latin.woff2" crossorigin>
   <link rel="preload" as="font" type="font/woff2" href="assets/fonts/playfair-display-latin.woff2" crossorigin>
-  <link rel="preload" as="image" href="assets/media/images/aniket-hero-768.webp" imagesrcset="assets/media/images/aniket-hero-480.webp 480w, assets/media/images/aniket-hero-768.webp 768w, assets/media/images/aniket-hero-1200.webp 1200w" imagesizes="(max-width: 840px) 100vw, 50vw">
-  <link rel="stylesheet" href="css/foundation.css?v=20261201-r1">
-  <link rel="stylesheet" href="css/components.css?v=20261201-r1">
-  <link rel="stylesheet" href="css/booking.css?v=20261201-r1">
-  <link rel="stylesheet" href="css/motion.css?v=20261201-r1">
-  <link rel="stylesheet" href="css/pages/home.css?v=20261201-r1">
-  <link rel="stylesheet" href="css/inquiry-chat.css?v=20261201-r1">
+  <link rel="stylesheet" href="css/foundation.css?v=20261201-r2">
+  <link rel="stylesheet" href="css/components.css?v=20261201-r2">
+  <link rel="stylesheet" href="css/booking.css?v=20261201-r2">
+  <link rel="stylesheet" href="css/motion.css?v=20261201-r2">
+  <link rel="stylesheet" href="css/pages/home.css?v=20261201-r2">
+  <link rel="stylesheet" href="css/inquiry-chat.css?v=20261201-r2">
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
@@ -72,7 +73,7 @@
       </button>
       <div class="nav-menu" id="nav-menu">
         <div class="nav-profile" aria-hidden="true">
-          <img width="256" height="256" src="assets/media/images/aniket-profile-256.webp" alt="">
+          <img width="256" height="256" src="assets/media/images/aniket-profile-256.webp" loading="lazy" decoding="async" fetchpriority="low" alt="">
           <span><b>Aniket Patel</b><i>@animusic_official</i></span>
         </div>
         <a href="#performances">Performances</a>
@@ -106,8 +107,8 @@
           </div>
 
           <picture class="arrival__media">
-            <source media="(max-width: 600px)" srcset="assets/media/images/aniket-hero-480.webp 480w, assets/media/images/aniket-hero-768.webp 768w" sizes="100vw">
-            <img width="768" height="1364" src="assets/media/images/aniket-hero-768.webp" srcset="assets/media/images/aniket-hero-480.webp 480w, assets/media/images/aniket-hero-768.webp 768w, assets/media/images/aniket-hero-1200.webp 1200w" sizes="(max-width: 840px) 100vw, 50vw" fetchpriority="high" decoding="async" alt="Aniket Patel singing live into a stage microphone while playing guitar">
+            <source media="(max-width: 600px)" srcset="assets/media/images/aniket-hero-480.webp">
+            <img width="768" height="1364" src="assets/media/images/aniket-hero-768.webp" srcset="assets/media/images/aniket-hero-768.webp 768w, assets/media/images/aniket-hero-1200.webp 1200w" sizes="50vw" fetchpriority="high" decoding="async" alt="Aniket Patel singing live into a stage microphone while playing guitar">
           </picture>
         </div>
       </div>
@@ -123,7 +124,7 @@
               data-video="assets/media/videos/performance-01.mp4" data-poster="assets/media/posters/performance-01.webp"
               data-label="Live on stage" aria-label="Play video: Live on stage — Watch the performance">
             <span class="featured-card__thumb">
-              <img width="540" height="960" src="assets/media/posters/performance-01.webp" alt="">
+              <img width="540" height="960" src="assets/media/posters/performance-01.webp" fetchpriority="low" decoding="async" alt="">
               <span class="featured-card__badge" aria-hidden="true">&#9654;</span>
             </span>
             <span class="featured-card__body">
@@ -165,35 +166,35 @@
             <button class="media-button" type="button"
                 data-video="assets/media/videos/rail/performance-05.mp4" data-poster="assets/media/posters/rail/performance-05.webp"
                 data-label="Solo Performance" aria-label="Play video: Solo Performance">
-              <img width="720" height="406" src="assets/media/posters/rail/performance-05.webp" alt="" loading="lazy" decoding="async">
+              <img width="720" height="406" src="assets/media/posters/rail/performance-05.webp" alt="" loading="lazy" decoding="async" fetchpriority="low">
               <span class="play-mark" aria-hidden="true">&#9654;</span>
               <span class="media-button__meta"><strong>Solo Performance</strong><small>Play video</small></span>
             </button>
             <button class="media-button" type="button"
                 data-video="assets/media/videos/rail/performance-07.mp4" data-poster="assets/media/posters/rail/performance-07.webp"
                 data-label="Solo Performance" aria-label="Play video: Solo Performance">
-              <img width="720" height="1280" src="assets/media/posters/rail/performance-07.webp" alt="" loading="lazy" decoding="async">
+              <img width="720" height="1280" src="assets/media/posters/rail/performance-07.webp" alt="" loading="lazy" decoding="async" fetchpriority="low">
               <span class="play-mark" aria-hidden="true">&#9654;</span>
               <span class="media-button__meta"><strong>Solo Performance</strong><small>Play video</small></span>
             </button>
             <button class="media-button" type="button"
                 data-video="assets/media/videos/performance-04.mp4" data-poster="assets/media/posters/performance-04.webp"
                 data-label="Solo Performance" aria-label="Play video: Solo Performance">
-              <img width="540" height="960" src="assets/media/posters/performance-04.webp" alt="" loading="lazy" decoding="async">
+              <img width="540" height="960" src="assets/media/posters/performance-04.webp" alt="" loading="lazy" decoding="async" fetchpriority="low">
               <span class="play-mark" aria-hidden="true">&#9654;</span>
               <span class="media-button__meta"><strong>Solo Performance</strong><small>Play video</small></span>
             </button>
             <button class="media-button" type="button"
                 data-video="assets/media/videos/rail/performance-04.mp4" data-poster="assets/media/posters/rail/performance-04.webp"
                 data-label="Solo Performance" aria-label="Play video: Solo Performance">
-              <img width="720" height="1280" src="assets/media/posters/rail/performance-04.webp" alt="" loading="lazy" decoding="async">
+              <img width="720" height="1280" src="assets/media/posters/rail/performance-04.webp" alt="" loading="lazy" decoding="async" fetchpriority="low">
               <span class="play-mark" aria-hidden="true">&#9654;</span>
               <span class="media-button__meta"><strong>Solo Performance</strong><small>Play video</small></span>
             </button>
             <button class="media-button" type="button"
                 data-video="assets/media/videos/rail/performance-08.mp4" data-poster="assets/media/posters/rail/performance-08.webp"
                 data-label="Solo Performance" aria-label="Play video: Solo Performance">
-              <img width="720" height="1280" src="assets/media/posters/rail/performance-08.webp" alt="" loading="lazy" decoding="async">
+              <img width="720" height="1280" src="assets/media/posters/rail/performance-08.webp" alt="" loading="lazy" decoding="async" fetchpriority="low">
               <span class="play-mark" aria-hidden="true">&#9654;</span>
               <span class="media-button__meta"><strong>Solo Performance</strong><small>Play video</small></span>
             </button>
@@ -218,21 +219,21 @@
             <button class="media-button" type="button"
                 data-video="assets/media/videos/performance-01.mp4" data-poster="assets/media/posters/performance-01.webp"
                 data-label="Live on Stage" aria-label="Play video: Live on Stage">
-              <img width="540" height="960" src="assets/media/posters/performance-01.webp" alt="" loading="lazy" decoding="async">
+              <img width="540" height="960" src="assets/media/posters/performance-01.webp" alt="" loading="lazy" decoding="async" fetchpriority="low">
               <span class="play-mark" aria-hidden="true">&#9654;</span>
               <span class="media-button__meta"><strong>Live on Stage</strong><small>Play video</small></span>
             </button>
             <button class="media-button" type="button"
                 data-video="assets/media/videos/performance-02.mp4" data-poster="assets/media/posters/performance-02.webp"
                 data-label="On Stage" aria-label="Play video: On Stage">
-              <img width="540" height="960" src="assets/media/posters/performance-02.webp" alt="" loading="lazy" decoding="async">
+              <img width="540" height="960" src="assets/media/posters/performance-02.webp" alt="" loading="lazy" decoding="async" fetchpriority="low">
               <span class="play-mark" aria-hidden="true">&#9654;</span>
               <span class="media-button__meta"><strong>On Stage</strong><small>Play video</small></span>
             </button>
             <button class="media-button" type="button"
                 data-video="assets/media/videos/rail/performance-01.mp4" data-poster="assets/media/posters/rail/performance-01.webp"
                 data-label="Live Performance" aria-label="Play video: Live Performance">
-              <img width="480" height="848" src="assets/media/posters/rail/performance-01.webp" alt="" loading="lazy" decoding="async">
+              <img width="480" height="848" src="assets/media/posters/rail/performance-01.webp" alt="" loading="lazy" decoding="async" fetchpriority="low">
               <span class="play-mark" aria-hidden="true">&#9654;</span>
               <span class="media-button__meta"><strong>Live Performance</strong><small>Play video</small></span>
             </button>
@@ -257,21 +258,21 @@
             <button class="media-button" type="button"
                 data-video="assets/media/videos/performance-03.mp4" data-poster="assets/media/posters/performance-03.webp"
                 data-label="Together on Stage" aria-label="Play video: Together on Stage">
-              <img width="540" height="960" src="assets/media/posters/performance-03.webp" alt="" loading="lazy" decoding="async">
+              <img width="540" height="960" src="assets/media/posters/performance-03.webp" alt="" loading="lazy" decoding="async" fetchpriority="low">
               <span class="play-mark" aria-hidden="true">&#9654;</span>
               <span class="media-button__meta"><strong>Together on Stage</strong><small>Play video</small></span>
             </button>
             <button class="media-button" type="button"
                 data-video="assets/media/videos/rail/performance-02.mp4" data-poster="assets/media/posters/rail/performance-02.webp"
                 data-label="Performance Moment" aria-label="Play video: Performance Moment">
-              <img width="720" height="1280" src="assets/media/posters/rail/performance-02.webp" alt="" loading="lazy" decoding="async">
+              <img width="720" height="1280" src="assets/media/posters/rail/performance-02.webp" alt="" loading="lazy" decoding="async" fetchpriority="low">
               <span class="play-mark" aria-hidden="true">&#9654;</span>
               <span class="media-button__meta"><strong>Performance Moment</strong><small>Play video</small></span>
             </button>
             <button class="media-button" type="button"
                 data-video="assets/media/videos/rail/performance-03.mp4" data-poster="assets/media/posters/rail/performance-03.webp"
                 data-label="Performance Moment" aria-label="Play video: Performance Moment">
-              <img width="480" height="848" src="assets/media/posters/rail/performance-03.webp" alt="" loading="lazy" decoding="async">
+              <img width="480" height="848" src="assets/media/posters/rail/performance-03.webp" alt="" loading="lazy" decoding="async" fetchpriority="low">
               <span class="play-mark" aria-hidden="true">&#9654;</span>
               <span class="media-button__meta"><strong>Performance Moment</strong><small>Play video</small></span>
             </button>
@@ -296,14 +297,14 @@
             <button class="media-button" type="button"
                 data-video="assets/media/videos/rail/performance-06.mp4" data-poster="assets/media/posters/rail/performance-06.webp"
                 data-label="Performance Highlight" aria-label="Play video: Performance Highlight">
-              <img width="720" height="1280" src="assets/media/posters/rail/performance-06.webp" alt="" loading="lazy" decoding="async">
+              <img width="720" height="1280" src="assets/media/posters/rail/performance-06.webp" alt="" loading="lazy" decoding="async" fetchpriority="low">
               <span class="play-mark" aria-hidden="true">&#9654;</span>
               <span class="media-button__meta"><strong>Performance Highlight</strong><small>Play video</small></span>
             </button>
             <button class="media-button" type="button"
                 data-video="assets/media/videos/rail/performance-09.mp4" data-poster="assets/media/posters/rail/performance-09.webp"
                 data-label="Live Performance" aria-label="Play video: Live Performance">
-              <img width="720" height="1280" src="assets/media/posters/rail/performance-09.webp" alt="" loading="lazy" decoding="async">
+              <img width="720" height="1280" src="assets/media/posters/rail/performance-09.webp" alt="" loading="lazy" decoding="async" fetchpriority="low">
               <span class="play-mark" aria-hidden="true">&#9654;</span>
               <span class="media-button__meta"><strong>Live Performance</strong><small>Play video</small></span>
             </button>
@@ -360,7 +361,7 @@
 
         <div class="events-aside" data-reveal="right">
           <figure class="framed">
-            <img width="1200" height="900" src="assets/media/images/band-live-1200.webp" srcset="assets/media/images/band-live-768.webp 768w, assets/media/images/band-live-1200.webp 1200w" sizes="(max-width: 1024px) 92vw, 42vw" loading="lazy" decoding="async" alt="Aniket Patel and Band performing together at an evening celebration">
+            <img width="1200" height="900" src="assets/media/images/band-live-1200.webp" srcset="assets/media/images/band-live-768.webp 768w, assets/media/images/band-live-1200.webp 1200w" sizes="(max-width: 1024px) 92vw, 42vw" loading="lazy" decoding="async" fetchpriority="low" alt="Aniket Patel and Band performing together at an evening celebration">
           </figure>
           <div class="events-aside__panel">
             <h3>Not sure which format fits?</h3>
@@ -386,21 +387,21 @@
           <button class="media-button" type="button"
               data-video="assets/feedback/videos/customer-feedback-01.mp4" data-poster="assets/feedback/posters/customer-feedback-01.webp"
               data-label="Wedding celebration" aria-label="Play video: Wedding celebration">
-            <img width="720" height="1280" src="assets/feedback/posters/customer-feedback-01.webp" alt="" loading="lazy" decoding="async">
+            <img width="720" height="1280" src="assets/feedback/posters/customer-feedback-01.webp" alt="" loading="lazy" decoding="async" fetchpriority="low">
             <span class="play-mark" aria-hidden="true">&#9654;</span>
             <span class="media-button__meta"><strong>Wedding celebration</strong><small>Customer video</small></span>
           </button>
           <button class="media-button" type="button"
               data-video="assets/feedback/videos/customer-feedback-02.mp4" data-poster="assets/feedback/posters/customer-feedback-02.webp"
               data-label="Family celebration" aria-label="Play video: Family celebration">
-            <img width="720" height="1280" src="assets/feedback/posters/customer-feedback-02.webp" alt="" loading="lazy" decoding="async">
+            <img width="720" height="1280" src="assets/feedback/posters/customer-feedback-02.webp" alt="" loading="lazy" decoding="async" fetchpriority="low">
             <span class="play-mark" aria-hidden="true">&#9654;</span>
             <span class="media-button__meta"><strong>Family celebration</strong><small>Customer video</small></span>
           </button>
           <button class="media-button" type="button"
               data-video="assets/feedback/videos/customer-feedback-03.mp4" data-poster="assets/feedback/posters/customer-feedback-03.webp"
               data-label="Concert guest" aria-label="Play video: Concert guest">
-            <img width="720" height="1280" src="assets/feedback/posters/customer-feedback-03.webp" alt="" loading="lazy" decoding="async">
+            <img width="720" height="1280" src="assets/feedback/posters/customer-feedback-03.webp" alt="" loading="lazy" decoding="async" fetchpriority="low">
             <span class="play-mark" aria-hidden="true">&#9654;</span>
             <span class="media-button__meta"><strong>Concert guest</strong><small>Customer video</small></span>
           </button>
@@ -597,32 +598,32 @@
         <div class="archive-grid" data-reveal>
           <button class="media-button" type="button" data-formation="group" data-gallery-group="archive"
               data-full="assets/media/images/band-live-1920.webp" data-caption="Aniket Patel and musicians together on stage" aria-label="Open photograph: Aniket Patel and musicians together on stage">
-            <img width="768" height="576" src="assets/media/images/band-live-768.webp" alt="Aniket Patel and musicians performing together on stage" loading="lazy" decoding="async">
+            <img width="768" height="576" src="assets/media/images/band-live-768.webp" alt="Aniket Patel and musicians performing together on stage" loading="lazy" decoding="async" fetchpriority="low">
             <span class="media-button__meta"><strong>Aniket Patel and musicians together on stage</strong><small>View photo</small></span>
           </button>
           <button class="media-button" type="button" data-formation="solo" data-gallery-group="archive"
               data-full="assets/media/images/aniket-hero-1600.webp" data-caption="Aniket Patel performing solo" aria-label="Open photograph: Aniket Patel performing solo">
-            <img width="768" height="1364" src="assets/media/images/aniket-hero-768.webp" alt="Aniket Patel performing solo at the microphone" loading="lazy" decoding="async">
+            <img width="768" height="1364" src="assets/media/images/aniket-hero-768.webp" alt="Aniket Patel performing solo at the microphone" loading="lazy" decoding="async" fetchpriority="low">
             <span class="media-button__meta"><strong>Aniket Patel performing solo</strong><small>View photo</small></span>
           </button>
           <button class="media-button" type="button" data-formation="solo" data-gallery-group="archive"
               data-full="assets/media/images/aniket-portrait-895.webp" data-caption="Aniket Patel at the microphone" aria-label="Open photograph: Aniket Patel at the microphone">
-            <img width="768" height="1098" src="assets/media/images/aniket-portrait-768.webp" alt="Aniket Patel singing at the microphone" loading="lazy" decoding="async">
+            <img width="768" height="1098" src="assets/media/images/aniket-portrait-768.webp" alt="Aniket Patel singing at the microphone" loading="lazy" decoding="async" fetchpriority="low">
             <span class="media-button__meta"><strong>Aniket Patel at the microphone</strong><small>View photo</small></span>
           </button>
           <button class="media-button" type="button" data-formation="stage" data-gallery-group="archive"
               data-full="assets/media/images/crowd-live-1179.webp" data-caption="Live audience performance" aria-label="Open photograph: Live audience performance">
-            <img width="768" height="440" src="assets/media/images/crowd-live-768.webp" alt="Audience at a live Aniket Patel and Band performance" loading="lazy" decoding="async">
+            <img width="768" height="440" src="assets/media/images/crowd-live-768.webp" alt="Audience at a live Aniket Patel and Band performance" loading="lazy" decoding="async" fetchpriority="low">
             <span class="media-button__meta"><strong>Live audience performance</strong><small>View photo</small></span>
           </button>
           <button class="media-button" type="button" data-formation="group" data-gallery-group="archive"
               data-full="assets/media/images/rail/performance-photo-01.webp" data-caption="Group performance moment" aria-label="Open photograph: Group performance moment">
-            <img width="720" height="960" src="assets/media/images/rail/performance-photo-01.webp" alt="Group performance on stage" loading="lazy" decoding="async">
+            <img width="720" height="960" src="assets/media/images/rail/performance-photo-01.webp" alt="Group performance on stage" loading="lazy" decoding="async" fetchpriority="low">
             <span class="media-button__meta"><strong>Group performance moment</strong><small>View photo</small></span>
           </button>
           <button class="media-button" type="button" data-formation="solo" data-gallery-group="archive"
               data-full="assets/media/images/rail/performance-photo-02.webp" data-caption="Aniket Patel performing with guitar" aria-label="Open photograph: Aniket Patel performing with guitar">
-            <img width="720" height="960" src="assets/media/images/rail/performance-photo-02.webp" alt="Aniket Patel performing with a guitar" loading="lazy" decoding="async">
+            <img width="720" height="960" src="assets/media/images/rail/performance-photo-02.webp" alt="Aniket Patel performing with a guitar" loading="lazy" decoding="async" fetchpriority="low">
             <span class="media-button__meta"><strong>Aniket Patel performing with guitar</strong><small>View photo</small></span>
           </button>
         </div>
@@ -633,7 +634,7 @@
     <section class="band band--ivory" id="about" aria-labelledby="about-title">
       <div class="shell artist">
         <figure class="artist__portrait framed" data-reveal="left">
-          <img width="895" height="1280" src="assets/media/images/aniket-portrait-895.webp" srcset="assets/media/images/aniket-portrait-480.webp 480w, assets/media/images/aniket-portrait-768.webp 768w, assets/media/images/aniket-portrait-895.webp 895w" sizes="(max-width: 1024px) 90vw, 34vw" loading="lazy" decoding="async" alt="Aniket Patel singing into a microphone during a live concert">
+          <img width="895" height="1280" src="assets/media/images/aniket-portrait-895.webp" srcset="assets/media/images/aniket-portrait-480.webp 480w, assets/media/images/aniket-portrait-768.webp 768w, assets/media/images/aniket-portrait-895.webp 895w" sizes="(max-width: 1024px) 90vw, 34vw" loading="lazy" decoding="async" fetchpriority="low" alt="Aniket Patel singing into a microphone during a live concert">
           <figcaption>Aniket Patel &middot; Lead vocalist, Ahmedabad</figcaption>
         </figure>
 

@@ -178,6 +178,16 @@ ul, ol { margin: 0; padding: 0; list-style: none; }
   border-top: 1px solid var(--rule-dark-soft);
 }
 
+#events,
+#voices,
+#connect,
+#archive,
+#about,
+#academies {
+  content-visibility: auto;
+  contain-intrinsic-size: auto 540px;
+}
+
 /* Legacy aliases preserved for feedback/local secondary pages */
 .chapter { position: relative; padding-block: var(--band); overflow-x: clip; }
 .chapter--stage { background: var(--plum); color: var(--on-dark); }
@@ -523,9 +533,15 @@ ul, ol { margin: 0; padding: 0; list-style: none; }
 .footer__scene {
   position: relative;
   padding-block: clamp(52px, 7vw, 96px);
-  background:
-    linear-gradient(100deg, rgba(56, 28, 51, 0.94) 0%, rgba(56, 28, 51, 0.82) 55%, rgba(33, 26, 27, 0.64) 100%),
-    url("../assets/media/images/crowd-live-1179.webp") center / cover no-repeat;
+  background: linear-gradient(125deg, var(--plum) 0%, var(--plum-deep) 65%, var(--ink) 100%);
+}
+
+@media (min-width: 841px) {
+  .footer__scene {
+    background:
+      linear-gradient(100deg, rgba(56, 28, 51, 0.94) 0%, rgba(56, 28, 51, 0.82) 55%, rgba(33, 26, 27, 0.64) 100%),
+      url("../assets/media/images/crowd-live-1179.webp") center / cover no-repeat;
+  }
 }
 
 .footer__scene-copy { max-width: 680px; }
