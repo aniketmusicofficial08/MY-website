@@ -1,12 +1,13 @@
 // Admin endpoint: block / unblock a calendar date.
 // Same authentication + authorization contract as admin-booking.
 
-import { createClient } from "jsr:@supabase/supabase-js@2";
+import { createClient } from "jsr:@supabase/supabase-js@2.119.2";
+import { BodyReadError, readJsonObject } from "../_shared/request-body.js";
+import { isValidIsoDate } from "../_shared/date.js";
 
 const ACTIONS = ["block", "unblock"] as const;
 type Action = typeof ACTIONS[number];
 
-const DATE_RE = /^\d{4}-\d{2}-\d{2}$/;
 const REASONS = ["Holiday", "Unavailable", "Personal", "Other"];
 
 const cors = {
@@ -47,26 +48,26 @@ Deno.serve(async (req: Request) => {
       .eq("active", true)
       .maybeSingle();
     if (adminError) {
-      console.error("admin_lookup_error", adminError.message);
+      console.error("admin_lookup_error");
       return json({ ok: false, error: "server_error" }, 500);
     }
     if (!admin) return json({ ok: false, error: "not_authorized" }, 403);
 
-    const body = await req.json().catch(() => ({}));
+    const body = await readJsonObject(req);
     const action = String(body?.action ?? "") as Action;
     const date = String(body?.date ?? "");
     const rawReason = typeof body?.reason === "string" ? body.reason.trim().slice(0, 200) : "";
     const reason = REASONS.includes(rawReason) ? rawReason : (rawReason ? "Other" : null);
 
     if (!ACTIONS.includes(action)) return json({ ok: false, error: "invalid_action" }, 400);
-    if (!DATE_RE.test(date)) return json({ ok: false, error: "invalid_date" }, 400);
+    if (!isValidIsoDate(date)) return json({ ok: false, error: "invalid_date" }, 400);
 
     const { data, error } = action === "block"
       ? await supabase.rpc("block_date", { p_date: date, p_reason: reason, p_admin_id: user.id })
       : await supabase.rpc("unblock_date", { p_date: date, p_admin_id: user.id });
 
     if (error) {
-      console.error(`${action}_date_error`, error.message);
+      console.error(`${action}_date_error`);
       return json({ ok: false, error: "server_error" }, 500);
     }
     if (!data?.ok) {
@@ -77,7 +78,8 @@ Deno.serve(async (req: Request) => {
 
     return json({ ok: true, ...data });
   } catch (err) {
-    console.error("admin_calendar_unhandled", String(err));
+    if (err instanceof BodyReadError) return json({ ok: false, error: err.message }, err.status);
+    console.error("admin_calendar_unhandled");
     return json({ ok: false, error: "server_error" }, 500);
   }
 });

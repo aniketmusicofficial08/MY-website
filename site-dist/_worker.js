@@ -13,6 +13,8 @@ const PUBLIC_FILES = [
   "admin/vendor/supabase-2.115.0.js",
   "ahmedabad-live-singer-band.html",
   "css/booking.css",
+  "css/fonts.css",
+  "css/public-theme.css",
   "css/components.css",
   "css/feedback.css",
   "css/foundation.css",
@@ -41,6 +43,17 @@ const PUBLIC_FILES = [
   "sitemap.xml"
 ];
 const ASSET_FILES = new Set([
+  "/assets/fonts/dm-sans-LICENSE.txt",
+  "/assets/fonts/dm-sans-latin.woff2",
+  "/assets/fonts/playfair-display-LICENSE.txt",
+  "/assets/fonts/playfair-display-italic-latin.woff2",
+  "/assets/fonts/playfair-display-latin.woff2",
+  "/assets/media/images/aniket-live-mobile-480.webp",
+  "/assets/media/images/aniket-live-mobile-800.webp",
+  "/assets/media/images/aniket-live-480.webp",
+  "/assets/media/images/aniket-live-800.webp",
+  "/assets/media/images/aniket-live-1280.webp",
+  "/assets/media/images/social-preview.jpg",
   "/assets/feedback/posters/customer-feedback-01.webp",
   "/assets/feedback/posters/customer-feedback-02.webp",
   "/assets/feedback/posters/customer-feedback-03.webp",
@@ -114,6 +127,7 @@ for (const route of files.keys()) {
 }
 
 const BASE_HEADERS = {
+  "X-Permitted-Cross-Domain-Policies": "none",
   "X-Content-Type-Options": "nosniff",
   "X-Frame-Options": "DENY",
   "Referrer-Policy": "strict-origin-when-cross-origin",
@@ -123,23 +137,17 @@ const BASE_HEADERS = {
   "Strict-Transport-Security": "max-age=31536000",
 };
 
-const PUBLIC_CSP = [
-  "default-src 'self'", "script-src 'self'", "script-src-attr 'none'",
-  "style-src 'self' https://fonts.googleapis.com", "style-src-attr 'none'",
-  "font-src 'self' https://fonts.gstatic.com", "img-src 'self' data:", "media-src 'self'",
-  "connect-src 'self' https://ynhjbeuwfbdsrmzbpeiy.supabase.co",
+const sharedPolicy = [
+  "default-src 'none'", "script-src 'self'", "script-src-attr 'none'",
+  "style-src 'self'", "style-src-attr 'none'", "font-src 'self'", "img-src 'self' data:",
   "frame-ancestors 'none'", "base-uri 'none'", "object-src 'none'", "form-action 'none'",
   "upgrade-insecure-requests",
+];
+const project = "https://ynhjbeuwfbdsrmzbpeiy.supabase.co";
+const PUBLIC_CSP = [...sharedPolicy, "media-src 'self'",
+  `connect-src 'self' ${project}/functions/v1/get-availability ${project}/functions/v1/create-enquiry`,
 ].join("; ");
-
-const ADMIN_CSP = [
-  "default-src 'self'", "script-src 'self'", "script-src-attr 'none'",
-  "style-src 'self' https://fonts.googleapis.com", "style-src-attr 'none'",
-  "font-src 'self' https://fonts.gstatic.com", "img-src 'self' data:", "media-src 'none'",
-  "connect-src 'self' https://ynhjbeuwfbdsrmzbpeiy.supabase.co",
-  "frame-ancestors 'none'", "base-uri 'none'", "object-src 'none'", "form-action 'none'",
-  "upgrade-insecure-requests",
-].join("; ");
+const ADMIN_CSP = [...sharedPolicy, "media-src 'none'", `connect-src 'self' ${project}`].join("; ");
 
 function finish(request, response, route, cacheControl = "no-store") {
   const headers = new Headers(response.headers);
@@ -147,7 +155,9 @@ function finish(request, response, route, cacheControl = "no-store") {
   for (const [name, value] of Object.entries(BASE_HEADERS)) headers.set(name, value);
   headers.set("Content-Security-Policy", isAdmin ? ADMIN_CSP : PUBLIC_CSP);
   headers.set("Cache-Control", cacheControl);
-  headers.set("X-Robots-Tag", isAdmin ? "noindex, nofollow, noarchive" : "all");
+  const preview = new URL(request.url).hostname.endsWith(".aniketmusic.pages.dev");
+  headers.set("X-Robots-Tag", isAdmin || preview || response.status >= 400
+    ? "noindex, nofollow, noarchive" : "all");
   headers.delete("X-Powered-By");
   return new Response(request.method === "HEAD" ? null : response.body, {
     status: response.status, statusText: response.statusText, headers,
@@ -156,6 +166,18 @@ function finish(request, response, route, cacheControl = "no-store") {
 
 const message = (request, text, status, route = "/", headers = {}) => finish(request,
   new Response(text, { status, headers: { "Content-Type": "text/plain; charset=utf-8", ...headers } }), route);
+
+async function notFound(request, env, route) {
+  try {
+    const asset = await env.ASSETS.fetch(new Request(new URL("/404", request.url), { method: request.method }));
+    if (asset.status === 200 || asset.status === 404) {
+      return finish(request, new Response(asset.body, {
+        status: 404, headers: { "Content-Type": "text/html; charset=utf-8" },
+      }), route);
+    }
+  } catch { /* Keep the status accurate if the error page is unavailable. */ }
+  return message(request, "Not found", 404, route);
+}
 
 function sliceStream(body, start, end) {
   const reader = body.getReader();
@@ -247,7 +269,7 @@ export default {
     const isAsset = ASSET_FILES.has(route);
     const isVideo = isAsset && route.endsWith(".mp4");
     const file = files.get(route) ?? (isAsset ? route : null);
-    if (!file) return message(request, "Not found", 404, route);
+    if (!file) return notFound(request, env, route);
 
     if (file.endsWith("/index.html")) {
       url.pathname = file.slice(0, -10);
@@ -259,7 +281,7 @@ export default {
       if (isVideo) assetRequest.headers.set("Accept-Encoding", "identity");
       let response = await env.ASSETS.fetch(assetRequest);
       if (isVideo) response = applyVideoRange(request, response, VIDEO_SIZES[route]);
-      if (response.status === 404) return message(request, "Not found", 404, route);
+      if (response.status === 404) return notFound(request, env, route);
       if (response.status === 416) {
         const contentRange = response.headers.get("Content-Range");
         return message(request, "Request failed", 416, route, contentRange ? { "Content-Range": contentRange } : {});

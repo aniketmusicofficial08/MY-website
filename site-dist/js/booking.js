@@ -23,46 +23,11 @@
   const statusEl = form.querySelector("[data-form-status]");
   const submitBtn = form.querySelector('button[type="submit"]');
   const eventTypeInput = form.querySelector("[data-event-value]");
-  const eventTypeTrigger = form.querySelector("#event-type-button");
-  const eventTypeLabel = form.querySelector("#event-type-value");
   const shell = document.querySelector("[data-booking-shell]");
   const successPanel = document.querySelector("[data-enquiry-success]");
-  const stepPips = [...form.querySelectorAll("[data-planner-steps] .step-pip")];
-
-  const updateStepper = (currentStep) => {
-    if (!stepPips.length) return;
-    stepPips.forEach((pip) => {
-      const stepNum = parseInt(pip.dataset.step, 10);
-      pip.classList.toggle("is-active", stepNum === currentStep);
-      pip.classList.toggle("is-complete", stepNum < currentStep);
-    });
-  };
-
-  const computeActiveStep = () => {
-    const active = document.activeElement;
-    if (active === submitBtn) return 5;
-    if (active && active.name === "message") return 4;
-    if (active && ["name", "phone", "email"].includes(active.name)) return 3;
-    if (active && active.name === "location") return 2;
-    if (active && (active.id === "event-type-button" || active === trigger || active.closest?.("[data-date-picker]"))) return 1;
-
-    const values = readForm();
-    if (!values.eventType || !values.eventDate) return 1;
-    if (!values.location) return 2;
-    if (!values.name || !values.phone || !values.email) return 3;
-    if (!values.message) return 4;
-    return 5;
-  };
-
-  form.addEventListener("focusin", () => updateStepper(computeActiveStep()));
-  form.addEventListener("input", () => updateStepper(computeActiveStep()));
-  form.addEventListener("change", () => updateStepper(computeActiveStep()));
-
   const MONTHS = ["January", "February", "March", "April", "May", "June",
     "July", "August", "September", "October", "November", "December"];
-  const WEEKDAYS = ["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"];
   const MAX_MONTHS_AHEAD = 24;
-  const AVAILABILITY_TTL_MS = 60_000;
   const DRAFT_STORAGE_KEY = "apb_inquiry_draft";
   const EMAIL_RE = /^[^@\s]+@[^@\s]+\.[A-Za-z]{2,}$/;
   const DATE_RE = /^\d{4}-\d{2}-\d{2}$/;
@@ -72,7 +37,6 @@
 
   const pad = (n) => String(n).padStart(2, "0");
   const isoOf = (y, m, d) => `${y}-${pad(m + 1)}-${pad(d)}`;
-  const monthKey = (y, m) => `${y}-${pad(m + 1)}`;
   const daysInMonth = (y, m) => new Date(y, m + 1, 0).getDate();
   const validIsoDate = (iso) => {
     if (!DATE_RE.test(iso)) return false;
@@ -85,29 +49,15 @@
     return parsed.toISOString().slice(0, 10);
   };
 
-  const availability = new Map();
-  const loadedMonths = new Map();
-  let today = null;
-  let viewYear;
-  let viewMonth;
+  let availability = new Map();
+  let monthRequest = 0;
+  let today = new Intl.DateTimeFormat("en-CA", { timeZone: "Asia/Kolkata" }).format(new Date());
+  const [initialYear, initialMonth] = today.split("-").map(Number);
+  let viewYear = initialYear;
+  let viewMonth = initialMonth - 1;
   let selected = "";
   let rovingDate = "";
   let submitting = false;
-  let requestPayload = "";
-  let requestId = "";
-
-  const localToday = () => {
-    const d = new Date();
-    return isoOf(d.getFullYear(), d.getMonth(), d.getDate());
-  };
-
-  // Until the server tells us the Asia/Kolkata date, fall back to the device date.
-  today = localToday();
-  {
-    const d = new Date();
-    viewYear = d.getFullYear();
-    viewMonth = d.getMonth();
-  }
 
   const prettyDate = (iso) => {
     const [y, m, d] = iso.split("-").map(Number);
@@ -127,59 +77,50 @@
 
   /* ------------------------------------------------------------------ availability */
 
-  async function loadMonth(year, month, { force = false } = {}) {
-    const key = monthKey(year, month);
-    const loadedAt = loadedMonths.get(key) ?? 0;
-    if (!force && loadedAt && (Date.now() - loadedAt) < AVAILABILITY_TTL_MS) return;
-
-    const from = isoOf(year, month, 1);
-    const to = isoOf(year, month, daysInMonth(year, month));
-
-    const res = await fetch(
-      `${cfg.functionsUrl}/get-availability?from=${from}&to=${to}`,
-      { headers: { apikey: cfg.publishableKey } },
-    );
+  async function fetchDays(from, to) {
+    const res = await fetch(`${cfg.functionsUrl}/get-availability?from=${from}&to=${to}`, {
+      headers: { apikey: cfg.publishableKey },
+      cache: "no-store",
+      signal: AbortSignal.timeout(10000),
+    });
     if (!res.ok) throw new Error("availability_unavailable");
-
     const data = await res.json();
-    if (!data || !data.ok) throw new Error("availability_unavailable");
-
-    /* The response crosses a trust boundary. `status` is constrained to the set
-       this UI knows how to render, and `date` must be a plain ISO day, so a
-       malformed or hostile payload can never reach the DOM. Anything else is
-       recorded as "blocked", which fails closed: an unknown day is offered as
-       unavailable rather than bookable. */
-    if (typeof data.today === "string" && validIsoDate(data.today)) {
-      today = data.today;
-      const [ty, tm] = today.split("-").map(Number);
-      if (monthsFromToday(viewYear, viewMonth) < 0) {
-        viewYear = ty;
-        viewMonth = tm - 1;
-      }
+    if (data?.ok !== true || !Array.isArray(data.days)) throw new Error("availability_unavailable");
+    if (validIsoDate(data.today)) today = data.today;
+    const days = new Map();
+    for (const day of data.days) {
+      if (!validIsoDate(day?.date) || day.date < from || day.date > to) continue;
+      days.set(day.date, CAL_STATUSES.has(day.status) ? day.status : "blocked");
     }
-    if (Array.isArray(data.days)) {
-      data.days.forEach((day) => {
-        if (!day || typeof day.date !== "string" || !DATE_RE.test(day.date)) return;
-        availability.set(day.date, CAL_STATUSES.has(day.status) ? day.status : "blocked");
-      });
-    }
-    loadedMonths.set(key, Date.now());
+    return days;
   }
 
+  // Each navigation owns its result. Slow responses cannot repaint a later month.
   async function showMonth(year, month, opts = {}) {
-    const { focusDate = "", focusDirection = 1, focus = false, force = false } = opts;
     const offset = monthsFromToday(year, month);
     if (offset < 0 || offset > MAX_MONTHS_AHEAD) return;
+    const request = ++monthRequest;
     viewYear = year;
     viewMonth = month;
+    availability = new Map();
+    setCalMsg("Loading availability…");
     render();
     try {
-      await loadMonth(year, month, { force });
-      setCalMsg("");
+      const days = await fetchDays(isoOf(year, month, 1), isoOf(year, month, daysInMonth(year, month)));
+      if (request !== monthRequest || panel.hidden) return;
+      availability = days;
+      setCalMsg([...days.values()].includes("available") ? "" : "No available dates shown for this month.");
     } catch {
-      setCalMsg("Could not load availability. Please try again.");
+      if (request !== monthRequest || panel.hidden) return;
+      setCalMsg("Could not load availability. Close and reopen the calendar to retry.");
     }
-    render({ focusDate, focusDirection, focus });
+    render(opts);
+  }
+
+  async function checkDate(iso) {
+    const days = await fetchDays(iso, iso);
+    if (!days.has(iso)) throw new Error("availability_unavailable");
+    return iso >= today && iso <= addDaysIso(today, 730) && days.get(iso) === "available";
   }
 
   /* ---------------------------------------------------------------------- rendering */
@@ -203,8 +144,6 @@
     if (!selectable.length) return null;
 
     const exact = (iso) => selectable.find((day) => day.dataset.date === iso);
-    const selectedTarget = selected ? exact(selected) : null;
-    if (selectedTarget) return selectedTarget;
 
     const requestedTarget = focusDate ? exact(focusDate) : null;
     if (requestedTarget) return requestedTarget;
@@ -216,6 +155,9 @@
       ));
       if (directional) return directional;
     }
+
+    const selectedTarget = selected ? exact(selected) : null;
+    if (selectedTarget) return selectedTarget;
 
     const currentTarget = rovingDate ? exact(rovingDate) : null;
     if (currentTarget) return currentTarget;
@@ -260,7 +202,7 @@
     for (let day = 1; day <= total; day += 1) {
       const iso = isoOf(viewYear, viewMonth, day);
       const known = availability.get(iso);
-      const raw = iso < today ? "past" : (known || "loading");
+      const raw = iso < today ? "past" : iso > addDaysIso(today, 730) ? "blocked" : (known || "blocked");
       // Second gate, at the sink: only a known state ever reaches the DOM.
       const status = CAL_STATUSES.has(raw) ? raw : "blocked";
       const isSelected = iso === selected;
@@ -300,7 +242,7 @@
     }
   };
 
-  const selectDate = (iso) => {
+  const selectDate = (iso, { focus = true } = {}) => {
     selected = iso;
     if (dateInput) dateInput.value = iso;
     if (dateLabel) {
@@ -309,8 +251,7 @@
     }
     trigger?.removeAttribute("aria-invalid");
     setPickerOpen(false);
-    trigger?.focus();
-    updateStepper(computeActiveStep());
+    if (focus) trigger?.focus();
   };
 
   const clearDate = () => {
@@ -453,7 +394,7 @@
   function validate(values) {
     if (values.name.length < 2 || values.name.length > 120 || CONTROL_MULTI_RE.test(values.name)) return "name";
     const digits = values.phone.replace(/\D/g, "").length;
-    if (!/^[\d+()\-\s]{6,32}$/.test(values.phone) || digits < 6 || digits > 15) return "phone";
+    if (!/^[\d+()\-\s]{6,32}$/.test(values.phone) || digits < 10 || digits > 15) return "phone";
     if (values.email.length > 254 || !EMAIL_RE.test(values.email)) return "email";
     if (!values.eventType) return "eventType";
     if (!validIsoDate(values.eventDate) || values.eventDate < today || values.eventDate > addDaysIso(today, 730)) {
@@ -469,35 +410,17 @@
   }
 
   function focusField(field) {
-    if (field === "eventType") {
-      eventTypeTrigger?.setAttribute("aria-invalid", "true");
-      eventTypeTrigger?.focus();
-      return;
-    }
-    if (field === "eventDate") {
-      trigger?.setAttribute("aria-invalid", "true");
-      trigger?.focus();
-      return;
-    }
-    form.querySelector(`[name="${field}"]`)?.focus();
+    const control = field === "eventDate" ? trigger : form.elements.namedItem(field);
+    control?.setAttribute("aria-invalid", "true");
+    control?.focus();
   }
 
-  function resetForm() {
-    form.reset();
+  form.addEventListener("input", (event) => event.target.removeAttribute("aria-invalid"));
+
+  function unavailable() {
     clearDate();
-    if (eventTypeInput) eventTypeInput.value = "";
-    // Must match the initial label and the placeholder option, or "Send another
-    // enquiry" leaves the control reading differently from a fresh page load.
-    if (eventTypeLabel) {
-      eventTypeLabel.textContent = "Select an event occasion";
-      eventTypeLabel.classList.remove("is-set");
-    }
-    form.querySelectorAll('#event-type-list [role="option"]').forEach((option, index) => {
-      option.setAttribute("aria-selected", String(index === 0));
-    });
-    availability.clear();
-    loadedMonths.clear();
-    updateStepper(1);
+    setStatus(ERROR_MESSAGES.date_unavailable, "error");
+    setPickerOpen(true);
   }
 
   form.addEventListener("submit", async (event) => {
@@ -517,44 +440,41 @@
       submitBtn.disabled = true;
       submitBtn.setAttribute("aria-busy", "true");
     }
-    setStatus("Sending your enquiry…", "busy");
+    setStatus("Checking your date…", "busy");
 
     try {
+      if (!await checkDate(values.eventDate)) {
+        unavailable();
+        return;
+      }
+      setStatus("Sending your enquiry…", "busy");
       const res = await fetch(`${cfg.functionsUrl}/create-enquiry`, {
         method: "POST",
         headers: { "Content-Type": "application/json", apikey: cfg.publishableKey },
         body: JSON.stringify(values),
+        signal: AbortSignal.timeout(30000),
       });
       const data = await res.json().catch(() => null);
 
-      if (res.ok && data?.ok) {
-        requestId = "";
+      if (res.ok && data?.ok === true) {
         setStatus("", null);
         showSuccess(values);
-        resetForm();
+        form.reset();
+        clearDate();
         return;
       }
 
       const code = data?.error;
       if (res.status === 429) {
-        setStatus(`Please wait ${Number(data?.retryAfter) || 60} seconds before trying again. Your details are retained.`, "error");
+        setStatus(`Please wait ${Number(res.headers.get("Retry-After") || data?.retryAfter) || 60} seconds before trying again. Your details are retained.`, "error");
         return;
       }
-      // Keep the idempotency key only for transient retries (408/429/5xx). Non-retryable
-      // 4xx outcomes must get a fresh key so edits or unblocked dates are never stuck on replay.
-      if (res.status >= 400 && res.status < 500 && res.status !== 408) {
-        requestId = "";
-      }
       if (code === "date_unavailable") {
-        clearDate();
-        availability.clear();
-        loadedMonths.clear();
-        setStatus(ERROR_MESSAGES.date_unavailable, "error");
-        setPickerOpen(true);
+        unavailable();
         return;
       }
 
-      if (code === "invalid_input" && data?.field) {
+      if (code === "invalid_input" && Object.hasOwn(FIELD_MESSAGES, data.field)) {
         setStatus(FIELD_MESSAGES[data.field] ?? "Please check your details and try again.", "error");
         focusField(data.field);
         return;
@@ -564,7 +484,7 @@
     } catch {
       setStatus("We could not reach the server. Please check your connection and try again.", "error");
     } finally {
-            submitting = false;
+      submitting = false;
       if (submitBtn) {
         submitBtn.disabled = false;
         submitBtn.removeAttribute("aria-busy");
@@ -581,12 +501,11 @@
     successPanel.querySelector("[data-success-location]").textContent = values.location;
 
     shell.dataset.state = "success";
-    updateStepper(5);
     shell.scrollIntoView({ behavior: reduceMotion ? "auto" : "smooth", block: "center" });
     successPanel.querySelector(".enquiry-success__title")?.focus();
   }
 
-  successPanel?.querySelector("[data-success-again]")?.addEventListener("click", async () => {
+  successPanel?.querySelector("[data-success-again]")?.addEventListener("click", () => {
     if (!shell) return;
 
     // Clear the previous submission's details before the panel is shown again.
@@ -595,50 +514,19 @@
     successPanel.querySelector("[data-success-location]").textContent = "";
 
     shell.dataset.state = "form";
-    updateStepper(1);
     setStatus("", null);
     setCalMsg("");
     trigger?.removeAttribute("aria-invalid");
-    eventTypeTrigger?.removeAttribute("aria-invalid");
+    eventTypeInput.removeAttribute("aria-invalid");
 
-    // Availability may have changed while the success panel was on screen.
-    const now = new Date();
-    await showMonth(now.getFullYear(), now.getMonth(), { force: true }).catch(() => {});
-
-    form.querySelector('[name="name"]')?.focus();
+    eventTypeInput.focus();
   });
 
-  function applyDraft(draft) {
-    if (!draft || typeof draft !== "object") return;
-    if (shell) shell.dataset.state = "form";
-
-    if (typeof draft.eventType === "string" && draft.eventType.trim()) {
-      const targetType = draft.eventType.trim();
-      const options = [...form.querySelectorAll('#event-type-list [role="option"]')];
-      const match = options.find((opt) => (opt.dataset.value || opt.textContent.trim()) === targetType);
-      if (match && eventTypeInput && eventTypeLabel) {
-        eventTypeInput.value = targetType;
-        eventTypeLabel.textContent = match.textContent.trim();
-        eventTypeLabel.classList.add("is-set");
-        eventTypeTrigger?.removeAttribute("aria-invalid");
-        options.forEach((opt) => opt.setAttribute("aria-selected", String(opt === match)));
-      }
-    }
-
-    if (typeof draft.eventDate === "string" && validIsoDate(draft.eventDate) && draft.eventDate >= today) {
-      const [dy, dm] = draft.eventDate.split("-").map(Number);
-      const offset = monthsFromToday(dy, dm - 1);
-      if (offset >= 0 && offset <= MAX_MONTHS_AHEAD) {
-        viewYear = dy;
-        viewMonth = dm - 1;
-        selected = draft.eventDate;
-        if (dateInput) dateInput.value = selected;
-        if (dateLabel) {
-          dateLabel.textContent = prettyDate(selected);
-          dateLabel.classList.add("is-set");
-        }
-        trigger?.removeAttribute("aria-invalid");
-      }
+  async function applyDraft(draft) {
+    if (!draft || typeof draft !== "object" || submitting) return;
+    shell.dataset.state = "form";
+    if ([...eventTypeInput.options].some((option) => option.value === draft.eventType)) {
+      eventTypeInput.value = draft.eventType;
     }
 
     [["location", 200], ["name", 120], ["phone", 32], ["email", 254], ["message", 2000]].forEach(([field, max]) => {
@@ -648,7 +536,18 @@
     });
 
     setStatus("", null);
-    updateStepper(computeActiveStep());
+    if (validIsoDate(draft.eventDate) && draft.eventDate >= today && draft.eventDate <= addDaysIso(today, 730)) {
+      const [year, month] = draft.eventDate.split("-").map(Number);
+      viewYear = year;
+      viewMonth = month - 1;
+      clearDate();
+      try {
+        if (await checkDate(draft.eventDate)) selectDate(draft.eventDate, { focus: false });
+        else { unavailable(); return; }
+      } catch {
+        setStatus("Please confirm the date in the calendar. Your event details are here.", "error");
+      }
+    }
     const nextMissing = validate(readForm());
     if (nextMissing) focusField(nextMissing);
   }
@@ -665,5 +564,5 @@
 
   // Availability is intentionally loaded on deliberate calendar interaction.
   // This keeps the initial page free of an unnecessary Edge Function request.
-  updateStepper(1);
+  submitBtn.disabled = false;
 })();

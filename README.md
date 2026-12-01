@@ -1,17 +1,15 @@
 # Aniket Patel & Band
 
-The production website is [aniketmusic.pages.dev](https://aniketmusic.pages.dev/). Cloudflare Pages deploys this repository's `main` branch.
+Edit the public site in `site-dist/`. Cloudflare Pages serves this directory directly, including its advanced-mode `_worker.js`. Register new routes and assets in the Worker. The production branch is `main`.
 
-## Update the website
+## Preview and publish
 
-Edit the public pages, styles, scripts and media in `site-dist/`. This directory is ready to publish without a build step. The Pages Worker in `site-dist/_worker.js` serves the public routes, enforces browser security headers and keeps the admin pages out of caches. Keep media files under 25 MiB each.
+Run `wrangler pages dev site-dist --port 3000` from the repository root. Check the local Worker with `node tests/pages-smoke.mjs http://127.0.0.1:3000`. With Python Playwright and Chromium installed, run `python tests/public-browser.py` against that server. Set `CHROMIUM_PATH` to use a system Chromium. All booking submissions in this test are intercepted.
 
-Push a branch, check its Cloudflare Pages preview, and merge the verified commit into `main`. The public homepage, audience clips, local guide, and admin sign-in use the existing URLs.
+Push the feature branch to request a Pages preview. Run `node tests/pages-smoke.mjs <preview-url>` against the deployment shown in Cloudflare. Merge to main to publish the frontend after review. For a Pages upload, use the contents of `site-dist/` at the archive root.
 
-## Backend
+## Supabase release
 
-Bookings and administrator access use the existing Supabase service. This website release preserves the previous production branch's `supabase/` tree. The Cloudflare output contains only the public site.
+Pages uses the configured Supabase service. Deploying the frontend and applying the backend security changes are separate releases. Test the four Edge Functions and the two November 30 migrations in Supabase staging. Deploy the updated Edge Functions before applying the admission-limits migration so duplicate requests do not send duplicate emails. Apply the occupancy-lock migration next. Existing admins keep access. Provision new admins explicitly by verified user ID.
 
-The [backend release source](https://github.com/aniketmusicofficial08/MY-website/tree/546e081ab2bfb12ffbd464f14c2d9eefbbbbfa3c/supabase) is staged separately. Test the four Edge functions and the admission and calendar migrations in staging before a backend rollout.
-
-Run `node tests/pages-smoke.mjs` to check the public pages, admin sign-in page and video seeking against production. Pass a preview URL to check a preview deployment.
+Run `node --test tests/edge-validation.test.mjs` on Node 24 for the mocked Edge handlers. Run `node tests/booking-db.mjs <postgres-bin-directory> <path-to-pg-module>` for isolated PostgreSQL checks of permissions, quotas, duplicates and overlapping calendar operations.

@@ -1,9 +1,12 @@
-/* Booking & Event Inquiry AI Assistant
+/* Booking assistant
  * Zero innerHTML, zero inline styles, read-only public availability lookups,
  * and one-click handoff into the Event Planning Desk form.
  */
 (() => {
   "use strict";
+
+  const mount = document.querySelector("[data-assistant-mount]");
+  if (!mount) return;
 
   const DRAFT_STORAGE_KEY = "apb_inquiry_draft";
   const MONTHS = ["January", "February", "March", "April", "May", "June",
@@ -16,7 +19,7 @@
   ]);
 
   const OCCASION_RULES = [
-    ["Garba Night", /\b(garba|navratri|raas|dandiya)\b/i],
+    ["Cultural Events", /\b(garba|navratri|raas|dandiya)\b/i],
     ["Weddings", /\b(wedding|sangeet|phera|pheras|baraat|varmala|reception|haldi|mehndi|mehendi|engagement|roka)\b/i],
     ["Corporate Events", /\b(corporate|company|gala|conference|annual day|offsite|awards|office)\b/i],
     ["Private Parties", /\b(private party|private parties|house party|dinner|get together|cocktail|intimate)\b/i],
@@ -43,7 +46,7 @@
 
   const cfg = window.SUPABASE_CONFIG || null;
   const draft = { eventType: "", eventDate: "", location: "", message: "" };
-  const availabilityCache = new Map();
+  let dateRequest = 0;
   let serverToday = "";
 
   const pad = (n) => String(n).padStart(2, "0");
@@ -87,8 +90,6 @@
 
   const panel = el("section", "inquiry-chat__panel");
   panel.id = "inquiry-chat-panel";
-  panel.setAttribute("role", "dialog");
-  panel.setAttribute("aria-modal", "false");
   panel.setAttribute("aria-labelledby", "inquiry-chat-heading");
   panel.hidden = true;
 
@@ -125,6 +126,7 @@
   const form = el("form", "inquiry-chat__form");
   const input = el("input", "inquiry-chat__input");
   input.type = "text";
+  input.autocomplete = "off";
   input.maxLength = 400;
   input.placeholder = "Ask about a date, wedding, city, songs…";
   input.setAttribute("aria-label", "Message booking assistant");
@@ -134,7 +136,7 @@
 
   panel.append(head, log, chipsBar, draftBar, form);
   root.append(launcher, panel);
-  document.body.append(root);
+  mount.append(root);
 
   /* --------------------------------------------------------------- helpers */
 
@@ -272,18 +274,6 @@
     const from = iso;
     const to = addDaysIso(iso, 21);
 
-    const cachedStatus = availabilityCache.get(iso);
-    if (cachedStatus && serverToday) {
-      const alternatives = [];
-      for (let i = 1; i <= 14 && alternatives.length < 3; i += 1) {
-        const nextIso = addDaysIso(iso, i);
-        if (availabilityCache.get(nextIso) === "available") alternatives.push(nextIso);
-      }
-      if (cachedStatus === "available" || alternatives.length) {
-        return { status: cachedStatus, alternatives };
-      }
-    }
-
     const controller = new AbortController();
     const timer = setTimeout(() => controller.abort(), 6500);
     try {
@@ -301,7 +291,6 @@
       data.days.forEach((entry) => {
         if (!entry || typeof entry.date !== "string" || !validIso(entry.date)) return;
         const st = typeof entry.status === "string" ? entry.status : "blocked";
-        availabilityCache.set(entry.date, st);
         if (entry.date === iso) targetStatus = st;
         else if (entry.date > iso && st === "available" && alternatives.length < 3) {
           alternatives.push(entry.date);
@@ -328,7 +317,7 @@
     const formOnPage = document.querySelector("[data-enquiry-form]");
     if (formOnPage) {
       setOpen(false, { restoreFocus: false });
-      document.getElementById("connect")?.scrollIntoView({ behavior: "smooth", block: "start" });
+      document.querySelector("[data-booking-shell]")?.scrollIntoView({ block: "start" });
       document.dispatchEvent(new CustomEvent("apb:prefill-booking", { detail: payload }));
       return;
     }
@@ -336,7 +325,7 @@
     try {
       sessionStorage.setItem(DRAFT_STORAGE_KEY, JSON.stringify(payload));
     } catch { /* ignore storage restrictions */ }
-    location.assign("index.html#connect");
+    location.assign("/#connect");
   }
 
   /* ------------------------------------------------------------- responder */
@@ -361,6 +350,9 @@
 
     // Handle explicit live date availability check first when a date appears.
     if (detectedDate) {
+      const request = ++dateRequest;
+      draft.eventDate = "";
+      refreshDraftBar();
       const today = serverToday || localToday();
       const maxDate = addDaysIso(today, 730);
       if (detectedDate < today) {
@@ -375,16 +367,16 @@
       }
 
       const result = await lookupAvailability(detectedDate);
+      if (request !== dateRequest) return;
       if (!result) {
-        draft.eventDate = detectedDate;
         refreshDraftBar();
-        const deskHref = document.querySelector("[data-enquiry-form]") ? "#connect" : "index.html#connect";
+        const deskHref = document.querySelector("[data-enquiry-form]") ? "#connect" : "/#connect";
         addMessage(
           "bot",
-          `I noted ${formatDate(detectedDate)}, though the live availability calendar could not be reached right now. You can double-check in the Booking Desk or message +91 88665 66520 on WhatsApp.`,
+          `I noted ${formatDate(detectedDate)}, though the live availability calendar could not be reached right now. You can double-check in the enquiry form or message +91 88665 66520 on WhatsApp.`,
           {
             links: [
-              { label: "Open Booking Desk", href: deskHref },
+              { label: "Open enquiry form", href: deskHref },
               { label: "WhatsApp", href: "https://wa.me/918866566520", external: true },
             ],
           },
@@ -421,7 +413,7 @@
       refreshDraftBar();
       addMessage(
         "bot",
-        "Performance fees vary by formation (Solo, Unplugged, or Full Band), city, sound setup, and date. Share your occasion, date, and city here — I will check availability and prepare your Booking Desk enquiry for a direct quote from management.",
+        "Performance fees vary by formation (Solo, On Stage or Full Band), city, sound setup, and date. Share your occasion, date, and city here — I will check availability and prepare your Booking Desk enquiry for a direct quote from management.",
         { links: [{ label: "Call +91 88665 66520", href: "tel:+918866566520" }] },
       );
       return;
@@ -431,7 +423,7 @@
       refreshDraftBar();
       addMessage(
         "bot",
-        "Aniket Patel & Band (10+ years, 1000+ live concerts) perform Golden Era Bollywood (Kishore Kumar, Mohammed Rafi, Mukesh), romantic classics, soulful Sufi, Ghazals, unplugged sets, contemporary anthems, Bhajan Sandhya, and Raas-Garba — tailored as Solo acoustic sets or Full On-Stage Band.",
+        "Aniket sings Bollywood classics, Sufi, Ghazal and Gujarati folk. You can hear Solo, On Stage and Full Band clips in the homepage performances section.",
       );
       return;
     }
@@ -440,7 +432,7 @@
       refreshDraftBar();
       addMessage(
         "bot",
-        "You can reach Aniket Patel & Band directly by phone/WhatsApp at +91 88665 66520, by email at patelaniket3028@gmail.com, or through the Booking Desk below.",
+        "You can reach Aniket Patel & Band directly by phone/WhatsApp at +91 88665 66520, by email at patelaniket3028@gmail.com, or through the enquiry form.",
         {
           links: [
             { label: "Call +91 88665 66520", href: "tel:+918866566520" },
@@ -465,7 +457,7 @@
       refreshDraftBar();
       addMessage(
         "bot",
-        "Type a date like \"20 Dec 2026\" (plus your occasion and city, e.g. \"Wedding in Ahmedabad on 20 Dec 2026\"), and I will check real-time calendar availability right here.",
+        "Type a date like \"20 December\" (plus your occasion and city, e.g. \"Wedding in Ahmedabad on 20 December\"), and I will check real-time calendar availability right here.",
       );
       return;
     }
@@ -473,7 +465,7 @@
     refreshDraftBar();
     if (detectedType || detectedCity) {
       const missing = [];
-      if (!draft.eventDate) missing.push("your preferred date (e.g. \"20 Dec 2026\")");
+      if (!draft.eventDate) missing.push("your preferred date (e.g. \"20 December\")");
       if (!draft.location) missing.push("city/venue");
       if (!draft.eventType) missing.push("occasion type");
       const summary = [draft.eventType, draft.location].filter(Boolean).join(" in ");
@@ -486,13 +478,14 @@
 
     addMessage(
       "bot",
-      "I can help check live calendar dates, explain performance formats & repertoire (Bollywood, Sufi, Ghazal, Garba, Unplugged), or prefill your booking enquiry. Try typing a date + occasion, like \"Wedding in Ahmedabad on 25 Dec 2026\".",
+      "I can help check live calendar dates, explain performance formats & repertoire (Bollywood, Sufi, Ghazal, Garba, Unplugged), or prefill your booking enquiry. Try typing a date + occasion, like \"Wedding in Ahmedabad on 25 December\".",
     );
   }
 
   /* --------------------------------------------------------------- lifecycle */
 
   function resetConversation() {
+    dateRequest++;
     draft.eventType = "";
     draft.eventDate = "";
     draft.location = "";
@@ -501,7 +494,7 @@
     log.replaceChildren();
     addMessage(
       "bot",
-      "Namaste — planning an event with Aniket Patel & Band? Ask me about live date availability (e.g. \"Is 20 Dec 2026 available for a wedding in Udaipur?\"), repertoire, or direct contact.",
+      "Namaste! Share your event date, occasion and city to check the calendar, or ask about the music.",
     );
     renderQuickPrompts(QUICK_PROMPTS);
   }
