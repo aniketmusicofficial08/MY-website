@@ -255,16 +255,16 @@
   position: fixed;
   inset: 0;
   z-index: 200;
-
-.media-modal[hidden] {
-  display: none;
-}
   display: grid;
   place-items: center;
   padding: clamp(20px, 5vw, 64px);
   background: rgba(9, 8, 6, 0.95);
   backdrop-filter: blur(6px);
   -webkit-backdrop-filter: blur(6px);
+}
+
+.media-modal[hidden] {
+  display: none;
 }
 
 .media-modal__inner {
@@ -276,7 +276,8 @@
 .media-modal__inner video,
 .media-modal__inner img {
   width: 100%;
-  max-height: min(78vh, 900px);
+  max-height: min(76vh, 900px);
+  max-height: min(76dvh, 900px);
   object-fit: contain;
   background: #000;
 }
@@ -346,17 +347,18 @@
     position: fixed;
     z-index: 95;
     left: 50%;
-    bottom: 18px;
+    bottom: calc(18px + env(safe-area-inset-bottom, 0px));
     transform: translateX(-50%);
     display: inline-flex;
     align-items: center;
     gap: 8px;
-    padding: 14px 26px;
+    padding: 13px 22px;
+    white-space: nowrap;
     background: var(--copper);
     border: 1px solid rgba(255, 255, 255, 0.22);
     color: #fff;
     font-family: var(--condensed);
-    font-size: 0.92rem;
+    font-size: 0.9rem;
     font-weight: 600;
     letter-spacing: 0.14em;
     text-transform: uppercase;
@@ -374,12 +376,26 @@
 
   /* The pill is fixed 18px from the bottom and ~50px tall, so at the end of the
      page it would otherwise sit on top of the footer's last row. */
-  .footer__bottom { padding-bottom: 96px; }
+  .footer__bottom { padding-bottom: calc(96px + env(safe-area-inset-bottom, 0px)); }
 
-  .archive-strip { grid-auto-columns: minmax(0, 78vw); }
-  .media-modal { padding: 16px; }
-  .media-modal__close { top: -46px; }
-  .media-modal__nav { top: auto; bottom: -58px; transform: none; }
+  .archive-strip { grid-auto-columns: 78vw; }
+  .media-modal { padding: 16px; padding-bottom: 74px; }
+  .media-modal__inner video,
+  .media-modal__inner img { max-height: min(68dvh, 720px); }
+  .media-modal__close { top: 10px; right: 10px; }
+  .media-modal__nav { top: auto; bottom: -56px; transform: none; }
   .media-modal__nav--prev { left: calc(50% - 56px); }
   .media-modal__nav--next { right: calc(50% - 56px); }
+}
+
+@media (max-width: 1240px) and (min-width: 841px) {
+  .media-modal__inner { width: min(960px, calc(100% - 128px)); }
+  .media-modal__close { top: 10px; right: 10px; }
+}
+
+@media (max-width: 400px) {
+  .button {
+    padding: 12px 18px;
+    font-size: 0.88rem;
+  }
 }

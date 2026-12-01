@@ -171,6 +171,7 @@ ul, ol { margin: 0; padding: 0; list-style: none; }
 .band {
   position: relative;
   padding-block: var(--band);
+  overflow-x: clip;
 }
 
 .band--ivory { background: var(--ivory); color: var(--on-ivory); }
@@ -344,7 +345,7 @@ ul, ol { margin: 0; padding: 0; list-style: none; }
 
 /* Legacy aliases kept so the two secondary pages keep rendering while they are
    migrated section by section. */
-.chapter { position: relative; padding-block: var(--band); }
+.chapter { position: relative; padding-block: var(--band); overflow-x: clip; }
 .chapter--stage { background: var(--char); color: var(--on-char); }
 .chapter--charcoal { background: var(--char-soft); color: var(--on-char); }
 .chapter--paper { background: var(--ivory); color: var(--on-ivory); }
@@ -691,6 +692,13 @@ ul, ol { margin: 0; padding: 0; list-style: none; }
 
 /* ============================================================ breakpoints */
 
+@media (max-width: 1080px) and (min-width: 841px) {
+  .nav { gap: 16px; }
+  .nav-menu { gap: clamp(10px, 1.4vw, 18px); }
+  .nav-menu > a { font-size: 0.82rem; letter-spacing: 0.09em; white-space: nowrap; }
+  .nav-menu .nav-menu__cta { padding: 8px 14px; }
+}
+
 @media (max-width: 1024px) {
   :root { --header-h: 70px; }
   .footer__grid { grid-template-columns: 1fr 1fr; }
@@ -706,7 +714,7 @@ ul, ol { margin: 0; padding: 0; list-style: none; }
     display: grid;
     align-content: start;
     gap: 0;
-    padding: calc(var(--header-h) + 32px) var(--gutter) 40px;
+    padding: calc(var(--header-h) + 20px) var(--gutter) calc(40px + env(safe-area-inset-bottom, 0px));
     background: var(--ivory);
     color: var(--on-ivory);
     transform: translateY(-100%);
@@ -751,10 +759,10 @@ ul, ol { margin: 0; padding: 0; list-style: none; }
   .nav-profile i { font-style: normal; font-size: 0.82rem; color: var(--on-ivory-dim); }
 
   .nav-menu > a {
-    padding: 17px 0;
+    padding: clamp(11px, 1.8vh, 17px) 0;
     border-bottom: 1px solid var(--rule-dark-soft);
     font-family: var(--display);
-    font-size: 1.75rem;
+    font-size: clamp(1.25rem, 4.6vw, 1.75rem);
     font-weight: 600;
     letter-spacing: -0.02em;
     text-transform: none;
@@ -783,4 +791,11 @@ ul, ol { margin: 0; padding: 0; list-style: none; }
 @media (max-width: 640px) {
   .footer__grid { grid-template-columns: 1fr; }
   .footer__bottom { flex-direction: column; align-items: flex-start; gap: 12px; }
+}
+
+@media (max-width: 400px) {
+  :root {
+    --gutter: 16px;
+    --t-masthead: clamp(2.4rem, 11vw, 3.1rem);
+  }
 }

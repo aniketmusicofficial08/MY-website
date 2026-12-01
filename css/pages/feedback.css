@@ -187,3 +187,7 @@
   .feedback-video-grid { grid-template-columns: 1fr; }
   .feedback-video-card .media-button { aspect-ratio: 4 / 5; }
 }
+
+@media (max-width: 840px) {
+  .feedback-closing { padding-bottom: calc(104px + env(safe-area-inset-bottom, 0px)); }
+}

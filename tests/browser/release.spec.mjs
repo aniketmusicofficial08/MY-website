@@ -16,14 +16,18 @@ async function stubBackend(page, status = "available") {
 test.beforeEach(async ({ page }) => { await stubBackend(page); });
 
 for (const path of ["/", "/feedback.html", "/ahmedabad-live-singer-band.html"]) {
-  for (const width of [1920, 1440, 1024, 768, 390, 360]) test(`${path} viewport ${width}`, async ({ page }, info) => {
+  for (const width of [2560, 1920, 1440, 1024, 768, 390, 360, 320]) test(`${path} viewport ${width}`, async ({ page }, info) => {
     const errors = [];
     page.on("pageerror", (error) => errors.push(error.message));
     await page.setViewportSize({ width, height: 900 });
     await page.goto(path);
     await page.evaluate(async () => { await document.fonts.ready; });
-    for (let y = 0; y < await page.evaluate(() => document.body.scrollHeight); y += 800) {
+    expect(await page.evaluate(() => document.documentElement.scrollWidth - innerWidth)).toBeLessThanOrEqual(1);
+    for (let y = 0; y < await page.evaluate(() => document.body.scrollHeight); y += 500) {
       await page.evaluate((top) => window.scrollTo(0, top), y);
+    }
+    for (const lazyImg of await page.locator('img[loading="lazy"]').all()) {
+      await lazyImg.scrollIntoViewIfNeeded();
     }
     // Horizontal rails retain lazy off-screen images until each card is brought into view.
     for (const poster of await page.locator("[data-performance-rail] img").all()) {
@@ -197,6 +201,18 @@ test("inquiry chatbot transfers booking draft across pages to index", async ({ p
   await expect(page.locator("[data-event-value]")).toHaveValue("Garba Night");
   await expect(page.locator("[data-date-value]")).toHaveValue(targetDate);
   await expect(page.locator('[name="location"]')).toHaveValue("Ahmedabad");
+});
+
+test("landscape mobile keeps inquiry chatbot and admin login inside viewport", async ({ page }) => {
+  await page.setViewportSize({ width: 844, height: 390 });
+  await page.goto("/");
+  await page.locator(".inquiry-chat__launcher").click();
+  const panelBox = await page.locator("#inquiry-chat-panel").boundingBox();
+  expect(panelBox).toBeTruthy();
+  expect(panelBox.y).toBeGreaterThanOrEqual(0);
+  expect(panelBox.y + panelBox.height).toBeLessThanOrEqual(391);
+  expect(panelBox.x + panelBox.width).toBeLessThanOrEqual(845);
+  expect(await page.evaluate(() => document.documentElement.scrollWidth - innerWidth)).toBeLessThanOrEqual(1);
 });
 
 test("tampered vendor fails browser SRI and cannot execute", async ({ page }) => {

@@ -293,8 +293,11 @@
 @media (max-width: 560px) {
   .local-arrival { min-height: 84svh; }
   .local-arrival__foot .button { width: 100%; }
-  .local-occasion-list article { grid-template-columns: 36px minmax(0, 1fr); gap: 12px; }
+  .local-occasion-list article { grid-template-columns: 34px minmax(0, 1fr); gap: 12px; }
+  .local-occasion-list article > * { min-width: 0; overflow-wrap: anywhere; }
+  .local-faq summary { font-size: 0.98rem; padding: 18px 40px 18px 0; }
+  .local-faq details p { padding: 0 18px 20px 0; }
   .local-stage__actions { align-items: flex-start; flex-direction: column; }
   /* Clear the sticky booking pill on the pages that show one. */
-  .local-final { padding-bottom: clamp(110px, 16vw, 190px); }
+  .local-final { padding-bottom: calc(110px + env(safe-area-inset-bottom, 0px)); }
 }
