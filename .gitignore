@@ -16,6 +16,16 @@ Thumbs.db
 *.log
 *.tmp
 
+# Local AI agent state and session logs
+.agentic-security/
+.artibot/
+.claude/
+.context-os/
+.semgrep/
+memory/
+AGENTS.md
+CLAUDE.md
+
 # Raw camera / WhatsApp originals. Working masters, not website assets: they stay
 # on disk but never enter the deployment repository. Cloudflare Pages rejects any
 # single file over 25 MB, and these run to ~143 MB.

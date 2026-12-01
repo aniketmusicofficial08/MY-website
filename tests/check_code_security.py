@@ -88,8 +88,18 @@ def main() -> int:
         text = path.read_text(encoding="utf-8", errors="replace")
         if '"Access-Control-Allow-Origin": "*"' in text and "/admin-" in f"/{rel}":
             warnings.append(f"{rel}  admin endpoint uses wildcard CORS - tighten to an origin allow-list (tracked as P2)")
-        if "req.headers.get(\"content-type\")" not in text and "Deno.serve" in text:
-            warnings.append(f"{rel}  no Content-Type enforcement on the request (tracked as P2)")
+        if 'requestContext(req, "POST"' in text:
+            if "await readJson(req" not in text:
+                failures.append(f"HTTP-JSON-{path.parent.name}: {rel} missing shared bounded JSON reader")
+        elif "Deno.serve" in text and 'requestContext(req, "GET"' not in text:
+            failures.append(f"HTTP-METHOD-{path.parent.name}: {rel} missing reviewed method guard")
+        if path.parent.name.startswith("admin-") and 'requestContext(req, "POST", true)' not in text:
+            failures.append(f"CORS-{path.parent.name}: {rel} missing privileged exact-origin policy")
+
+    shared_http = (ROOT / "supabase/functions/_shared/http.ts").read_text(encoding="utf-8")
+    for contract in ('req.headers.get("content-type")', 'req.body.getReader()', 'value.byteLength', 'reader.cancel()'):
+        if contract not in shared_http:
+            failures.append(f"HTTP-SHARED: missing bounded media-type guard component: {contract}")
 
     # ---------------------------------------------------------------- regressions
     # Public-page scripts render only through DOM APIs. The booking calendar used
@@ -111,7 +121,15 @@ def main() -> int:
                 "js/booking.js  availability `status` must be validated against a closed set"
             )
 
-    for name in ("js/booking.js", "js/gallery.js", "js/main.js", "js/shell.js", "js/feedback.js"):
+    for name in (
+        "js/booking.js",
+        "js/gallery.js",
+        "js/main.js",
+        "js/shell.js",
+        "js/feedback.js",
+        "js/challenge.js",
+        "js/inquiry-chat.js",
+    ):
         path = ROOT / name
         if not path.exists():
             continue

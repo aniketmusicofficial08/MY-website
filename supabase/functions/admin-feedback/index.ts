@@ -3,7 +3,9 @@
 // the JWT is verified server-side, admin_users membership is re-checked, and the
 // mutation itself happens inside a SECURITY DEFINER RPC that checks admin again.
 
-import { createClient } from "jsr:@supabase/supabase-js@2";
+import { createClient } from "npm:@supabase/supabase-js@2.115.0";
+import { throttle } from "../_shared/abuse.ts";
+import { requestContext, readJson, allowedFields, idempotencyKey } from "../_shared/http.ts";
 
 const ACTIONS: Record<string, string> = {
   approve: "approved",
@@ -13,21 +15,9 @@ const ACTIONS: Record<string, string> = {
 
 const UUID_RE = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
 
-const cors = {
-  "Access-Control-Allow-Origin": "*",
-  "Access-Control-Allow-Headers": "authorization, x-client-info, apikey, content-type",
-  "Access-Control-Allow-Methods": "POST, OPTIONS",
-};
-
-const json = (body: unknown, status = 200) =>
-  new Response(JSON.stringify(body), {
-    status,
-    headers: { ...cors, "Content-Type": "application/json" },
-  });
-
 Deno.serve(async (req: Request) => {
-  if (req.method === "OPTIONS") return new Response("ok", { headers: cors });
-  if (req.method !== "POST") return json({ ok: false, error: "method_not_allowed" }, 405);
+  const { json, failure, early } = requestContext(req, "POST", true);
+  if (early) return early;
 
   try {
     const authHeader = req.headers.get("Authorization") ?? "";
@@ -51,27 +41,28 @@ Deno.serve(async (req: Request) => {
       .eq("active", true)
       .maybeSingle();
     if (adminError) {
-      console.error("admin_lookup_error", adminError.message);
+      console.error("admin_lookup_error");
       return json({ ok: false, error: "server_error" }, 500);
     }
     if (!admin) return json({ ok: false, error: "not_authorized" }, 403);
 
-    const body = await req.json().catch(() => ({}));
-    const action = String(body?.action ?? "");
-    const feedbackId = String(body?.feedbackId ?? "");
+    const body = await readJson(req);
+    allowedFields(body, ["action", "feedbackId"]);
+    const action = typeof body?.action === "string" ? body.action : "";
+    const feedbackId = typeof body?.feedbackId === "string" ? body.feedbackId : "";
 
-    const status = ACTIONS[action];
+    const status = Object.hasOwn(ACTIONS, action) ? ACTIONS[action] : undefined;
     if (!status) return json({ ok: false, error: "invalid_action" }, 400);
     if (!UUID_RE.test(feedbackId)) return json({ ok: false, error: "invalid_input" }, 400);
 
-    const { data, error } = await supabase.rpc("set_feedback_status", {
-      p_feedback_id: feedbackId,
-      p_status: status,
-      p_admin_id: user.id,
+    await throttle(supabase, "admin", user.id);
+    const { data, error } = await supabase.rpc("admin_mutation_once", {
+      p_request_id: idempotencyKey(req), p_admin_id: user.id,
+      p_operation: "feedback", p_payload: { feedbackId, status },
     });
 
     if (error) {
-      console.error("set_feedback_status_error", error.message);
+      console.error("set_feedback_status_error");
       return json({ ok: false, error: "server_error" }, 500);
     }
     if (!data?.ok) {
@@ -82,7 +73,6 @@ Deno.serve(async (req: Request) => {
 
     return json({ ok: true, ...data });
   } catch (err) {
-    console.error("admin_feedback_unhandled", String(err));
-    return json({ ok: false, error: "server_error" }, 500);
+    return failure(err);
   }
 });

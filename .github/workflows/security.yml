@@ -1,13 +1,7 @@
 # Security and quality gates. Every pull request and every push to main runs these;
 # nothing reaches production without them passing.
 #
-# ACTION PINNING: the two actions below are first-party GitHub actions referenced by
-# major-version tag. Immutable commit-SHA pinning is preferred and is recorded as a
-# manual follow-up in docs/deployment-security.md - pinning requires resolving the
-# real SHAs, and a guessed SHA would simply break CI. To pin:
-#     gh api repos/actions/checkout/git/ref/tags/v4 --jq .object.sha
-#     gh api repos/actions/setup-node/git/ref/tags/v4 --jq .object.sha
-# then replace `@v4` with `@<sha>  # v4`.
+# Action SHAs resolved from upstream tags on 2026-09-05.
 
 name: Security Gates
 
@@ -30,7 +24,7 @@ jobs:
     name: Secrets, forbidden paths, file-size policy
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
         with:
           fetch-depth: 0          # full history so the secret scan sees every tracked file
           persist-credentials: false
@@ -41,7 +35,7 @@ jobs:
     name: Local references resolve, case-exactly
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
         with:
           persist-credentials: false
       # Runs on Linux on purpose: it is the only place a case-mismatch that works on
@@ -53,7 +47,7 @@ jobs:
     name: Dangerous sinks and injection surfaces
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
         with:
           persist-credentials: false
       - name: Static code security gate
@@ -63,23 +57,60 @@ jobs:
     name: create-enquiry validation contract
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
         with:
           persist-credentials: false
-      - uses: actions/setup-node@v4
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4
         with:
           node-version: '22'
+      - run: npm ci
       - name: Build in-process handler from the real Edge Function source
         run: python tests/build_handler.py supabase/functions/create-enquiry/index.ts tests/.build/create-enquiry.handler.ts
       - name: Booking endpoint behaviour suite
-        run: node --experimental-strip-types tests/create-enquiry.test.mjs
+        run: |
+          npm run test:handlers
+          npm run check:types
+          node --test tests/release-config.test.mjs
+          python tests/check_dependency_integrity.py
+          python tests/test_release_build.py
+          npm audit
 
   security-headers:
     name: _headers policy is present and strict
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
         with:
           persist-credentials: false
       - name: Assert the production header policy has not been weakened
         run: python tests/check_headers.py
+
+  local-database:
+    name: Disposable Supabase Auth, RLS and booking concurrency
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4
+        with:
+          node-version: '22'
+      - run: npm ci
+      - run: npx supabase start
+      - run: npm run test:database
+      - if: always()
+        run: npx supabase stop
+
+  browsers:
+    name: Browser regressions under production headers
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4
+        with:
+          node-version: '22'
+      - run: npm ci
+      - run: npx playwright install --with-deps chromium firefox webkit
+      - run: npm run test:browser

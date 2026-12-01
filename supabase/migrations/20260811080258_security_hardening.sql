@@ -71,4 +71,11 @@ drop function if exists public.admin_stats();
 -- Pre-existing Supabase platform function (event trigger `ensure_rls`, owner postgres).
 -- Not created by this project; only its public EXECUTE grant is withdrawn. Event triggers
 -- are dispatched by the server and do not consult EXECUTE privileges, so this is inert.
-revoke all on function public.rls_auto_enable() from public, anon, authenticated;
+-- Hosted-only platform helper may not exist in a disposable local stack.
+do $$
+begin
+  if to_regprocedure('public.rls_auto_enable()') is not null then
+    revoke all on function public.rls_auto_enable() from public, anon, authenticated;
+  end if;
+end;
+$$;

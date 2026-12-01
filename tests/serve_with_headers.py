@@ -17,6 +17,9 @@ from __future__ import annotations
 import http.server
 import os
 import sys
+import ssl
+import shutil
+import subprocess
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -55,7 +58,7 @@ class Handler(http.server.SimpleHTTPRequestHandler):
 
     def end_headers(self):
         applied: dict[str, str] = {}
-        url_path = self.path.split("?")[0]
+        url_path = getattr(self, "path", "/").split("?")[0]
         for rule, headers in self.rules:
             if matches(rule, url_path):
                 for name, value in headers:
@@ -67,6 +70,35 @@ class Handler(http.server.SimpleHTTPRequestHandler):
     def log_message(self, *args):  # keep the test output readable
         pass
 
+    def copyfile(self, source, outputfile):
+        try:
+            super().copyfile(source, outputfile)
+        except (BrokenPipeError, ConnectionResetError):
+            # Closing a video modal/navigation deliberately cancels the media response.
+            print("client cancelled local response", flush=True)
+
+
+class LocalHTTPServer(http.server.ThreadingHTTPServer):
+    allow_reuse_address = True
+    daemon_threads = True
+    request_queue_size = 128
+    ssl_context = None
+
+    def finish_request(self, request, client_address):
+        if self.ssl_context is not None:
+            try:
+                request = self.ssl_context.wrap_socket(request, server_side=True)
+            except (ssl.SSLError, OSError):
+                try:
+                    request.close()
+                except OSError:
+                    pass
+                return
+        try:
+            self.RequestHandlerClass(request, client_address, self)
+        except (ssl.SSLError, BrokenPipeError, ConnectionResetError, OSError):
+            pass
+
 
 def main() -> int:
     port = int(sys.argv[1]) if len(sys.argv) > 1 else 8080
@@ -74,8 +106,25 @@ def main() -> int:
         print(f"FAIL: {HEADERS_FILE} not found", file=sys.stderr)
         return 1
     Handler.rules = parse_headers(HEADERS_FILE)
-    print(f"serving {ROOT} on http://127.0.0.1:{port} with {len(Handler.rules)} _headers rules")
-    http.server.ThreadingHTTPServer(("127.0.0.1", port), Handler).serve_forever()
+    server = LocalHTTPServer(("127.0.0.1", port), Handler)
+    scheme = "http"
+    if "--https" in sys.argv:
+        openssl = shutil.which("openssl") or "C:/Program Files/Git/usr/bin/openssl.exe"
+        if not Path(openssl).exists():
+            raise RuntimeError("HTTPS test server requires OpenSSL")
+        directory = ROOT / "tests/.build"
+        directory.mkdir(parents=True, exist_ok=True)
+        certificate, key = directory / "localhost.pem", directory / "localhost-key.pem"
+        if not certificate.exists() or not key.exists():
+            subprocess.run([openssl, "req", "-x509", "-newkey", "rsa:2048", "-nodes", "-days", "2",
+                            "-keyout", str(key), "-out", str(certificate), "-subj", "/CN=localhost",
+                            "-addext", "subjectAltName=DNS:localhost,IP:127.0.0.1"], check=True, capture_output=True)
+        context = ssl.SSLContext(ssl.PROTOCOL_TLS_SERVER)
+        context.load_cert_chain(certificate, key)
+        server.ssl_context = context
+        scheme = "https"
+    print(f"serving {ROOT} on {scheme}://127.0.0.1:{port} with {len(Handler.rules)} _headers rules", flush=True)
+    server.serve_forever()
     return 0
 
 

@@ -1,0 +1,20 @@
+repo policy: scanned 157 tracked files
+  WARN  large file  assets/feedback/videos/customer-feedback-01.mp4  22.77 MB  (under the 25 MB limit, watch it)
+  WARN  pre-existing raw original still tracked  assets/media/originals/photos/WhatsApp Image 2026-08-11 at 3.07.51 PM.jpeg
+  WARN  pre-existing raw original still tracked  assets/media/originals/photos/WhatsApp Image 2026-08-11 at 3.11.55 PM.jpeg
+  WARN  pre-existing raw original still tracked  assets/media/originals/photos/WhatsApp Image 2026-08-11 at 3.14.09 PM.jpeg
+  WARN  pre-existing raw original still tracked  assets/media/originals/photos/WhatsApp Image 2026-08-11 at 3.14.47 PM.jpeg
+  WARN  pre-existing raw original still tracked  assets/media/originals/photos/WhatsApp Image 2026-08-11 at 3.15.15 PM.jpeg
+  WARN  pre-existing raw original still tracked  assets/media/originals/videos/WhatsApp Video 2026-08-11 at 3.11.26 PM.mp4
+  WARN  pre-existing raw original still tracked  assets/media/originals/videos/WhatsApp Video 2026-08-11 at 3.12.43 PM.mp4
+  WARN  pre-existing raw original still tracked  assets/media/originals/videos/WhatsApp Video 2026-08-11 at 3.13.54 PM.mp4
+  WARN  pre-existing raw original still tracked  assets/media/originals/videos/WhatsApp Video 2026-08-11 at 3.16.14 PM.mp4
+  WARN  pre-existing raw original still tracked  assets/media/originals/videos/WhatsApp Video 2026-08-11 at 3.52.47 PM.mp4
+  WARN  pre-existing raw original still tracked  assets/media/originals/videos/WhatsApp Video 2026-08-11 at 3.53.07 PM.mp4
+  WARN  pre-existing raw original still tracked  assets/media/originals/videos/WhatsApp Video 2026-08-11 at 3.53.59 PM.mp4
+  WARN  pre-existing raw original still tracked  assets/media/originals/videos/WhatsApp Video 2026-08-11 at 3.55.21 PM.mp4
+  WARN  pre-existing raw original still tracked  assets/media/originals/videos/WhatsApp Video 2026-08-11 at 3.55.28 PM.mp4
+  WARN  pre-existing raw original still tracked  assets/media/originals/videos/WhatsApp Video 2026-08-11 at 3.55.48 PM.mp4
+  WARN  large file  assets/media/originals/videos/WhatsApp Video 2026-08-11 at 3.55.48 PM.mp4  20.08 MB  (under the 25 MB limit, watch it)
+  WARN  pre-existing raw original still tracked  assets/media/originals/videos/WhatsApp Video 2026-08-11 at 3.56.10 PM.mp4
+  PASS - no secrets, no forbidden paths, no oversized deployment files

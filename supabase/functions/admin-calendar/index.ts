@@ -1,29 +1,18 @@
 // Admin endpoint: block / unblock a calendar date.
 // Same authentication + authorization contract as admin-booking.
 
-import { createClient } from "jsr:@supabase/supabase-js@2";
+import { createClient } from "npm:@supabase/supabase-js@2.115.0";
+import { throttle } from "../_shared/abuse.ts";
+import { requestContext, readJson, allowedFields, validDate, idempotencyKey, hasControlChars } from "../_shared/http.ts";
 
 const ACTIONS = ["block", "unblock"] as const;
 type Action = typeof ACTIONS[number];
 
-const DATE_RE = /^\d{4}-\d{2}-\d{2}$/;
 const REASONS = ["Holiday", "Unavailable", "Personal", "Other"];
 
-const cors = {
-  "Access-Control-Allow-Origin": "*",
-  "Access-Control-Allow-Headers": "authorization, x-client-info, apikey, content-type",
-  "Access-Control-Allow-Methods": "POST, OPTIONS",
-};
-
-const json = (body: unknown, status = 200) =>
-  new Response(JSON.stringify(body), {
-    status,
-    headers: { ...cors, "Content-Type": "application/json" },
-  });
-
 Deno.serve(async (req: Request) => {
-  if (req.method === "OPTIONS") return new Response("ok", { headers: cors });
-  if (req.method !== "POST") return json({ ok: false, error: "method_not_allowed" }, 405);
+  const { json, failure, early } = requestContext(req, "POST", true);
+  if (early) return early;
 
   try {
     const authHeader = req.headers.get("Authorization") ?? "";
@@ -47,26 +36,30 @@ Deno.serve(async (req: Request) => {
       .eq("active", true)
       .maybeSingle();
     if (adminError) {
-      console.error("admin_lookup_error", adminError.message);
+      console.error("admin_lookup_error");
       return json({ ok: false, error: "server_error" }, 500);
     }
     if (!admin) return json({ ok: false, error: "not_authorized" }, 403);
 
-    const body = await req.json().catch(() => ({}));
-    const action = String(body?.action ?? "") as Action;
-    const date = String(body?.date ?? "");
-    const rawReason = typeof body?.reason === "string" ? body.reason.trim().slice(0, 200) : "";
+    const body = await readJson(req);
+    allowedFields(body, ["action", "date", "reason"]);
+    const action = typeof body?.action === "string" ? body.action as Action : ("" as Action);
+    const date = typeof body?.date === "string" ? body.date : "";
+    const rawReason = typeof body?.reason === "string" ? body.reason.trim() : "";
+    if (hasControlChars(body?.reason) || rawReason.length > 200) return json({ ok: false, error: "invalid_reason" }, 400);
     const reason = REASONS.includes(rawReason) ? rawReason : (rawReason ? "Other" : null);
 
     if (!ACTIONS.includes(action)) return json({ ok: false, error: "invalid_action" }, 400);
-    if (!DATE_RE.test(date)) return json({ ok: false, error: "invalid_date" }, 400);
+    if (!validDate(date)) return json({ ok: false, error: "invalid_date" }, 400);
 
-    const { data, error } = action === "block"
-      ? await supabase.rpc("block_date", { p_date: date, p_reason: reason, p_admin_id: user.id })
-      : await supabase.rpc("unblock_date", { p_date: date, p_admin_id: user.id });
+    await throttle(supabase, "admin", user.id);
+    const { data, error } = await supabase.rpc("admin_mutation_once", {
+      p_request_id: idempotencyKey(req), p_admin_id: user.id,
+      p_operation: action, p_payload: { date, reason },
+    });
 
     if (error) {
-      console.error(`${action}_date_error`, error.message);
+      console.error(`${action}_date_error`);
       return json({ ok: false, error: "server_error" }, 500);
     }
     if (!data?.ok) {
@@ -77,7 +70,6 @@ Deno.serve(async (req: Request) => {
 
     return json({ ok: true, ...data });
   } catch (err) {
-    console.error("admin_calendar_unhandled", String(err));
-    return json({ ok: false, error: "server_error" }, 500);
+    return failure(err);
   }
 });

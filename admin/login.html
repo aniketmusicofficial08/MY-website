@@ -22,7 +22,7 @@
 
       <p class="notice" data-notice hidden></p>
 
-      <form data-login-form novalidate>
+      <form data-login-form method="post" novalidate>
         <div class="field">
           <label for="admin-email">Email</label>
           <input id="admin-email" name="email" type="email" autocomplete="username" required placeholder="you@example.com">
@@ -31,11 +31,12 @@
           <label for="admin-password">Password</label>
           <input id="admin-password" name="password" type="password" autocomplete="current-password" required placeholder="Your password">
         </div>
-        <button class="btn btn--gold btn--full" type="submit">Sign In</button>
+        <button class="btn btn--gold btn--full" type="submit" disabled>Sign In</button>
       </form>
     </div>
   </main>
 
+  <script src="vendor/supabase-2.115.0.js" integrity="sha384-g4dJ6RXMzlwNqsT4nAnfGvBuQl3A202xWbMByeEQgs+kIqhX7ZxvOwPa92UBbGmt" crossorigin="anonymous"></script>
   <script type="module" src="js/login.js"></script>
 </body>
 </html>

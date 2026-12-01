@@ -13,6 +13,7 @@ shape fails loudly instead of silently testing nothing.
 from __future__ import annotations
 
 import sys
+import shutil
 from pathlib import Path
 
 PRELUDE = (
@@ -20,7 +21,7 @@ PRELUDE = (
     "(globalThis as any).Deno = { env: { get: (k: string) => (globalThis as any).__ENV__?.[k] } };\n"
 )
 
-IMPORT_FROM = 'import { createClient } from "jsr:@supabase/supabase-js@2";'
+IMPORT_FROM = 'import { createClient } from "npm:@supabase/supabase-js@2.115.0";'
 IMPORT_TO = (
     "const createClient = (_u: string, _k: string, _o?: unknown) => "
     "(globalThis as any).__STUB_CLIENT__;"
@@ -30,6 +31,13 @@ SERVE_TO = "export const handler = (async (req: Request) => {"
 
 
 def main() -> int:
+    if sys.argv[1:] == ["--all"]:
+        for source in Path("supabase/functions").glob("*/index.ts"):
+            sys.argv = [sys.argv[0], str(source), f"tests/.build/{source.parent.name}.handler.ts"]
+            result = main()
+            if result:
+                return result
+        return 0
     if len(sys.argv) != 3:
         print("usage: build_handler.py <source.ts> <out.ts>", file=sys.stderr)
         return 2
@@ -45,11 +53,13 @@ def main() -> int:
         return 1
 
     out = src.replace(IMPORT_FROM, IMPORT_TO).replace(SERVE_FROM, SERVE_TO)
+    out = out.replace('"../_shared/', '"./_shared/')
     if "jsr:@supabase" in out or "Deno.serve" in out:
         print("FAIL: substitution left Deno-only syntax behind", file=sys.stderr)
         return 1
 
     out_path.parent.mkdir(parents=True, exist_ok=True)
+    shutil.copytree(src_path.parent.parent / "_shared", out_path.parent / "_shared", dirs_exist_ok=True)
     out_path.write_text(PRELUDE + out, encoding="utf-8")
     print(f"built {out_path.name} from {src_path} ({len(out.splitlines())} lines)")
     return 0

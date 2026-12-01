@@ -1,0 +1,12 @@
+static code security:
+  WARN  admin/js/app.js:193  innerHTML interpolates ${rows.length ? "No enquiries match your filters."} - confirm it cannot carry user input
+  WARN  supabase/functions/admin-booking/index.ts  admin endpoint uses wildcard CORS - tighten to an origin allow-list (tracked as P2)
+  WARN  supabase/functions/admin-booking/index.ts  no Content-Type enforcement on the request (tracked as P2)
+  WARN  supabase/functions/admin-calendar/index.ts  admin endpoint uses wildcard CORS - tighten to an origin allow-list (tracked as P2)
+  WARN  supabase/functions/admin-calendar/index.ts  no Content-Type enforcement on the request (tracked as P2)
+  WARN  supabase/functions/admin-feedback/index.ts  admin endpoint uses wildcard CORS - tighten to an origin allow-list (tracked as P2)
+  WARN  supabase/functions/admin-feedback/index.ts  no Content-Type enforcement on the request (tracked as P2)
+  WARN  supabase/functions/create-enquiry/index.ts  no Content-Type enforcement on the request (tracked as P2)
+  WARN  supabase/functions/create-feedback/index.ts  no Content-Type enforcement on the request (tracked as P2)
+  WARN  supabase/functions/get-availability/index.ts  no Content-Type enforcement on the request (tracked as P2)
+  PASS - no eval/new Function/document.write/outerHTML/insertAdjacentHTML sinks (10 warning(s) to review)

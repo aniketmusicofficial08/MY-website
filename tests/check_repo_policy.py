@@ -62,7 +62,7 @@ TEXT_SUFFIXES = {".html", ".js", ".mjs", ".ts", ".css", ".json", ".sql", ".md",
 
 
 def tracked_files() -> list[str]:
-    out = subprocess.run(["git", "ls-files", "-z"], cwd=ROOT, capture_output=True, text=True, check=True)
+    out = subprocess.run(["git", "ls-files", "--cached", "--others", "--exclude-standard", "-z"], cwd=ROOT, capture_output=True, text=True, check=True)
     return [p for p in out.stdout.split("\0") if p]
 
 

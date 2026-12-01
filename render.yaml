@@ -1,0 +1,114 @@
+# Render Static Site — frontend only. Supabase remains the backend.
+# https://render.com/docs/static-sites  ·  https://render.com/docs/static-site-headers
+#
+# WHY THIS FILE EXISTS
+# `_headers` is a Cloudflare Pages format. Render does NOT read it. Without the
+# `headers:` block below, the site would deploy with NO Content-Security-Policy and
+# no security headers at all, silently. `_headers` is kept in the repository so a
+# rollback to Cloudflare Pages still works, but it is inert on Render.
+#
+# DELIBERATE DIFFERENCE FROM `_headers` — X-Robots-Tag
+# The Cloudflare policy sets a blanket `X-Robots-Tag: noindex` on /* and then
+# overrides it with `all` on each public page. That fail-closed trick depends on
+# last-match-wins. Render's precedence for overlapping header paths is not something
+# this repository has verified, and if BOTH headers were emitted the page would carry
+# `noindex` and `all` simultaneously — crawlers honour the restrictive one, which
+# would de-index the entire public site. So the polarity is inverted here: public
+# paths get no X-Robots-Tag, and only /admin/* is marked noindex. Same intent,
+# no dependence on unverified precedence.
+#
+# VERIFY AFTER THE FIRST DEPLOY (do not assume):
+#   curl -sI https://<service>.onrender.com/            | grep -i -E 'content-security|x-frame|robots'
+#   curl -sI https://<service>.onrender.com/admin/login.html | grep -i -E 'content-security|cache-control|robots'
+# Expect exactly one Content-Security-Policy per response, no `noindex` on /,
+# and `no-store` plus `noindex` on /admin/*.
+
+services:
+  - type: web
+    name: aniket-patel-band
+    runtime: static
+
+    # tests/build_release.py is the existing, tested release builder. It copies only
+    # css/ js/ admin/ assets/ plus the three public pages, excludes assets/media/originals,
+    # rewrites canonical/og:url/og:image to absolute URLs, generates sitemap.xml and
+    # robots.txt, and writes the Turnstile public site key. It deliberately refuses to
+    # run without a verified HTTPS PRODUCTION_URL and a non-test TURNSTILE_SITE_KEY, so a
+    # misconfigured deploy fails the build instead of shipping placeholder values.
+    #
+    # It never copies supabase/, tests/, docs/, .github/, migrations or any .env.
+    #
+    # Uses only the Python standard library. Confirm the Render build image provides
+    # `python3`; if not, set this to the image's interpreter name.
+    buildCommand: python3 tests/build_release.py ./dist
+    staticPublishPath: ./dist
+
+    # Deploy only from the reviewed release branch. Leave autoDeploy off so a push
+    # cannot bypass the Security Gates workflow — trigger releases deliberately.
+    branch: redesign/live-in-every-frame
+    autoDeploy: false
+
+    envVars:
+      # The canonical origin, with no trailing slash. On Render this is the assigned
+      # https://<service>.onrender.com until a custom domain is attached. The builder
+      # validates the scheme and rejects a trailing slash or embedded credentials.
+      - key: PRODUCTION_URL
+        sync: false
+      # Cloudflare Turnstile PUBLIC site key. Public by design — it ships in the page.
+      # The secret key is server-side only and belongs in Supabase function secrets,
+      # never here. The builder refuses Cloudflare's 1x/2x/3x0000… test keys.
+      - key: TURNSTILE_SITE_KEY
+        sync: false
+
+    headers:
+      - path: /*
+        name: Content-Security-Policy
+        value: "default-src 'self'; script-src 'self' https://challenges.cloudflare.com; frame-src https://challenges.cloudflare.com; style-src 'self' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data:; media-src 'self'; connect-src 'self' https://ynhjbeuwfbdsrmzbpeiy.supabase.co; object-src 'none'; base-uri 'self'; frame-ancestors 'none'; form-action 'self'; upgrade-insecure-requests"
+      - path: /*
+        name: X-Content-Type-Options
+        value: nosniff
+      - path: /*
+        name: X-Frame-Options
+        value: DENY
+      - path: /*
+        name: Referrer-Policy
+        value: strict-origin-when-cross-origin
+      - path: /*
+        name: Permissions-Policy
+        value: "accelerometer=(), autoplay=(self), camera=(), display-capture=(), encrypted-media=(), geolocation=(), gyroscope=(), magnetometer=(), microphone=(), midi=(), payment=(), usb=(), xr-spatial-tracking=()"
+      - path: /*
+        name: Cross-Origin-Opener-Policy
+        value: same-origin
+      - path: /*
+        name: Cross-Origin-Resource-Policy
+        value: same-origin
+      # Render terminates TLS and serves HTTPS. max-age only, matching `_headers`:
+      # includeSubDomains and preload stay off until every subdomain is confirmed
+      # HTTPS-only, because both are effectively irreversible for the max-age window.
+      - path: /*
+        name: Strict-Transport-Security
+        value: max-age=31536000
+
+      # Fingerprinted, immutable media.
+      - path: /assets/*
+        name: Cache-Control
+        value: "public, max-age=31536000, immutable"
+
+      # Admin: never cached, never indexed. Its CSP omits challenges.cloudflare.com
+      # (no Turnstile there) and sets media-src 'none'. supabase-js is vendored under
+      # admin/vendor/ and served same-origin, so no external script origin is needed.
+      # Emitted IN ADDITION to the /* policy. Two CSP headers are enforced
+      # independently, so a resource must satisfy both - the effective admin policy is
+      # the intersection, i.e. the stricter one. That holds whether Render applies only
+      # the most specific match or every match, so it is safe without relying on
+      # unverified precedence. Without this rule admin would inherit the public policy,
+      # which allows challenges.cloudflare.com and media-src 'self' - looser than the
+      # Cloudflare policy it replaces.
+      - path: /admin/*
+        name: Content-Security-Policy
+        value: "default-src 'self'; script-src 'self'; style-src 'self' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data:; media-src 'none'; connect-src 'self' https://ynhjbeuwfbdsrmzbpeiy.supabase.co; object-src 'none'; base-uri 'self'; frame-ancestors 'none'; form-action 'self'; upgrade-insecure-requests"
+      - path: /admin/*
+        name: Cache-Control
+        value: "no-store, max-age=0"
+      - path: /admin/*
+        name: X-Robots-Tag
+        value: "noindex, nofollow, noarchive"

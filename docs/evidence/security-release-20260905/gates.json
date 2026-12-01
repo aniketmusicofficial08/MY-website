@@ -1,0 +1,220 @@
+[
+  {
+    "command": [
+      "C:\\Users\\nxtlu\\AppData\\Local\\Programs\\Python\\Python311\\python.exe",
+      "tests/check_repo_policy.py"
+    ],
+    "exitCode": 0,
+    "output": "repo policy: scanned 212 tracked files\n  WARN  large file  assets/feedback/videos/customer-feedback-01.mp4  22.77 MB  (under the 25 MB limit, watch it)\n  WARN  pre-existing raw original still tracked  assets/media/originals/photos/WhatsApp Image 2026-08-11 at 3.07.51 PM.jpeg\n  WARN  pre-existing raw original still tracked  assets/media/originals/photos/WhatsApp Image 2026-08-11 at 3.11.55 PM.jpeg\n  WARN  pre-existing raw original still tracked  assets/media/originals/photos/WhatsApp Image 2026-08-11 at 3.14.09 PM.jpeg\n  WARN  pre-existing raw original still tracked  assets/media/originals/photos/WhatsApp Image 2026-08-11 at 3.14.47 PM.jpeg\n  WARN  pre-existing raw original still tracked  assets/media/originals/photos/WhatsApp Image 2026-08-11 at 3.15.15 PM.jpeg\n  WARN  pre-existing raw original still tracked  assets/media/originals/videos/WhatsApp Video 2026-08-11 at 3.11.26 PM.mp4\n  WARN  pre-existing raw original still tracked  assets/media/originals/videos/WhatsApp Video 2026-08-11 at 3.12.43 PM.mp4\n  WARN  pre-existing raw original still tracked  assets/media/originals/videos/WhatsApp Video 2026-08-11 at 3.13.54 PM.mp4\n  WARN  pre-existing raw original still tracked  assets/media/originals/videos/WhatsApp Video 2026-08-11 at 3.16.14 PM.mp4\n  WARN  pre-existing raw original still tracked  assets/media/originals/videos/WhatsApp Video 2026-08-11 at 3.52.47 PM.mp4\n  WARN  pre-existing raw original still tracked  assets/media/originals/videos/WhatsApp Video 2026-08-11 at 3.53.07 PM.mp4\n  WARN  pre-existing raw original still tracked  assets/media/originals/videos/WhatsApp Video 2026-08-11 at 3.53.59 PM.mp4\n  WARN  pre-existing raw original still tracked  assets/media/originals/videos/WhatsApp Video 2026-08-11 at 3.55.21 PM.mp4\n  WARN  pre-existing raw original still tracked  assets/media/originals/videos/WhatsApp Video 2026-08-11 at 3.55.28 PM.mp4\n  WARN  pre-existing raw original still tracked  assets/media/originals/videos/WhatsApp Video 2026-08-11 at 3.55.48 PM.mp4\n  WARN  large file  assets/media/originals/videos/WhatsApp Video 2026-08-11 at 3.55.48 PM.mp4  20.08 MB  (under the 25 MB limit, watch it)\n  WARN  pre-existing raw original still tracked  assets/media/originals/videos/WhatsApp Video 2026-08-11 at 3.56.10 PM.mp4\n  PASS - no secrets, no forbidden paths, no oversized deployment files\n"
+  },
+  {
+    "command": [
+      "C:\\Users\\nxtlu\\AppData\\Local\\Programs\\Python\\Python311\\python.exe",
+      "tests/check_resources.py"
+    ],
+    "exitCode": 0,
+    "output": "resource integrity: 249/249 references resolve\n  PASS - no missing files, no case mismatches, no duplicate ids, no broken sprites\n"
+  },
+  {
+    "command": [
+      "C:\\Users\\nxtlu\\AppData\\Local\\Programs\\Python\\Python311\\python.exe",
+      "tests/check_code_security.py"
+    ],
+    "exitCode": 0,
+    "output": "static code security:\n  WARN  admin/js/app.js:244  innerHTML interpolates ${info.blocked ? \"disabled\" : \"\"} - confirm it cannot carry user input\n  WARN  admin/js/app.js:244  innerHTML interpolates ${info.badges.join(\"\")} - confirm it cannot carry user input\n  WARN  admin/js/app.js:244  innerHTML interpolates ${rows.length ? \"No enquiries match your filters.\"} - confirm it cannot carry user input\n  PASS - no eval/new Function/document.write/outerHTML/insertAdjacentHTML sinks (3 warning(s) to review)\n"
+  },
+  {
+    "command": [
+      "C:\\Users\\nxtlu\\AppData\\Local\\Programs\\Python\\Python311\\python.exe",
+      "tests/check_headers.py"
+    ],
+    "exitCode": 0,
+    "output": "security headers: 2 CSP policy/policies checked\n  PASS - required headers present, no unsafe-inline/unsafe-eval, no wildcard sources\n"
+  },
+  {
+    "command": [
+      "C:\\Users\\nxtlu\\AppData\\Local\\Programs\\Python\\Python311\\python.exe",
+      "tests/check_dependency_integrity.py"
+    ],
+    "exitCode": 0,
+    "output": "PASS: vendored hash, six admin SRI declarations, licences; no jsDelivr runtime import\n"
+  },
+  {
+    "command": [
+      "C:\\Users\\nxtlu\\AppData\\Local\\Programs\\Python\\Python311\\python.exe",
+      "tests/check_history_media.py"
+    ],
+    "exitCode": 0,
+    "output": "PASS: 228 historical text objects scanned; 0 pattern findings; 30 originals retained\n"
+  },
+  {
+    "command": [
+      "C:\\Program Files\\nodejs\\npm.cmd",
+      "run",
+      "test:handlers"
+    ],
+    "exitCode": 0,
+    "output": "\n> test:handlers\n> python tests/build_handler.py --all && node --experimental-strip-types tests/create-enquiry.test.mjs && node --experimental-strip-types --test tests/security-handlers.test.mjs\n\nbuilt admin-booking.handler.ts from supabase\\functions\\admin-booking\\index.ts (187 lines)\nbuilt admin-calendar.handler.ts from supabase\\functions\\admin-calendar\\index.ts (75 lines)\nbuilt admin-feedback.handler.ts from supabase\\functions\\admin-feedback\\index.ts (78 lines)\nbuilt create-enquiry.handler.ts from supabase\\functions\\create-enquiry\\index.ts (153 lines)\nbuilt create-feedback.handler.ts from supabase\\functions\\create-feedback\\index.ts (89 lines)\nbuilt get-availability.handler.ts from supabase\\functions\\get-availability\\index.ts (63 lines)\n  PASS  message 2001 chars -> 400 invalid_input/message (no silent truncation)\n  PASS  message 5000 chars -> 400 invalid_input/message\n  PASS  message exactly 2000 chars -> accepted\n  PASS  message 1 char -> accepted\n  PASS  message empty -> 400 invalid_input/message\n  PASS  eventType \"Weddings\" -> accepted\n  PASS  eventType \"Corporate Events\" -> accepted\n  PASS  eventType \"Private Parties\" -> accepted\n  PASS  eventType \"Birthdays\" -> accepted\n  PASS  eventType \"Anniversaries\" -> accepted\n  PASS  eventType \"Housewarming Ceremonies\" -> accepted\n  PASS  eventType \"Clubs\" -> accepted\n  PASS  eventType \"Cultural Events\" -> accepted\n  PASS  eventType \"Garba Night\" -> accepted\n  PASS  eventType \"Special Celebrations\" -> accepted\n  PASS  eventType \"Garba\" (not in allow-list) -> 400/eventType\n  PASS  name 1 char -> 400/name\n  PASS  name 121 chars -> 400/name\n  PASS  name 120 chars -> accepted\n  PASS  phone letters -> 400/phone\n  PASS  phone 5 digits -> 400/phone\n  PASS  phone 33 digits -> 400/phone\n  PASS  email malformed -> 400/email\n  PASS  email >254 chars -> 400/email\n  PASS  location 1 char -> 400/location\n  PASS  location 201 chars -> 400/location\n  PASS  location 200 chars -> accepted\n  PASS  date malformed -> 400/eventDate\n  PASS  date impossible 2030-02-31 -> 400/eventDate\n  PASS  phone hyphens only -> 400/phone\n  PASS  phone >15 digits -> 400/phone\n  PASS  name control char -> 400/name\n  PASS  date in past -> 400 event_date_in_past\n  PASS  GET -> 405 method_not_allowed\n  PASS  malformed JSON -> 400 invalid_json\n  PASS  body >16KB -> 413 payload_too_large\n  PASS  honeypot filled -> 200 ok, enquiryId null\n  PASS  RPC date_unavailable -> 409\n  PASS  RPC rate_limited -> 429\n  PASS  happy path -> 200 {ok:true, enquiryId}\n\n  LOCAL  PASS=40  FAIL=0\n\u2714 create-enquiry: rejects text/plain media type (17.7162ms)\n\u2714 create-enquiry: rejects application/x-www-form-urlencoded media type (0.4019ms)\n\u2714 create-enquiry: rejects multipart/form-data media type (0.4196ms)\n\u2714 create-enquiry: rejects missing media type (0.3534ms)\n\u2714 create-enquiry: accepts JSON parameters and success contract (20.2102ms)\n\u2714 create-enquiry: rejects malformed/invalid object {broken (0.4829ms)\n\u2714 create-enquiry: rejects malformed/invalid object null (0.2628ms)\n\u2714 create-enquiry: rejects malformed/invalid object [] (0.2537ms)\n\u2714 create-enquiry: rejects malformed/invalid object \"string\" (0.268ms)\n\u2714 create-enquiry: byte cap rejects Unicode and lying Content-Length (0.4998ms)\n\u2714 create-enquiry: rejects privilege injection (0.2608ms)\n\u2714 create-enquiry: direct handler is throttled (1.5803ms)\n\u2714 create-enquiry: limiter outage cannot persist or report success (0.9263ms)\n\u2714 create-enquiry: missing idempotency key fails (0.5039ms)\n\u2714 create-feedback: rejects text/plain media type (0.3091ms)\n\u2714 create-feedback: rejects application/x-www-form-urlencoded media type (0.1276ms)\n\u2714 create-feedback: rejects multipart/form-data media type (0.114ms)\n\u2714 create-feedback: rejects missing media type (0.1399ms)\n\u2714 create-feedback: accepts JSON parameters and success contract (1.7854ms)\n\u2714 create-feedback: rejects malformed/invalid object {broken (0.3078ms)\n\u2714 create-feedback: rejects malformed/invalid object null (0.1764ms)\n\u2714 create-feedback: rejects malformed/invalid object [] (0.1719ms)\n\u2714 create-feedback: rejects malformed/invalid object \"string\" (0.1372ms)\n\u2714 create-feedback: byte cap rejects Unicode and lying Content-Length (0.1776ms)\n\u2714 create-feedback: rejects privilege injection (0.2091ms)\n\u2714 create-feedback: direct handler is throttled (1.2092ms)\n\u2714 create-feedback: limiter outage cannot persist or report success (0.4667ms)\n\u2714 create-feedback: missing idempotency key fails (0.2334ms)\n\u2714 admin-booking: rejects text/plain media type (0.5525ms)\n\u2714 admin-booking: rejects application/x-www-form-urlencoded media type (0.1997ms)\n\u2714 admin-booking: rejects multipart/form-data media type (0.2124ms)\n\u2714 admin-booking: rejects missing media type (0.1404ms)\n\u2714 admin-booking: accepts JSON parameters and success contract (1.0841ms)\n\u2714 admin-booking: rejects malformed/invalid object {broken (0.2786ms)\n\u2714 admin-booking: rejects malformed/invalid object null (0.2108ms)\n\u2714 admin-booking: rejects malformed/invalid object [] (0.1545ms)\n\u2714 admin-booking: rejects malformed/invalid object \"string\" (0.1818ms)\n\u2714 admin-booking: byte cap rejects Unicode and lying Content-Length (0.2348ms)\n\u2714 admin-booking: rejects privilege injection (0.2254ms)\n\u2714 admin-booking: direct handler is throttled (0.9986ms)\n\u2714 admin-booking: limiter outage cannot persist or report success (0.5134ms)\n\u2714 admin-booking: missing idempotency key fails (0.4972ms)\n\u2714 admin-calendar: rejects text/plain media type (0.4176ms)\n\u2714 admin-calendar: rejects application/x-www-form-urlencoded media type (0.1597ms)\n\u2714 admin-calendar: rejects multipart/form-data media type (0.1433ms)\n\u2714 admin-calendar: rejects missing media type (0.1645ms)\n\u2714 admin-calendar: accepts JSON parameters and success contract (1.1284ms)\n\u2714 admin-calendar: rejects malformed/invalid object {broken (0.4717ms)\n\u2714 admin-calendar: rejects malformed/invalid object null (0.2377ms)\n\u2714 admin-calendar: rejects malformed/invalid object [] (0.2327ms)\n\u2714 admin-calendar: rejects malformed/invalid object \"string\" (0.2293ms)\n\u2714 admin-calendar: byte cap rejects Unicode and lying Content-Length (0.3086ms)\n\u2714 admin-calendar: rejects privilege injection (0.2089ms)\n\u2714 admin-calendar: direct handler is throttled (1.8565ms)\n\u2714 admin-calendar: limiter outage cannot persist or report success (1.0801ms)\n\u2714 admin-calendar: missing idempotency key fails (0.4718ms)\n\u2714 admin-feedback: rejects text/plain media type (0.4096ms)\n\u2714 admin-feedback: rejects application/x-www-form-urlencoded media type (0.3273ms)\n\u2714 admin-feedback: rejects multipart/form-data media type (0.1762ms)\n\u2714 admin-feedback: rejects missing media type (0.4351ms)\n\u2714 admin-feedback: accepts JSON parameters and success contract (2.6536ms)\n\u2714 admin-feedback: rejects malformed/invalid object {broken (0.3241ms)\n\u2714 admin-feedback: rejects malformed/invalid object null (0.1882ms)\n\u2714 admin-feedback: rejects malformed/invalid object [] (0.1331ms)\n\u2714 admin-feedback: rejects malformed/invalid object \"string\" (0.1396ms)\n\u2714 admin-feedback: byte cap rejects Unicode and lying Content-Length (0.2191ms)\n\u2714 admin-feedback: rejects privilege injection (0.1786ms)\n\u2714 admin-feedback: direct handler is throttled (1.0306ms)\n\u2714 admin-feedback: limiter outage cannot persist or report success (0.4483ms)\nget_availability_rpc_error\n\u2714 admin-feedback: missing idempotency key fails (0.3824ms)\n\u2714 create-enquiry: unauthenticated bodyless preflight has no side effects (0.6472ms)\n\u2714 create-enquiry: unexpected method fails (0.2202ms)\n\u2714 create-feedback: unauthenticated bodyless preflight has no side effects (0.1024ms)\n\u2714 create-feedback: unexpected method fails (0.103ms)\n\u2714 admin-booking: unauthenticated bodyless preflight has no side effects (0.1088ms)\n\u2714 admin-booking: unexpected method fails (0.1542ms)\n\u2714 admin-calendar: unauthenticated bodyless preflight has no side effects (0.0796ms)\n\u2714 admin-calendar: unexpected method fails (0.1001ms)\n\u2714 admin-feedback: unauthenticated bodyless preflight has no side effects (0.0744ms)\n\u2714 admin-feedback: unexpected method fails (0.1202ms)\n\u2714 get-availability: unauthenticated bodyless preflight has no side effects (0.1539ms)\n\u2714 get-availability: unexpected method fails (0.079ms)\n\u2714 admin-booking: null credential denied independently of Origin (0.1425ms)\n\u2714 admin-booking: invalid credential denied independently of Origin (0.1092ms)\n\u2714 admin-booking: expired credential denied independently of Origin (0.1142ms)\n\u2714 admin-booking: authenticated non-admin denied (0.17ms)\n\u2714 admin-booking: exact CORS rejects null (0.2201ms)\n\u2714 admin-booking: exact CORS rejects https://evil.example (0.1275ms)\n\u2714 admin-booking: exact CORS rejects https://admin.example.invalid.evil.com (0.1172ms)\n\u2714 admin-booking: exact CORS rejects http://admin.example.invalid (0.111ms)\n\u2714 admin-booking: exact CORS rejects https://admin.example.invalid:444 (0.1483ms)\n\u2714 admin-booking: exact CORS rejects http://localhost:4177 (0.1576ms)\n\u2714 admin-booking: allowed Origin preserved on authentication error (0.1391ms)\n\u2714 admin-booking: missing production config fails closed (0.126ms)\n\u2714 admin-calendar: null credential denied independently of Origin (0.0847ms)\n\u2714 admin-calendar: invalid credential denied independently of Origin (0.091ms)\n\u2714 admin-calendar: expired credential denied independently of Origin (0.1078ms)\n\u2714 admin-calendar: authenticated non-admin denied (0.1002ms)\n\u2714 admin-calendar: exact CORS rejects null (0.1209ms)\n\u2714 admin-calendar: exact CORS rejects https://evil.example (0.1085ms)\n\u2714 admin-calendar: exact CORS rejects https://admin.example.invalid.evil.com (0.1369ms)\n\u2714 admin-calendar: exact CORS rejects http://admin.example.invalid (0.1593ms)\n\u2714 admin-calendar: exact CORS rejects https://admin.example.invalid:444 (0.219ms)\n\u2714 admin-calendar: exact CORS rejects http://localhost:4177 (0.1441ms)\n\u2714 admin-calendar: allowed Origin preserved on authentication error (0.0936ms)\n\u2714 admin-calendar: missing production config fails closed (0.125ms)\n\u2714 admin-feedback: null credential denied independently of Origin (0.0774ms)\n\u2714 admin-feedback: invalid credential denied independently of Origin (0.084ms)\n\u2714 admin-feedback: expired credential denied independently of Origin (0.1144ms)\n\u2714 admin-feedback: authenticated non-admin denied (0.0957ms)\n\u2714 admin-feedback: exact CORS rejects null (0.1204ms)\n\u2714 admin-feedback: exact CORS rejects https://evil.example (0.1064ms)\n\u2714 admin-feedback: exact CORS rejects https://admin.example.invalid.evil.com (0.1496ms)\n\u2714 admin-feedback: exact CORS rejects http://admin.example.invalid (0.1566ms)\n\u2714 admin-feedback: exact CORS rejects https://admin.example.invalid:444 (0.1151ms)\n\u2714 admin-feedback: exact CORS rejects http://localhost:4177 (0.1435ms)\n\u2714 admin-feedback: allowed Origin preserved on authentication error (0.0907ms)\n\u2714 admin-feedback: missing production config fails closed (0.0769ms)\n\u2714 production origin config excludes development/wildcard/path/credentials (0.4089ms)\n\u2714 stream limit cancels before consuming the full body (1.0694ms)\n\u2714 availability GET needs no media type and projects out PII (1.3246ms)\n\u2714 availability database failure is an error (0.5335ms)\n\u2714 feedback oversized message is rejected, not silently truncated (0.2558ms)\n\u2714 admin calendar rejects impossible date and oversized reason (0.3499ms)\n\u2714 Turnstile verifies action, hostname, age, rejection/replay; no production bypass (0.7988ms)\n\u2714 forwarded IP headers do not define limiter identity (5.5375ms)\n\u2714 email uses DB-frozen payload/key; failed bookkeeping reports reconciliation (0.4338ms)\ncreate_enquiry_rpc_error\n\u2714 enquiry persistence outage after admission returns no success and sends no email (0.7584ms)\n\u2714 persisted enquiry remains success when notification is not configured (0.7472ms)\n\u2714 preflight rejects unsupported method and headers without auth or DB calls (0.3477ms)\n\u2714 hardened input guards reject invalid phone digits, control chars, and bad ranges (0.9395ms)\n\u2714 DB rate_limited propagates HTTP 429 with Retry-After and retry validates stored email (0.9848ms)\n\u2139 tests 132\n\u2139 suites 0\n\u2139 pass 132\n\u2139 fail 0\n\u2139 cancelled 0\n\u2139 skipped 0\n\u2139 todo 0\n\u2139 duration_ms 199.6176\n"
+  },
+  {
+    "command": [
+      "C:\\Program Files\\nodejs\\npm.cmd",
+      "run",
+      "check:types"
+    ],
+    "exitCode": 0,
+    "output": "\n> check:types\n> deno check supabase/functions/create-enquiry/index.ts supabase/functions/create-feedback/index.ts supabase/functions/get-availability/index.ts supabase/functions/admin-booking/index.ts supabase/functions/admin-calendar/index.ts supabase/functions/admin-feedback/index.ts\n\n\u001b[0m\u001b[32mCheck\u001b[0m supabase/functions/create-enquiry/index.ts\n\u001b[0m\u001b[32mCheck\u001b[0m supabase/functions/create-feedback/index.ts\n\u001b[0m\u001b[32mCheck\u001b[0m supabase/functions/get-availability/index.ts\n\u001b[0m\u001b[32mCheck\u001b[0m supabase/functions/admin-booking/index.ts\n\u001b[0m\u001b[32mCheck\u001b[0m supabase/functions/admin-calendar/index.ts\n\u001b[0m\u001b[32mCheck\u001b[0m supabase/functions/admin-feedback/index.ts\n"
+  },
+  {
+    "command": [
+      "node",
+      "--test",
+      "tests/release-config.test.mjs"
+    ],
+    "exitCode": 0,
+    "output": "\u2714 release config checks every declared requirement (2.5921ms)\n\u2714 release refuses wrong target, wildcard CORS, test widget and sandbox sender (0.6004ms)\n\u2139 tests 2\n\u2139 suites 0\n\u2139 pass 2\n\u2139 fail 0\n\u2139 cancelled 0\n\u2139 skipped 0\n\u2139 todo 0\n\u2139 duration_ms 65.2501\n"
+  },
+  {
+    "command": [
+      "C:\\Users\\nxtlu\\AppData\\Local\\Programs\\Python\\Python311\\python.exe",
+      "tests/test_release_build.py"
+    ],
+    "exitCode": 0,
+    "output": "PASS: public artifact generated; source originals, backend, tests and credentials excluded\n..\n----------------------------------------------------------------------\nRan 2 tests in 0.853s\n\nOK\n"
+  },
+  {
+    "command": [
+      "C:\\Program Files\\nodejs\\npm.cmd",
+      "audit",
+      "--json"
+    ],
+    "exitCode": 0,
+    "output": "{\n  \"auditReportVersion\": 2,\n  \"vulnerabilities\": {},\n  \"metadata\": {\n    \"vulnerabilities\": {\n      \"info\": 0,\n      \"low\": 0,\n      \"moderate\": 0,\n      \"high\": 0,\n      \"critical\": 0,\n      \"total\": 0\n    },\n    \"dependencies\": {\n      \"prod\": 1,\n      \"dev\": 75,\n      \"optional\": 41,\n      \"peer\": 0,\n      \"peerOptional\": 0,\n      \"total\": 75\n    }\n  }\n}\n"
+  },
+  {
+    "command": [
+      "node",
+      "--check",
+      "js\\booking-security-config.js"
+    ],
+    "exitCode": 0,
+    "output": ""
+  },
+  {
+    "command": [
+      "node",
+      "--check",
+      "js\\booking.js"
+    ],
+    "exitCode": 0,
+    "output": ""
+  },
+  {
+    "command": [
+      "node",
+      "--check",
+      "js\\challenge.js"
+    ],
+    "exitCode": 0,
+    "output": ""
+  },
+  {
+    "command": [
+      "node",
+      "--check",
+      "js\\feedback.js"
+    ],
+    "exitCode": 0,
+    "output": ""
+  },
+  {
+    "command": [
+      "node",
+      "--check",
+      "js\\gallery.js"
+    ],
+    "exitCode": 0,
+    "output": ""
+  },
+  {
+    "command": [
+      "node",
+      "--check",
+      "js\\inquiry-chat.js"
+    ],
+    "exitCode": 0,
+    "output": ""
+  },
+  {
+    "command": [
+      "node",
+      "--check",
+      "js\\main.js"
+    ],
+    "exitCode": 0,
+    "output": ""
+  },
+  {
+    "command": [
+      "node",
+      "--check",
+      "js\\media.js"
+    ],
+    "exitCode": 0,
+    "output": ""
+  },
+  {
+    "command": [
+      "node",
+      "--check",
+      "js\\motion.js"
+    ],
+    "exitCode": 0,
+    "output": ""
+  },
+  {
+    "command": [
+      "node",
+      "--check",
+      "js\\shell.js"
+    ],
+    "exitCode": 0,
+    "output": ""
+  },
+  {
+    "command": [
+      "node",
+      "--check",
+      "js\\supabase-config.js"
+    ],
+    "exitCode": 0,
+    "output": ""
+  },
+  {
+    "command": [
+      "node",
+      "--check",
+      "admin\\js\\app.js"
+    ],
+    "exitCode": 0,
+    "output": ""
+  },
+  {
+    "command": [
+      "node",
+      "--check",
+      "admin\\js\\core.js"
+    ],
+    "exitCode": 0,
+    "output": ""
+  },
+  {
+    "command": [
+      "node",
+      "--check",
+      "admin\\js\\login.js"
+    ],
+    "exitCode": 0,
+    "output": ""
+  }
+]

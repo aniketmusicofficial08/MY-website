@@ -53,7 +53,7 @@ function detailGrid(row) {
 function emailFlag(row) {
   if (row.status !== "approved") return "";
   const map = {
-    sent: ["badge--approved", "✓", "Confirmation email sent"],
+    sent: ["badge--approved", "✓", "Confirmation email accepted by provider"],
     failed: ["badge--warn", "!", "Confirmation email failed"],
     not_configured: ["badge--pending", "!", "Confirmation email not configured"],
   };
@@ -83,16 +83,21 @@ function enquiryCard(row, actionsHtml) {
     </article>`;
 }
 
-async function runAction(fnName, payload, successMessage, reload) {
-  const result = await callFn(fnName, payload);
-  if (result.ok) {
-    notice(successMessage(result), "success");
-  } else {
-    notice(errorText(result.error), "error");
+async function runAction(fnName, payload, successMessage, reload, triggerBtn = null) {
+  if (triggerBtn) triggerBtn.disabled = true;
+  try {
+    const result = await callFn(fnName, payload);
+    if (result.ok) {
+      notice(successMessage(result), "success");
+    } else {
+      notice(errorText(result.error), "error");
+    }
+    await reload();
+    await refreshPendingBadge();
+    return result;
+  } finally {
+    if (triggerBtn && triggerBtn.isConnected) triggerBtn.disabled = false;
   }
-  await reload();
-  await refreshPendingBadge();
-  return result;
 }
 
 /* --------------------------------------------------------------- dashboard */
@@ -104,37 +109,45 @@ async function initDashboard() {
     const { count, error } = await build(
       supabase.from("booking_enquiries").select("id", { count: "exact", head: true }),
     );
-    return error ? 0 : (count ?? 0);
+    return error ? null : (count ?? 0);
   };
+
+  const blocksCount = supabase.from("calendar_blocks")
+    .select("id", { count: "exact", head: true })
+    .eq("active", true).gte("blocked_date", today)
+    .then(({ count, error }) => (error ? null : (count ?? 0)));
 
   const [pending, approved, upcoming, blocked, emailIssues] = await Promise.all([
     countOf((q) => q.eq("status", "pending")),
     countOf((q) => q.eq("status", "approved")),
     countOf((q) => q.eq("status", "approved").gte("event_date", today)),
-    supabase.from("calendar_blocks")
-      .select("id", { count: "exact", head: true })
-      .eq("active", true).gte("blocked_date", today)
-      .then(({ count }) => count ?? 0),
+    blocksCount,
     countOf((q) => q.eq("status", "approved").eq("approval_email_status", "failed")),
   ]);
 
-  $("[data-stat-pending]").textContent = pending;
-  $("[data-stat-approved]").textContent = approved;
-  $("[data-stat-upcoming]").textContent = upcoming;
-  $("[data-stat-blocked]").textContent = blocked;
+  if ([pending, approved, upcoming, blocked, emailIssues].some((v) => v === null)) {
+    notice("Some dashboard counts could not be loaded.", "error");
+  }
+
+  $("[data-stat-pending]").textContent = pending ?? "–";
+  $("[data-stat-approved]").textContent = approved ?? "–";
+  $("[data-stat-upcoming]").textContent = upcoming ?? "–";
+  $("[data-stat-blocked]").textContent = blocked ?? "–";
 
   const alertCard = $("[data-stat-email-card]");
-  if (emailIssues > 0) {
+  if ((emailIssues ?? 0) > 0) {
     $("[data-stat-email]").textContent = emailIssues;
     alertCard.hidden = false;
   }
 
-  const { data: recent } = await supabase
+  const { data: recent, error: recentError } = await supabase
     .from("booking_enquiries")
     .select(ENQUIRY_FIELDS)
     .eq("status", "pending")
     .order("created_at", { ascending: false })
     .limit(5);
+
+  if (recentError) notice("Could not load latest enquiries.", "error");
 
   const list = $("[data-recent]");
   list.innerHTML = (recent ?? []).length
@@ -151,25 +164,63 @@ async function initEnquiries() {
   const typeFilter = $("[data-filter-type]");
   const sort = $("[data-sort]");
   let rows = [];
+  const reservedByDate = new Map();
+  const blockedByDate = new Map();
+  const pendingByDate = new Map();
 
   typeFilter.innerHTML = `<option value="">All event types</option>` +
     EVENT_TYPES.map((t) => `<option value="${esc(t)}">${esc(t)}</option>`).join("");
 
   async function load() {
-    const { data, error } = await supabase
-      .from("booking_enquiries")
-      .select(ENQUIRY_FIELDS)
-      .eq("status", "pending");
-    if (error) {
+    reservedByDate.clear();
+    blockedByDate.clear();
+    pendingByDate.clear();
+
+    const [enqRes, resRes, blkRes] = await Promise.all([
+      supabase.from("booking_enquiries").select(ENQUIRY_FIELDS).eq("status", "pending"),
+      supabase.from("booking_reservations")
+        .select("reserved_date, booking_enquiries(name)")
+        .eq("active", true),
+      supabase.from("calendar_blocks").select("blocked_date, reason").eq("active", true),
+    ]);
+
+    if (enqRes.error) {
       notice("Could not load enquiries.", "error");
       rows = [];
     } else {
-      rows = data ?? [];
+      rows = enqRes.data ?? [];
+      rows.forEach((row) => {
+        pendingByDate.set(row.event_date, (pendingByDate.get(row.event_date) ?? 0) + 1);
+      });
+      if (resRes.error || blkRes.error) {
+        notice("Enquiries loaded, but calendar conflict status could not be refreshed.", "error");
+      } else {
+        (resRes.data ?? []).forEach((r) =>
+          reservedByDate.set(r.reserved_date, r.booking_enquiries?.name ?? "Booked"));
+        (blkRes.data ?? []).forEach((b) =>
+          blockedByDate.set(b.blocked_date, b.reason ?? "Unavailable"));
+      }
     }
     render();
   }
 
+  function conflictInfo(row, today) {
+    const reservedBy = reservedByDate.get(row.event_date);
+    const blockedReason = blockedByDate.get(row.event_date);
+    const competing = pendingByDate.get(row.event_date) ?? 1;
+    const isPast = row.event_date < today;
+    const badges = [];
+    if (isPast) badges.push(`<span class="badge badge--warn">Past date</span>`);
+    else if (reservedBy) badges.push(`<span class="badge badge--warn">Booked: ${esc(reservedBy)}</span>`);
+    else if (blockedReason) badges.push(`<span class="badge badge--warn">Blocked: ${esc(blockedReason)}</span>`);
+    if (!isPast && competing > 1) {
+      badges.push(`<span class="badge badge--conflict">${competing} pending for this date</span>`);
+    }
+    return { blocked: isPast || Boolean(reservedBy) || Boolean(blockedReason), competing, badges };
+  }
+
   function render() {
+    const today = todayIST();
     const term = search.value.trim().toLowerCase();
     const type = typeFilter.value;
 
@@ -191,9 +242,13 @@ async function initEnquiries() {
     $("[data-count]").textContent = `${view.length} of ${rows.length}`;
 
     list.innerHTML = view.length
-      ? view.map((row) => enquiryCard(row, `
-          <button class="btn btn--gold btn--sm" type="button" data-approve="${esc(row.id)}">Approve Booking</button>
-          <button class="btn btn--danger btn--sm" type="button" data-deny="${esc(row.id)}">Deny Enquiry</button>`)).join("")
+      ? view.map((row) => {
+        const info = conflictInfo(row, today);
+        return enquiryCard(row, `
+          <button class="btn btn--gold btn--sm" type="button" data-approve="${esc(row.id)}" ${info.blocked ? "disabled" : ""}>Approve Booking</button>
+          <button class="btn btn--danger btn--sm" type="button" data-deny="${esc(row.id)}">Deny Enquiry</button>
+          ${info.badges.join("")}`);
+      }).join("")
       : `<p class="empty">${rows.length ? "No enquiries match your filters." : "No new enquiries right now."}</p>`;
   }
 
@@ -202,12 +257,19 @@ async function initEnquiries() {
   sort.addEventListener("change", render);
 
   list.addEventListener("click", async (event) => {
-    const approveId = event.target.closest("[data-approve]")?.dataset.approve;
-    const denyId = event.target.closest("[data-deny]")?.dataset.deny;
+    const approveBtn = event.target.closest("[data-approve]");
+    const denyBtn = event.target.closest("[data-deny]");
+    const approveId = approveBtn?.dataset.approve;
+    const denyId = denyBtn?.dataset.deny;
     const row = rows.find((r) => r.id === (approveId || denyId));
     if (!row) return;
 
     if (approveId) {
+      if (approveBtn.disabled) return;
+      const competing = pendingByDate.get(row.event_date) ?? 1;
+      const conflictNote = competing > 1
+        ? `<li><strong>Conflict warning:</strong> ${competing - 1} other pending enquiry(s) on ${esc(fmtEventDate(row.event_date))} cannot be approved once this date is reserved.</li>`
+        : "";
       const confirmed = await confirmModal({
         title: "Approve this booking?",
         summary: [
@@ -222,18 +284,21 @@ async function initEnquiries() {
                  <li>Move the enquiry to Approved Bookings</li>
                  <li>Make this date unavailable publicly</li>
                  <li>Email the confirmation to <strong>${esc(row.email)}</strong></li>
+                 ${conflictNote}
                </ul>`,
         confirmLabel: "Confirm Approval",
       });
       if (!confirmed) return;
 
       await runAction("admin-booking", { action: "approve", enquiryId: row.id }, (res) => {
-        if (res.emailStatus === "sent") return `Booking approved. Confirmation email sent to ${row.email}.`;
+        if (res.emailStatus === "sent") return `Booking approved. Email provider accepted the confirmation for ${row.email}.`;
+        if (res.emailStatus === "in_progress") return "Booking approved and reserved. The email attempt is already in progress.";
+        if (res.emailStatus === "reconciliation_required") return "Booking approved and reserved. Email delivery needs review before another send can be attempted.";
         if (res.emailStatus === "not_configured") {
           return `Booking approved and the date is reserved. The confirmation email was not sent because email delivery is not configured yet.`;
         }
         return `Booking approved and the date is reserved, but the confirmation email failed. You can retry it from the Approved page.`;
-      }, load);
+      }, load, approveBtn);
       return;
     }
 
@@ -257,7 +322,7 @@ async function initEnquiries() {
       if (!confirmed) return;
 
       await runAction("admin-booking", { action: "deny", enquiryId: row.id },
-        () => "Enquiry denied.", load);
+        () => "Enquiry denied.", load, denyBtn);
     }
   });
 
@@ -304,8 +369,10 @@ async function initApproved() {
   }
 
   list.addEventListener("click", async (event) => {
-    const cancelId = event.target.closest("[data-cancel]")?.dataset.cancel;
-    const retryId = event.target.closest("[data-retry]")?.dataset.retry;
+    const cancelBtn = event.target.closest("[data-cancel]");
+    const retryBtn = event.target.closest("[data-retry]");
+    const cancelId = cancelBtn?.dataset.cancel;
+    const retryId = retryBtn?.dataset.retry;
     const row = rows.find((r) => r.id === (cancelId || retryId));
     if (!row) return;
 
@@ -330,7 +397,7 @@ async function initApproved() {
       if (!confirmed) return;
 
       await runAction("admin-booking", { action: "cancel", enquiryId: row.id },
-        () => `Booking cancelled. ${fmtEventDate(row.event_date)} is available again.`, load);
+        () => `Booking cancelled. ${fmtEventDate(row.event_date)} is available again.`, load, cancelBtn);
       return;
     }
 
@@ -340,7 +407,7 @@ async function initApproved() {
         (res) => res.emailStatus === "sent"
           ? `Confirmation email sent to ${row.email}.`
           : `Email could not be sent (${res.emailStatus}). The booking and its reservation are unchanged.`,
-        load);
+        load, retryBtn);
       if (result.ok && result.emailStatus !== "sent") notice(
         `Email could not be sent (${result.emailStatus}). The booking and its reservation are unchanged.`,
         "error");
@@ -390,20 +457,25 @@ async function initCalendar() {
 
   const reserved = new Map();   // iso -> enquiry name
   const blocked = new Map();    // iso -> reason
+  const pendingCount = new Map(); // iso -> pending enquiry count
 
   async function load() {
     const from = isoOf(year, month, 1);
     const to = isoOf(year, month, daysInMonth(year, month));
     reserved.clear();
     blocked.clear();
+    pendingCount.clear();
 
-    const [res, blk] = await Promise.all([
+    const [res, blk, pend] = await Promise.all([
       supabase.from("booking_reservations")
         .select("reserved_date, enquiry_id, booking_enquiries(name, event_type)")
         .eq("active", true).gte("reserved_date", from).lte("reserved_date", to),
       supabase.from("calendar_blocks")
         .select("blocked_date, reason")
         .eq("active", true).gte("blocked_date", from).lte("blocked_date", to),
+      supabase.from("booking_enquiries")
+        .select("event_date")
+        .eq("status", "pending").gte("event_date", from).lte("event_date", to),
     ]);
 
     if (res.error || blk.error) {
@@ -412,6 +484,10 @@ async function initCalendar() {
     }
     (res.data ?? []).forEach((r) => reserved.set(r.reserved_date, r.booking_enquiries?.name ?? "Booked"));
     (blk.data ?? []).forEach((b) => blocked.set(b.blocked_date, b.reason ?? "Unavailable"));
+    if (!pend.error) {
+      (pend.data ?? []).forEach((p) =>
+        pendingCount.set(p.event_date, (pendingCount.get(p.event_date) ?? 0) + 1));
+    }
     render();
   }
 
@@ -438,17 +514,20 @@ async function initCalendar() {
       else if (reserved.has(iso)) { state = "booked"; tag = "Booked"; }
       else if (blocked.has(iso)) { state = "blocked"; tag = blocked.get(iso); }
 
+      const pending = state === "available" ? (pendingCount.get(iso) ?? 0) : 0;
       const label = state === "booked"
         ? `${fmtEventDate(iso)}, booked by ${reserved.get(iso)}`
-        : `${fmtEventDate(iso)}, ${state}`;
+        : pending > 0
+          ? `${fmtEventDate(iso)}, ${state}, ${pending} pending enquiries`
+          : `${fmtEventDate(iso)}, ${state}`;
 
       cells.push(`
-        <button class="cal-day cal-day--${state}" type="button"
+        <button class="cal-day cal-day--${state}${pending > 0 ? " cal-day--has-pending" : ""}" type="button"
                 data-date="${iso}" data-state="${state}"
                 ${state === "past" || state === "booked" ? "disabled" : ""}
                 aria-label="${esc(label)}">
           <span class="cal-day__num">${day}</span>
-          ${tag ? `<span class="cal-day__tag">${esc(tag)}</span>` : ""}
+          ${tag ? `<span class="cal-day__tag">${esc(pending > 0 ? `${pending} pending` : tag)}</span>` : ""}
         </button>`);
     }
 
@@ -472,11 +551,16 @@ async function initCalendar() {
     const { date, state } = button.dataset;
 
     if (state === "available") {
+      const pending = pendingCount.get(date) ?? 0;
+      const pendingNote = pending > 0
+        ? `<p><strong>Notice:</strong> ${pending} pending enquiry(s) exist on this date and will be prevented from approval while blocked.</p>`
+        : "";
       const confirmed = await confirmModal({
         title: "Block this date?",
         summary: [["Date", fmtEventDate(date)]],
         body: `<p>Blocking makes this date unavailable on the public calendar, so visitors
                  cannot request it.</p>
+               ${pendingNote}
                <div class="field field--modal">
                  <label for="block-reason">Internal reason (optional)</label>
                  <select id="block-reason" data-block-reason>
@@ -493,7 +577,7 @@ async function initCalendar() {
 
       const reason = document.querySelector("[data-block-reason]")?.value ?? "";
       await runAction("admin-calendar", { action: "block", date, reason },
-        () => `${fmtEventDate(date)} is now blocked.`, load);
+        () => `${fmtEventDate(date)} is now blocked.`, load, button);
       return;
     }
 
@@ -510,7 +594,7 @@ async function initCalendar() {
       await runAction("admin-calendar", { action: "unblock", date }, (res) =>
         res.still_reserved
           ? `${fmtEventDate(date)} is unblocked but stays booked by an approved booking.`
-          : `${fmtEventDate(date)} is available again.`, load);
+          : `${fmtEventDate(date)} is available again.`, load, button);
     }
   });
 
@@ -539,5 +623,4 @@ const PAGES = {
     notice("Something went wrong loading this page.", "error");
   }
 })();
-
 

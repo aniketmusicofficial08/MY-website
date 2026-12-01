@@ -25,6 +25,7 @@
   <link rel="stylesheet" href="css/booking.css?v=20260905-r1">
   <link rel="stylesheet" href="css/motion.css?v=20260905-r1">
   <link rel="stylesheet" href="css/pages/home.css?v=20260905-r1">
+  <link rel="stylesheet" href="css/inquiry-chat.css?v=20260905-r1">
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
@@ -579,6 +580,8 @@
               </label>
             </div>
 
+            <div data-booking-challenge></div>
+            <p class="form-note" data-challenge-status role="status" hidden></p>
             <button class="button button--amber btn-magnetic" type="submit">
               Check Availability &amp; Send Enquiry ↗
             </button>
@@ -617,7 +620,6 @@
             </div>
           </div>
         </div>
-      </div>
       </div>
     </section>
 
@@ -769,7 +771,10 @@
   <script src="js/shell.js?v=20260905-r1" defer></script>
   <script src="js/motion.js?v=20260905-r1" defer></script>
   <script src="js/main.js?v=20260905-r1" defer></script>
-  <script src="js/booking.js?v=20260905-r1" defer></script>
+  <script src="js/booking-security-config.js" defer></script>
+  <script src="js/challenge.js" defer></script>
+  <script src="js/booking.js?v=20260905-security" defer></script>
   <script src="js/gallery.js?v=20260905-r1" defer></script>
+  <script src="js/inquiry-chat.js?v=20260905-r1" defer></script>
 </body>
 </html>

@@ -9,6 +9,11 @@
   --busy-soft: rgba(196, 96, 76, 0.16);
   --blocked: #8f7c4a;
   --blocked-soft: rgba(143, 124, 74, 0.18);
+  --bg-stage-charcoal: var(--char-soft);
+  --bg-stage-elevated: var(--char-lift);
+  --type-caps: var(--t-label);
+  --text-dim: var(--on-char-dim);
+  --accent-amber-glow: rgba(217, 145, 59, 0.45);
 }
 
 /* Honeypot field — hidden offscreen for spam prevention */

@@ -62,8 +62,11 @@
     "July", "August", "September", "October", "November", "December"];
   const WEEKDAYS = ["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"];
   const MAX_MONTHS_AHEAD = 24;
+  const AVAILABILITY_TTL_MS = 60_000;
+  const DRAFT_STORAGE_KEY = "apb_inquiry_draft";
   const EMAIL_RE = /^[^@\s]+@[^@\s]+\.[A-Za-z]{2,}$/;
   const DATE_RE = /^\d{4}-\d{2}-\d{2}$/;
+  const CONTROL_MULTI_RE = /[\u0000-\u0008\u000B\u000C\u000E-\u001F\u007F]/;
   /* The closed set of day states this calendar can render. */
   const CAL_STATUSES = new Set(["available", "booked", "blocked", "past", "loading"]);
 
@@ -71,15 +74,27 @@
   const isoOf = (y, m, d) => `${y}-${pad(m + 1)}-${pad(d)}`;
   const monthKey = (y, m) => `${y}-${pad(m + 1)}`;
   const daysInMonth = (y, m) => new Date(y, m + 1, 0).getDate();
+  const validIsoDate = (iso) => {
+    if (!DATE_RE.test(iso)) return false;
+    const parsed = new Date(`${iso}T00:00:00Z`);
+    return !Number.isNaN(parsed.getTime()) && parsed.toISOString().slice(0, 10) === iso;
+  };
+  const addDaysIso = (iso, days) => {
+    const parsed = new Date(`${iso}T00:00:00Z`);
+    parsed.setUTCDate(parsed.getUTCDate() + days);
+    return parsed.toISOString().slice(0, 10);
+  };
 
   const availability = new Map();
-  const loadedMonths = new Set();
+  const loadedMonths = new Map();
   let today = null;
   let viewYear;
   let viewMonth;
   let selected = "";
   let rovingDate = "";
   let submitting = false;
+  let requestPayload = "";
+  let requestId = "";
 
   const localToday = () => {
     const d = new Date();
@@ -114,7 +129,8 @@
 
   async function loadMonth(year, month, { force = false } = {}) {
     const key = monthKey(year, month);
-    if (!force && loadedMonths.has(key)) return;
+    const loadedAt = loadedMonths.get(key) ?? 0;
+    if (!force && loadedAt && (Date.now() - loadedAt) < AVAILABILITY_TTL_MS) return;
 
     const from = isoOf(year, month, 1);
     const to = isoOf(year, month, daysInMonth(year, month));
@@ -133,14 +149,21 @@
        malformed or hostile payload can never reach the DOM. Anything else is
        recorded as "blocked", which fails closed: an unknown day is offered as
        unavailable rather than bookable. */
-    if (typeof data.today === "string" && DATE_RE.test(data.today)) today = data.today;
+    if (typeof data.today === "string" && validIsoDate(data.today)) {
+      today = data.today;
+      const [ty, tm] = today.split("-").map(Number);
+      if (monthsFromToday(viewYear, viewMonth) < 0) {
+        viewYear = ty;
+        viewMonth = tm - 1;
+      }
+    }
     if (Array.isArray(data.days)) {
       data.days.forEach((day) => {
         if (!day || typeof day.date !== "string" || !DATE_RE.test(day.date)) return;
         availability.set(day.date, CAL_STATUSES.has(day.status) ? day.status : "blocked");
       });
     }
-    loadedMonths.add(key);
+    loadedMonths.set(key, Date.now());
   }
 
   async function showMonth(year, month, opts = {}) {
@@ -401,7 +424,14 @@
     date_unavailable: "That date is no longer available. Please choose another date.",
     event_date_in_past: "Please choose a date in the future.",
     event_date_too_far: "Please choose a date within the next two years.",
+    idempotency_conflict: "Your details changed while retrying. Please review and submit again.",
+    challenge_required: "Please complete verification above before sending.",
+    challenge_failed: "Verification check did not pass. Please try again.",
+    challenge_unavailable: "Verification service is temporarily unavailable. Please retry or use WhatsApp.",
+    challenge_not_configured: "Online verification is unavailable. Please use the phone or WhatsApp links below.",
     payload_too_large: "Your message is too long. Please shorten it and try again.",
+    request_timeout: "Request timed out. Your details are still here; please try again.",
+    invalid_input: "Please check your details and try again.",
     server_error: "Something went wrong on our end. Please try again in a moment.",
   };
 
@@ -421,13 +451,20 @@
   }
 
   function validate(values) {
-    if (values.name.length < 2) return "name";
-    if (!/^[\d+()\-\s]{6,32}$/.test(values.phone)) return "phone";
-    if (!EMAIL_RE.test(values.email)) return "email";
+    if (values.name.length < 2 || values.name.length > 120 || CONTROL_MULTI_RE.test(values.name)) return "name";
+    const digits = values.phone.replace(/\D/g, "").length;
+    if (!/^[\d+()\-\s]{6,32}$/.test(values.phone) || digits < 6 || digits > 15) return "phone";
+    if (values.email.length > 254 || !EMAIL_RE.test(values.email)) return "email";
     if (!values.eventType) return "eventType";
-    if (!/^\d{4}-\d{2}-\d{2}$/.test(values.eventDate)) return "eventDate";
-    if (values.location.length < 2) return "location";
-    if (values.message.length < 1) return "message";
+    if (!validIsoDate(values.eventDate) || values.eventDate < today || values.eventDate > addDaysIso(today, 730)) {
+      return "eventDate";
+    }
+    if (values.location.length < 2 || values.location.length > 200 || CONTROL_MULTI_RE.test(values.location)) {
+      return "location";
+    }
+    if (values.message.length < 1 || values.message.length > 2000 || CONTROL_MULTI_RE.test(values.message)) {
+      return "message";
+    }
     return null;
   }
 
@@ -451,7 +488,10 @@
     if (eventTypeInput) eventTypeInput.value = "";
     // Must match the initial label and the placeholder option, or "Send another
     // enquiry" leaves the control reading differently from a fresh page load.
-    if (eventTypeLabel) eventTypeLabel.textContent = "Select an event occasion";
+    if (eventTypeLabel) {
+      eventTypeLabel.textContent = "Select an event occasion";
+      eventTypeLabel.classList.remove("is-set");
+    }
     form.querySelectorAll('#event-type-list [role="option"]').forEach((option, index) => {
       option.setAttribute("aria-selected", String(index === 0));
     });
@@ -480,14 +520,25 @@
     setStatus("Sending your enquiry…", "busy");
 
     try {
+      const payload = JSON.stringify(values);
+      if (requestPayload !== payload || !requestId) {
+        requestPayload = payload;
+        requestId = crypto.randomUUID();
+      }
+      const turnstileToken = await window.BOOKING_CHALLENGE?.getToken();
+      if (!turnstileToken) {
+        setStatus("Please complete verification above. If it cannot load, use the phone or WhatsApp contact links below.", "error");
+        return;
+      }
       const res = await fetch(`${cfg.functionsUrl}/create-enquiry`, {
         method: "POST",
-        headers: { "Content-Type": "application/json", apikey: cfg.publishableKey },
-        body: JSON.stringify(values),
+        headers: { "Content-Type": "application/json", apikey: cfg.publishableKey, "Idempotency-Key": requestId },
+        body: JSON.stringify({ ...values, turnstileToken }),
       });
       const data = await res.json().catch(() => null);
 
       if (res.ok && data?.ok) {
+        requestId = "";
         setStatus("", null);
         showSuccess(values);
         resetForm();
@@ -495,6 +546,15 @@
       }
 
       const code = data?.error;
+      if (res.status === 429) {
+        setStatus(`Please wait ${Number(data?.retryAfter) || 60} seconds before trying again. Your details are retained.`, "error");
+        return;
+      }
+      // Keep the idempotency key only for transient retries (408/429/5xx). Non-retryable
+      // 4xx outcomes must get a fresh key so edits or unblocked dates are never stuck on replay.
+      if (res.status >= 400 && res.status < 500 && res.status !== 408) {
+        requestId = "";
+      }
       if (code === "date_unavailable") {
         clearDate();
         availability.clear();
@@ -514,6 +574,7 @@
     } catch {
       setStatus("We could not reach the server. Please check your connection and try again.", "error");
     } finally {
+      window.BOOKING_CHALLENGE?.reset();
       submitting = false;
       if (submitBtn) {
         submitBtn.disabled = false;
@@ -557,6 +618,61 @@
 
     form.querySelector('[name="name"]')?.focus();
   });
+
+  function applyDraft(draft) {
+    if (!draft || typeof draft !== "object") return;
+    if (shell) shell.dataset.state = "form";
+
+    if (typeof draft.eventType === "string" && draft.eventType.trim()) {
+      const targetType = draft.eventType.trim();
+      const options = [...form.querySelectorAll('#event-type-list [role="option"]')];
+      const match = options.find((opt) => (opt.dataset.value || opt.textContent.trim()) === targetType);
+      if (match && eventTypeInput && eventTypeLabel) {
+        eventTypeInput.value = targetType;
+        eventTypeLabel.textContent = match.textContent.trim();
+        eventTypeLabel.classList.add("is-set");
+        eventTypeTrigger?.removeAttribute("aria-invalid");
+        options.forEach((opt) => opt.setAttribute("aria-selected", String(opt === match)));
+      }
+    }
+
+    if (typeof draft.eventDate === "string" && validIsoDate(draft.eventDate) && draft.eventDate >= today) {
+      const [dy, dm] = draft.eventDate.split("-").map(Number);
+      const offset = monthsFromToday(dy, dm - 1);
+      if (offset >= 0 && offset <= MAX_MONTHS_AHEAD) {
+        viewYear = dy;
+        viewMonth = dm - 1;
+        selected = draft.eventDate;
+        if (dateInput) dateInput.value = selected;
+        if (dateLabel) {
+          dateLabel.textContent = prettyDate(selected);
+          dateLabel.classList.add("is-set");
+        }
+        trigger?.removeAttribute("aria-invalid");
+      }
+    }
+
+    [["location", 200], ["name", 120], ["phone", 32], ["email", 254], ["message", 2000]].forEach(([field, max]) => {
+      const val = typeof draft[field] === "string" ? draft[field].trim() : "";
+      const input = form.querySelector(`[name="${field}"]`);
+      if (val && input) input.value = val.slice(0, max);
+    });
+
+    setStatus("", null);
+    updateStepper(computeActiveStep());
+    const nextMissing = validate(readForm());
+    if (nextMissing) focusField(nextMissing);
+  }
+
+  document.addEventListener("apb:prefill-booking", (event) => applyDraft(event.detail));
+
+  try {
+    const rawDraft = sessionStorage.getItem(DRAFT_STORAGE_KEY);
+    if (rawDraft) {
+      sessionStorage.removeItem(DRAFT_STORAGE_KEY);
+      applyDraft(JSON.parse(rawDraft));
+    }
+  } catch { /* ignore unavailable or corrupt session storage */ }
 
   // Availability is intentionally loaded on deliberate calendar interaction.
   // This keeps the initial page free of an unnecessary Edge Function request.

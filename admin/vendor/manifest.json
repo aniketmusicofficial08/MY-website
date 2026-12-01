@@ -1,0 +1,8 @@
+{
+  "file": "admin/vendor/supabase-2.115.0.js",
+  "package": "@supabase/supabase-js",
+  "version": "2.115.0",
+  "integrity": "sha384-g4dJ6RXMzlwNqsT4nAnfGvBuQl3A202xWbMByeEQgs+kIqhX7ZxvOwPa92UBbGmt",
+  "source": "https://registry.npmjs.org/@supabase/supabase-js/-/supabase-js-2.115.0.tgz",
+  "build": "node tests/build_vendor.mjs"
+}

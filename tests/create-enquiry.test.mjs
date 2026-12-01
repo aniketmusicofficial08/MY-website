@@ -14,10 +14,13 @@
  *   python tests/build_handler.py supabase/functions/create-enquiry/index.ts  *          tests/.build/create-enquiry.handler.ts
  */
 const LIVE_URL = process.argv[2] || null;
+if (LIVE_URL) throw new Error("This suite is handler-only. Use the guarded disposable database runner for integration.");
 
 let rpcResult = { data: { ok: true, enquiry_id: "00000000-0000-4000-8000-000000000001" }, error: null };
-globalThis.__ENV__ = { SUPABASE_URL: "http://stub", SUPABASE_SERVICE_ROLE_KEY: "stub" };
-globalThis.__STUB_CLIENT__ = { rpc: async () => rpcResult };
+globalThis.__ENV__ = { SUPABASE_URL: "http://127.0.0.1:54321", SUPABASE_SERVICE_ROLE_KEY: "stub",
+  APP_ENV: "development", TURNSTILE_MODE: "disabled", ABUSE_HMAC_KEY: "x".repeat(32) };
+globalThis.__STUB_CLIENT__ = { rpc: async (name) => name === "consume_request_limit"
+  ? { data: { allowed: true }, error: null } : rpcResult };
 
 let handler = null;
 if (!LIVE_URL) handler = (await import("./.build/create-enquiry.handler.ts")).handler;
@@ -36,7 +39,7 @@ async function call(bodyObj, method = "POST", raw) {
   const payload = raw !== undefined ? raw : JSON.stringify(bodyObj);
   const init = {
     method,
-    headers: { "Content-Type": "application/json" },
+    headers: { "Content-Type": "application/json", "Idempotency-Key": crypto.randomUUID() },
     body: method === "POST" ? payload : undefined,
   };
   const res = LIVE_URL ? await fetch(LIVE_URL, init) : await handler(new Request("http://local/create-enquiry", init));
@@ -110,6 +113,9 @@ await limit("location 201 chars -> 400/location", { location: str(201) }, "locat
 await limit("location 200 chars -> accepted", { location: str(200) }, "ok");
 await limit("date malformed -> 400/eventDate", { eventDate: "15-01-2030" }, "eventDate");
 await limit("date impossible 2030-02-31 -> 400/eventDate", { eventDate: "2030-02-31" }, "eventDate");
+await limit("phone hyphens only -> 400/phone", { phone: "------" }, "phone");
+await limit("phone >15 digits -> 400/phone", { phone: "1234567890123456" }, "phone");
+await limit("name control char -> 400/name", { name: "Test\u0000Bot" }, "name");
 
 await check("date in past -> 400 event_date_in_past", async () => {
   const r = await call(body({ eventDate: "2020-01-01" }));
@@ -141,6 +147,12 @@ if (!LIVE_URL) {
     const r = await call(body({}));
     rpcResult = { data: { ok: true, enquiry_id: "00000000-0000-4000-8000-000000000001" }, error: null };
     return r.status === 409 && r.json?.error === "date_unavailable";
+  });
+  await check("RPC rate_limited -> 429", async () => {
+    rpcResult = { data: { ok: false, error: "rate_limited", retry_after_seconds: 90 }, error: null };
+    const r = await call(body({}));
+    rpcResult = { data: { ok: true, enquiry_id: "00000000-0000-4000-8000-000000000001" }, error: null };
+    return r.status === 429 && r.json?.error === "rate_limited";
   });
   await check("happy path -> 200 {ok:true, enquiryId}", async () => {
     const r = await call(body({}));

@@ -2,7 +2,12 @@
 // No JWT required. All validation is repeated here even though the client also validates,
 // and the authoritative availability re-check happens inside the create_enquiry RPC.
 
-import { createClient } from "jsr:@supabase/supabase-js@2";
+import { createClient } from "npm:@supabase/supabase-js@2.115.0";
+import { throttle, verifyChallenge } from "../_shared/abuse.ts";
+import { sendEmail } from "../_shared/email.ts";
+import {
+  requestContext, readJson, allowedFields, validDate, idempotencyKey, hasControlChars, countDigits,
+} from "../_shared/http.ts";
 
 const EVENT_TYPES = [
   "Weddings", "Corporate Events", "Private Parties", "Birthdays", "Anniversaries",
@@ -12,19 +17,6 @@ const EVENT_TYPES = [
 const OWNER_EMAIL = "aniketmusicofficial08@gmail.com";
 const MAX_BODY_BYTES = 16_000;
 const EMAIL_RE = /^[^@\s]+@[^@\s]+\.[A-Za-z]{2,}$/;
-const DATE_RE = /^\d{4}-\d{2}-\d{2}$/;
-
-const cors = {
-  "Access-Control-Allow-Origin": "*",
-  "Access-Control-Allow-Headers": "authorization, x-client-info, apikey, content-type",
-  "Access-Control-Allow-Methods": "POST, OPTIONS",
-};
-
-const json = (body: unknown, status = 200) =>
-  new Response(JSON.stringify(body), {
-    status,
-    headers: { ...cors, "Content-Type": "application/json" },
-  });
 
 const esc = (value: unknown) =>
   String(value ?? "").replace(/[&<>"']/g, (c) =>
@@ -82,85 +74,13 @@ function ownerEmailHtml(row: Record<string, string>) {
   </div></body></html>`;
 }
 
-type EmailOutcome = {
-  status: "sent" | "failed" | "not_configured";
-  detail: Record<string, unknown>;
-};
-
-async function sendOwnerEmail(row: Record<string, string>): Promise<EmailOutcome> {
-  const apiKey = Deno.env.get("RESEND_API_KEY");
-  if (!apiKey) {
-    // Diagnostic only — never logs the key itself, only its absence.
-    console.error("resend_key_absent_from_environment");
-    return { status: "not_configured", detail: { reason: "RESEND_API_KEY absent" } };
-  }
-
-  const from = Deno.env.get("BOOKING_FROM_EMAIL") ?? "Aniket Patel & Band <onboarding@resend.dev>";
-  const usingFallbackSender = !Deno.env.get("BOOKING_FROM_EMAIL");
-
-  try {
-    const res = await fetch("https://api.resend.com/emails", {
-      method: "POST",
-      headers: { Authorization: `Bearer ${apiKey}`, "Content-Type": "application/json" },
-      body: JSON.stringify({
-        from,
-        to: [OWNER_EMAIL],
-        // Safe: email already matched EMAIL_RE, so it cannot contain CR/LF or spaces.
-        reply_to: row.email,
-        subject: "New Booking Enquiry — Aniket Patel & Band",
-        html: ownerEmailHtml(row),
-      }),
-    });
-
-    const text = await res.text();
-    let parsed: Record<string, unknown> = {};
-    try { parsed = JSON.parse(text); } catch { parsed = { raw: text.slice(0, 500) }; }
-
-    const detail: Record<string, unknown> = {
-      provider: "resend",
-      http_status: res.status,
-      from,
-      to: OWNER_EMAIL,
-      using_fallback_sender: usingFallbackSender,
-      message_id: parsed.id ?? null,
-      error: res.ok ? null : parsed,
-      // Shape of the credential — never any part of its value. Distinguishes a truncated
-      // paste, stray whitespace, or the wrong kind of secret entirely.
-      key_shape: {
-        length: apiKey.length,
-        has_re_prefix: apiKey.startsWith("re_"),
-        has_surrounding_whitespace: apiKey !== apiKey.trim(),
-        has_inner_whitespace: /\s/.test(apiKey.trim()),
-      },
-    };
-
-    if (!res.ok) {
-      console.error("resend_owner_email_failed", res.status, text);
-      return { status: "failed", detail };
-    }
-    // Resend accepted the message for delivery. This is not proof of inbox delivery.
-    console.log("resend_owner_email_accepted", text);
-    return { status: "sent", detail };
-  } catch (err) {
-    console.error("resend_owner_email_error", String(err));
-    return { status: "failed", detail: { provider: "resend", error: String(err) } };
-  }
-}
-
 Deno.serve(async (req: Request) => {
-  if (req.method === "OPTIONS") return new Response("ok", { headers: cors });
-  if (req.method !== "POST") return json({ ok: false, error: "method_not_allowed" }, 405);
+  const { json, failure, early } = requestContext(req, "POST", false);
+  if (early) return early;
 
   try {
-    const raw = await req.text();
-    if (raw.length > MAX_BODY_BYTES) return json({ ok: false, error: "payload_too_large" }, 413);
-
-    let body: Record<string, unknown>;
-    try {
-      body = JSON.parse(raw);
-    } catch {
-      return json({ ok: false, error: "invalid_json" }, 400);
-    }
+    const body = await readJson(req, MAX_BODY_BYTES);
+    allowedFields(body, ["name", "phone", "email", "eventType", "eventDate", "location", "message", "company", "website", "turnstileToken"]);
 
     // Honeypot: real people never fill this. Answer 200 so bots learn nothing.
     if (clean(body.company) !== "" || clean(body.website) !== "") {
@@ -178,18 +98,15 @@ Deno.serve(async (req: Request) => {
     const invalid = (field: string, error = "invalid_input") =>
       json({ ok: false, error, field }, 400);
 
-    if (name.length < 2 || name.length > 120) return invalid("name");
-    if (phone.length < 6 || phone.length > 32 || !/^[\d+()\-\s]+$/.test(phone)) return invalid("phone");
-    if (email.length > 254 || !EMAIL_RE.test(email)) return invalid("email");
-    if (!EVENT_TYPES.includes(eventType)) return invalid("eventType");
-    if (!DATE_RE.test(eventDate)) return invalid("eventDate");
-    if (location.length < 2 || location.length > 200) return invalid("location");
-    if (message.length < 1 || message.length > 2000) return invalid("message");
-
-    const parsed = new Date(`${eventDate}T00:00:00Z`);
-    if (Number.isNaN(parsed.getTime()) || parsed.toISOString().slice(0, 10) !== eventDate) {
-      return invalid("eventDate");
-    }
+    if (hasControlChars(body.name) || name.length < 2 || name.length > 120) return invalid("name");
+    const digits = countDigits(phone);
+    if (hasControlChars(body.phone) || phone.length < 6 || phone.length > 32 ||
+        !/^[\d+()\-\s]+$/.test(phone) || digits < 6 || digits > 15) return invalid("phone");
+    if (hasControlChars(body.email) || email.length > 254 || !EMAIL_RE.test(email)) return invalid("email");
+    if (hasControlChars(body.eventType) || !EVENT_TYPES.includes(eventType)) return invalid("eventType");
+    if (hasControlChars(body.eventDate) || !validDate(eventDate)) return invalid("eventDate");
+    if (hasControlChars(body.location) || location.length < 2 || location.length > 200) return invalid("location");
+    if (hasControlChars(body.message, true) || message.length < 1 || message.length > 2000) return invalid("message");
     if (eventDate < todayInIndia()) return invalid("eventDate", "event_date_in_past");
 
     const supabase = createClient(
@@ -198,45 +115,39 @@ Deno.serve(async (req: Request) => {
       { auth: { persistSession: false } },
     );
 
-    const { data, error } = await supabase.rpc("create_enquiry", {
-      p_name: name,
-      p_phone: phone,
-      p_email: email,
-      p_event_type: eventType,
-      p_event_date: eventDate,
-      p_location: location,
-      p_message: message,
-      p_source: "website",
+    const requestId = idempotencyKey(req);
+    await verifyChallenge(body.turnstileToken, "enquiry");
+    await throttle(supabase, "enquiry", email);
+    const { data, error } = await supabase.rpc("create_enquiry_once", {
+      p_request_id: requestId,
+      p_payload: { name, phone, email, eventType, eventDate, location, message },
     });
 
     if (error) {
-      console.error("create_enquiry_rpc_error", error.message);
+      console.error("create_enquiry_rpc_error");
       return json({ ok: false, error: "server_error" }, 500);
     }
     if (!data?.ok) {
       const code = data?.error ?? "server_error";
-      const status = code === "date_unavailable" ? 409 : 400;
+      if (code === "rate_limited") {
+        const retryAfter = Math.max(1, Number(data?.retry_after_seconds) || 60);
+        return json({ ok: false, error: code, retryAfter }, 429, { "Retry-After": String(retryAfter) });
+      }
+      const status = ["date_unavailable", "idempotency_conflict"].includes(code) ? 409 : 400;
       return json({ ok: false, error: code }, status);
     }
 
     const enquiryId = data.enquiry_id as string;
 
-    const outcome = await sendOwnerEmail({
-      name, phone, email, event_type: eventType,
-      event_date: eventDate, location, message,
-    });
-    await supabase.rpc("record_email_attempt", {
-      p_enquiry_id: enquiryId,
-      p_kind: "new_enquiry",
-      p_status: outcome.status,
-      p_detail: outcome.detail,
+    const outcome = await sendEmail(supabase, enquiryId, "new_enquiry", {
+      to: [OWNER_EMAIL], reply_to: email, subject: "New Booking Enquiry — Aniket Patel & Band",
+      html: ownerEmailHtml({ name, phone, email, event_type: eventType, event_date: eventDate, location, message }),
     });
 
     // The enquiry is stored regardless of email outcome; the visitor is not shown
     // provider details.
-    return json({ ok: true, enquiryId });
+    return json({ ok: true, enquiryId, emailStatus: outcome.status });
   } catch (err) {
-    console.error("create_enquiry_unhandled", String(err));
-    return json({ ok: false, error: "server_error" }, 500);
+    return failure(err);
   }
 });

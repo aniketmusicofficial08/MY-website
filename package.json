@@ -1,0 +1,19 @@
+{
+  "name": "aniket-website-verification",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "test:handlers": "python tests/build_handler.py --all && node --experimental-strip-types tests/create-enquiry.test.mjs && node --experimental-strip-types --test tests/security-handlers.test.mjs",
+    "test:browser": "playwright test",
+    "test:database": "python tests/build_handler.py --all && node --experimental-strip-types tests/database-integration.mjs",
+    "check:types": "deno check supabase/functions/create-enquiry/index.ts supabase/functions/create-feedback/index.ts supabase/functions/get-availability/index.ts supabase/functions/admin-booking/index.ts supabase/functions/admin-calendar/index.ts supabase/functions/admin-feedback/index.ts"
+  },
+  "devDependencies": {
+    "@playwright/test": "1.63.0",
+    "@supabase/supabase-js": "2.115.0",
+    "deno": "2.9.6",
+    "esbuild": "0.28.2",
+    "pg": "8.23.0",
+    "supabase": "2.116.0"
+  }
+}

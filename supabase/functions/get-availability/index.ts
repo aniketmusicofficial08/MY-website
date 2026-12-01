@@ -1,22 +1,12 @@
 // Public endpoint: date availability for the booking calendar.
 // Returns ONLY { date, status } pairs — never any customer information.
 
-import { createClient } from "jsr:@supabase/supabase-js@2";
+import { createClient } from "npm:@supabase/supabase-js@2.115.0";
+import { requestContext, validDate } from "../_shared/http.ts";
 
-const DATE_RE = /^\d{4}-\d{2}-\d{2}$/;
 const MAX_RANGE_DAYS = 400;
-
-const cors = {
-  "Access-Control-Allow-Origin": "*",
-  "Access-Control-Allow-Headers": "authorization, x-client-info, apikey, content-type",
-  "Access-Control-Allow-Methods": "GET, OPTIONS",
-};
-
-const json = (body: unknown, status = 200) =>
-  new Response(JSON.stringify(body), {
-    status,
-    headers: { ...cors, "Content-Type": "application/json", "Cache-Control": "no-store" },
-  });
+const MIN_YEAR_DATE = "2020-01-01";
+const MAX_YEAR_DATE = "2035-12-31";
 
 const todayInIndia = () =>
   new Intl.DateTimeFormat("en-CA", { timeZone: "Asia/Kolkata" }).format(new Date());
@@ -28,20 +18,24 @@ const addDays = (iso: string, days: number) => {
 };
 
 Deno.serve(async (req: Request) => {
-  if (req.method === "OPTIONS") return new Response("ok", { headers: cors });
-  if (req.method !== "GET") return json({ ok: false, error: "method_not_allowed" }, 405);
+  const { json, failure, early } = requestContext(req, "GET", false);
+  if (early) return early;
 
   try {
     const url = new URL(req.url);
     const today = todayInIndia();
     const from = url.searchParams.get("from") ?? today;
-    let to = url.searchParams.get("to") ?? addDays(from, 62);
-
-    if (!DATE_RE.test(from) || !DATE_RE.test(to)) {
+    if (!validDate(from) || from < MIN_YEAR_DATE || from > MAX_YEAR_DATE) {
       return json({ ok: false, error: "invalid_range" }, 400);
     }
-    if (to < from) return json({ ok: false, error: "invalid_range" }, 400);
-    if (to > addDays(from, MAX_RANGE_DAYS)) to = addDays(from, MAX_RANGE_DAYS);
+    const maxTo = addDays(from, MAX_RANGE_DAYS);
+    const defaultTo = addDays(from, 62);
+    let to = url.searchParams.get("to") ?? (defaultTo > MAX_YEAR_DATE ? MAX_YEAR_DATE : defaultTo);
+
+    if (!validDate(to) || to < from || to > MAX_YEAR_DATE) {
+      return json({ ok: false, error: "invalid_range" }, 400);
+    }
+    if (to > maxTo) to = maxTo > MAX_YEAR_DATE ? MAX_YEAR_DATE : maxTo;
 
     const supabase = createClient(
       Deno.env.get("SUPABASE_URL")!,
@@ -51,19 +45,19 @@ Deno.serve(async (req: Request) => {
 
     const { data, error } = await supabase.rpc("get_availability", { p_from: from, p_to: to });
     if (error) {
-      console.error("get_availability_rpc_error", error.message);
+      console.error("get_availability_rpc_error");
       return json({ ok: false, error: "server_error" }, 500);
     }
 
     // Explicit projection: nothing but date + status can escape this endpoint.
-    const days = (data ?? []).map((row: { day: string; status: string }) => ({
+    if (!Array.isArray(data)) return json({ ok: false, error: "server_error" }, 500);
+    const days = data.map((row: { day: string; status: string }) => ({
       date: row.day,
       status: row.status,
     }));
 
     return json({ ok: true, today, from, to, days });
   } catch (err) {
-    console.error("get_availability_unhandled", String(err));
-    return json({ ok: false, error: "server_error" }, 500);
+    return failure(err);
   }
 });
