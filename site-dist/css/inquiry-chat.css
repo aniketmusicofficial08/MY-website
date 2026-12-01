@@ -56,6 +56,7 @@
   z-index: 99;
   width: min(392px, calc(100vw - 24px));
   max-height: min(560px, calc(100vh - 110px));
+  max-height: min(560px, calc(100dvh - 110px));
   display: flex;
   flex-direction: column;
   background: var(--char);
@@ -303,7 +304,7 @@
 @media (max-width: 840px) {
   .inquiry-chat {
     right: 12px;
-    bottom: 76px;
+    bottom: calc(76px + env(safe-area-inset-bottom, 0px));
   }
 
   .inquiry-chat__launcher {
@@ -314,8 +315,63 @@
   .inquiry-chat__panel {
     left: 12px;
     right: 12px;
-    bottom: 74px;
+    bottom: calc(74px + env(safe-area-inset-bottom, 0px));
     width: auto;
     max-height: min(500px, calc(100vh - 148px));
+    max-height: min(500px, calc(100dvh - 148px));
+  }
+}
+
+@media (max-width: 400px) {
+  .inquiry-chat {
+    right: 10px;
+    bottom: calc(74px + env(safe-area-inset-bottom, 0px));
+  }
+
+  .inquiry-chat__launcher {
+    padding: 9px 12px;
+    gap: 7px;
+    font-size: 0.75rem;
+  }
+
+  .inquiry-chat__panel {
+    left: 8px;
+    right: 8px;
+  }
+
+  .inquiry-chat__draft {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 8px;
+  }
+}
+
+@media (max-height: 540px) {
+  .inquiry-chat__panel {
+    top: 64px;
+    bottom: 10px;
+    left: auto;
+    right: 12px;
+    width: min(400px, calc(100vw - 24px));
+    max-height: none;
+  }
+
+  .inquiry-chat__head {
+    padding: 10px 14px;
+  }
+
+  .inquiry-chat__log {
+    min-height: 70px;
+    padding: 10px 14px;
+  }
+
+  .inquiry-chat__chips {
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    padding: 6px 12px;
+  }
+
+  .inquiry-chat__chip {
+    flex: none;
   }
 }

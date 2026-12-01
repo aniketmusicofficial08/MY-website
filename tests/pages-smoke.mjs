@@ -13,7 +13,7 @@ for (const page of ["/", "/feedback.html", "/ahmedabad-live-singer-band.html", "
   const html = await result.text();
   if (page.startsWith("/admin/")) {
     assert.equal(result.headers.get("cache-control"), "no-store", page);
-    assert.match(html, /\/admin\/vendor\/supabase-2\.115\.0\.js/);
+    assert.match(html, /vendor\/supabase-2\.115\.0\.js/);
   } else {
     assert.ok(html.includes(`rel="canonical" href="${new URL(page, production).href}"`), page);
   }

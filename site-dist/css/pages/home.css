@@ -215,6 +215,8 @@
 
 .artist__meta dd {
   margin: 0;
+  min-width: 0;
+  overflow-wrap: anywhere;
   font-family: var(--display);
   font-size: clamp(1.15rem, 1.7vw, 1.5rem);
   font-weight: 600;
@@ -438,6 +440,8 @@
 .contact-list span {
   display: grid;
   gap: 3px;
+  min-width: 0;
+  overflow-wrap: anywhere;
 }
 
 .contact-list b {
@@ -607,7 +611,7 @@
   /* The sticky booking pill is fixed 18px from the bottom and ~50px tall. The
      hero's own actions sit at the bottom of a 100svh section, so without this
      reservation the pill lands on top of "Watch Live". */
-  .arrival__bar { padding-bottom: 96px; }
+  .arrival__bar { padding-bottom: calc(96px + env(safe-area-inset-bottom, 0px)); }
 }
 
 @media (max-width: 768px) {
@@ -623,7 +627,7 @@
     padding-bottom: 12px;
     border-bottom: 1px solid var(--rule-dark-soft);
   }
-  .archive-strip[data-performance-rail] { grid-auto-columns: 80%; }
+  .archive-strip[data-performance-rail] { grid-auto-columns: 82%; }
   .voices-grid { grid-template-columns: 1fr; }
   .academy-portals { grid-template-columns: 1fr; }
   .formation__head { align-items: flex-start; }
@@ -645,4 +649,17 @@
   .event-row { grid-template-columns: 40px minmax(0, 1fr); gap: 14px; }
   :root { --frame-inset: 8px; }
   .framed::before, .framed::after { width: 38px; height: 38px; }
+}
+
+@media (max-width: 400px) {
+  .artist__meta div { flex-direction: column; align-items: flex-start; gap: 4px; }
+  .academy-portal { min-height: 220px; padding: 24px; gap: 24px; }
+}
+
+@media (max-height: 580px) and (max-width: 960px) {
+  .arrival { min-height: 100svh; }
+  .arrival__top { padding-top: calc(var(--header-h) + 10px); }
+  .arrival__title { font-size: clamp(2.2rem, 7.2vw, 3.8rem); margin-bottom: 8px; }
+  .arrival__bar { padding-block: 12px 18px; }
+  .arrival__bar-inner { padding-top: 12px; gap: 14px; }
 }
