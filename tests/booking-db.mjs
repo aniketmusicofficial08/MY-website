@@ -84,6 +84,8 @@ try {
     "20260811080023_booking_functions.sql",
     "20260811080258_security_hardening.sql",
     "20260811093247_email_delivery_observability.sql",
+    "20260811141827_feedback_schema_and_rls.sql",
+    "20260812162440_add_garba_night_event_type.sql",
     "20261130000100_booking_admission_limits.sql",
     "20261130000200_calendar_occupancy_lock.sql",
     "20261201000100_admin_membership_privileges.sql",
@@ -172,17 +174,20 @@ try {
   }
   const anon = await connect("anon");
   await assert.rejects(approve(anon, id), { code: "42501" });
+  await control.query("insert into public.feedback(name,rating,message) values ('Fixture',5,'Test feedback')");
   const reader = await connect("authenticated");
   await reader.query("select set_config('request.jwt.claim.sub',$1,false)", [nonAdmin]);
   assert.equal((await reader.query("select count(*)::int as n from public.booking_enquiries")).rows[0].n, 0);
   await reader.query("select set_config('request.jwt.claim.sub',$1,false)", [owner]);
   assert.equal((await reader.query("select count(*)::int as n from public.booking_enquiries")).rows[0].n, 1);
+  assert.equal((await reader.query("select id from public.feedback")).rowCount, 1);
   await assert.rejects(reader.query("select private.is_admin($1)", [nonAdmin]), { code: "42501" });
   await control.query("insert into public.admin_users(user_id) values ($1)", [nonAdmin]);
   assert.deepEqual((await reader.query("select user_id from public.admin_users")).rows, [{ user_id: owner }]);
   await control.query("update public.admin_users set active=false where user_id=$1", [owner]);
   assert.equal((await reader.query("select user_id from public.admin_users")).rowCount, 0);
   assert.equal((await reader.query("select id from public.booking_enquiries")).rowCount, 0);
+  assert.equal((await reader.query("select id from public.feedback")).rowCount, 0);
   await control.query("update public.admin_users set active=true where user_id=$1", [owner]);
   await control.query("delete from public.admin_users where user_id=$1", [nonAdmin]);
   console.log("PASS: service-only RPC grants, admin authorization, and authenticated RLS.");
