@@ -83,3 +83,38 @@ assert.equal(missing.headers.get("cache-control"), "no-store");
 assert.match(missing.headers.get("x-robots-tag"), /noindex/);
 assert.match(await missing.text(), /<h1>Page not found<\/h1>/);
 console.log("PASS branded 404");
+
+// Optional production dependency check. OPTIONS verifies the booking handshake
+// without creating an enquiry or sending notification email.
+if (process.argv.includes("--live-calendar")) {
+  const config = await get("/js/supabase-config.js");
+  assert.equal(config.status, 200);
+  const source = await config.text();
+  const functionsUrl = source.match(/functionsUrl:\s*"([^"]+)"/)?.[1];
+  const publicKey = source.match(/publishableKey:\s*"(sb_publishable_[^"]+)"/)?.[1];
+  assert.equal(functionsUrl, "https://ynhjbeuwfbdsrmzbpeiy.supabase.co/functions/v1");
+  assert.ok(publicKey, "Expected the site's publishable Supabase key");
+  const day = new Intl.DateTimeFormat("en-CA", { timeZone: "Asia/Kolkata" }).format(new Date());
+  const calendar = await fetch(functionsUrl + "/get-availability?from=" + day + "&to=" + day, {
+    headers: { Origin: origin.origin, apikey: publicKey }, signal: AbortSignal.timeout(15000),
+  });
+  assert.equal(calendar.status, 200);
+  assert.ok(["*", origin.origin].includes(calendar.headers.get("access-control-allow-origin")));
+  const result = await calendar.json();
+  assert.equal(result.ok, true);
+  assert.equal(result.days.length, 1);
+  assert.equal(result.days[0].date, day);
+  assert.ok(["available", "booked", "blocked", "past"].includes(result.days[0].status));
+  const preflight = await fetch(functionsUrl + "/create-enquiry", {
+    method: "OPTIONS", signal: AbortSignal.timeout(15000),
+    headers: { Origin: origin.origin, "Access-Control-Request-Method": "POST",
+      "Access-Control-Request-Headers": "apikey, content-type" },
+  });
+  assert.ok(preflight.ok);
+  assert.ok(["*", origin.origin].includes(preflight.headers.get("access-control-allow-origin")));
+  assert.match(preflight.headers.get("access-control-allow-methods"), /\bPOST\b/i);
+  for (const header of ["apikey", "content-type"]) {
+    assert.ok(preflight.headers.get("access-control-allow-headers").toLowerCase().split(/,\s*/).includes(header));
+  }
+  console.log("PASS live Supabase availability and enquiry preflight");
+}

@@ -46,6 +46,8 @@ class MockBookings:
             return route.fulfill(json={"ok": True, "today": self.today.isoformat(), "days": days}, headers=headers)
         if path.endswith("/create-enquiry") and request.method == "POST":
             self.posts.append(request.post_data_json)
+            if self.status == 0:
+                return route.abort()
             payload = {200: {"ok": True, "enquiryId": "mock-receipt"},
                        409: {"ok": False, "error": "date_unavailable"},
                        503: {"ok": False, "error": "server_error"}}
@@ -160,6 +162,10 @@ def enquire(page, backend):
     expect(choose(backend.open_date)).to_be_disabled()
     choose(backend.backup_date).click()
 
+    backend.status = 0
+    submit.click()
+    expect(form.locator("[data-form-status]")).to_contain_text("could not confirm receipt")
+    expect(form.locator('[name="message"]')).to_have_value("A wedding sangeet.")
     backend.status = 503
     submit.click()
     expect(form.locator("[data-form-status]")).to_contain_text("try again")
@@ -174,7 +180,7 @@ def enquire(page, backend):
     submit.click()
     expect(page.get_by_role("heading", name="Enquiry sent")).to_be_visible()
     expect(page.locator("[data-success-location]")).to_have_text("Ahmedabad test venue")
-    assert len(backend.posts) == 3 and all(p["eventDate"] == backend.backup_date for p in backend.posts)
+    assert len(backend.posts) == 4 and all(p["eventDate"] == backend.backup_date for p in backend.posts)
     page.get_by_role("button", name="Send another enquiry").click()
     expect(form.locator('[name="name"]')).to_have_value("")
     print("PASS calendar selection, outage, changed date, server error, conflict, receipt and reset")

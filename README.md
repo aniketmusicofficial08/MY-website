@@ -13,3 +13,5 @@ Push the feature branch to request a Pages preview. Run `node tests/pages-smoke.
 Pages uses the configured Supabase service. Deploying the frontend and applying the backend security changes are separate releases. Test the four Edge Functions and the two November 30 migrations in Supabase staging. Deploy the updated Edge Functions before applying the admission-limits migration so duplicate requests do not send duplicate emails. Apply the occupancy-lock migration next. Existing admins keep access. Provision new admins explicitly by verified user ID.
 
 Run `node --test tests/edge-validation.test.mjs` on Node 24 for the mocked Edge handlers. Run `node tests/booking-db.mjs <postgres-bin-directory> <path-to-pg-module>` for isolated PostgreSQL checks of permissions, quotas, duplicates and overlapping calendar operations.
+
+After Pages publishes, run `node tests/pages-smoke.mjs https://aniketmusic.pages.dev --live-calendar` to check the public routes, the live availability response and the browser permissions for enquiry submission. The check never submits a booking.

@@ -441,6 +441,7 @@
       submitBtn.setAttribute("aria-busy", "true");
     }
     setStatus("Checking your date…", "busy");
+    let sentRequest = false;
 
     try {
       if (!await checkDate(values.eventDate)) {
@@ -448,6 +449,7 @@
         return;
       }
       setStatus("Sending your enquiry…", "busy");
+      sentRequest = true;
       const res = await fetch(`${cfg.functionsUrl}/create-enquiry`, {
         method: "POST",
         headers: { "Content-Type": "application/json", apikey: cfg.publishableKey },
@@ -456,7 +458,9 @@
       });
       const data = await res.json().catch(() => null);
 
-      if (res.ok && data?.ok === true) {
+      // The API acknowledges a saved enquiry with its ID, or a duplicate with null.
+      if (res.ok && data?.ok === true && !values.company &&
+          (data.enquiryId === null || (typeof data.enquiryId === "string" && data.enquiryId.length > 0))) {
         setStatus("", null);
         showSuccess(values);
         form.reset();
@@ -482,7 +486,9 @@
 
       setStatus(ERROR_MESSAGES[code] ?? ERROR_MESSAGES.server_error, "error");
     } catch {
-      setStatus("We could not reach the server. Please check your connection and try again.", "error");
+      setStatus(sentRequest
+        ? "We could not confirm receipt. Your details are still here. Contact the band on WhatsApp to check before sending again."
+        : "We could not reach the calendar. Your enquiry has not been sent. Please try again.", "error");
     } finally {
       submitting = false;
       if (submitBtn) {
