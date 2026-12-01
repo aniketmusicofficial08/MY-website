@@ -29,6 +29,7 @@ const PUBLIC_FILES = [
   "css/redesign.css",
   "css/style.css",
   "feedback.html",
+  "aniket-unplugged.html",
   "index.html",
   "js/booking.js",
   "js/feedback.js",
@@ -157,7 +158,7 @@ function finish(request, response, route, cacheControl = "no-store") {
   headers.set("Cache-Control", cacheControl);
   const preview = new URL(request.url).hostname.endsWith(".aniketmusic.pages.dev");
   headers.set("X-Robots-Tag", isAdmin || preview || response.status >= 400
-    ? "noindex, nofollow, noarchive" : "all");
+    ? "noindex, nofollow, noarchive" : "all, max-image-preview:large");
   headers.delete("X-Powered-By");
   return new Response(request.method === "HEAD" ? null : response.body, {
     status: response.status, statusText: response.statusText, headers,

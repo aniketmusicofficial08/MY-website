@@ -1,2 +1,16 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"><url><loc>https://aniketmusic.pages.dev/</loc></url><url><loc>https://aniketmusic.pages.dev/feedback.html</loc></url><url><loc>https://aniketmusic.pages.dev/ahmedabad-live-singer-band.html</loc></url></urlset>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:video="http://www.google.com/schemas/sitemap-video/1.1">
+  <url><loc>https://aniketmusic.pages.dev/</loc></url>
+  <url><loc>https://aniketmusic.pages.dev/feedback.html</loc></url>
+  <url><loc>https://aniketmusic.pages.dev/ahmedabad-live-singer-band.html</loc></url>
+  <url>
+    <loc>https://aniketmusic.pages.dev/aniket-unplugged.html</loc>
+    <video:video>
+      <video:thumbnail_loc>https://aniketmusic.pages.dev/assets/media/posters/rail/performance-05.webp</video:thumbnail_loc>
+      <video:title>Aniket unplugged – live solo guitar and vocals</video:title>
+      <video:description>Watch Aniket Patel sing and play acoustic guitar in this 62-second solo performance. Hear the unplugged format before planning music for your event.</video:description>
+      <video:content_loc>https://aniketmusic.pages.dev/assets/media/videos/rail/performance-05.mp4</video:content_loc>
+      <video:duration>62</video:duration>
+    </video:video>
+  </url>
+</urlset>

@@ -216,3 +216,9 @@ html:has(.media-modal[open]) { overflow: hidden; }
 @media (prefers-reduced-motion: no-preference) {
   .button, .nav-enquire { transition: background-color .15s; }
 }
+
+.watch-page { max-width: 860px; padding-block: 32px 64px; }
+.watch-page h1 { font-size: clamp(2.6rem, 6vw, 5rem); margin-block: 18px 10px; }
+.watch-page video { display: block; width: 100%; height: auto; aspect-ratio: 720 / 406; background: var(--plum); margin-block: 18px 32px; }
+.watch-page h2 { font-size: clamp(1.8rem, 4vw, 3rem); }
+.watch-page h2 + p { margin-block: 12px 20px; max-width: 64ch; }

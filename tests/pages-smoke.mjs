@@ -11,7 +11,7 @@ function get(path, options = {}) {
   return fetch(new URL(path, origin), { redirect: "manual", signal: AbortSignal.timeout(20000), ...options });
 }
 
-const pages = ["/", "/feedback.html", "/ahmedabad-live-singer-band.html"];
+const pages = ["/", "/feedback.html", "/ahmedabad-live-singer-band.html", "/aniket-unplugged.html"];
 for (const path of [...pages, "/admin/login.html"]) {
   const result = await get(path);
   assert.equal(result.status, 200, path);
@@ -30,12 +30,19 @@ for (const path of [...pages, "/admin/login.html"]) {
   } else {
     assert.ok(html.includes(`rel="canonical" href="${new URL(path, production).href}"`), path);
     assert.match(html, /<meta name="description" content="[^"]+"/);
-    assert.ok(html.includes(production.origin + "/assets/media/images/social-preview.jpg"));
+    assert.ok(html.includes(production.origin + (path === "/aniket-unplugged.html" ? "/assets/media/posters/rail/performance-05.webp" : "/assets/media/images/social-preview.jpg")));
   }
   if (path === "/") {
     assert.match(html, /href="#connect">Check availability/);
     assert.match(html, /data-video="[^"]+\.mp4"/);
     assert.equal(JSON.parse(html.match(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/)[1])["@type"], "MusicGroup");
+  }
+  if (path === "/aniket-unplugged.html") {
+    const graph = JSON.parse(html.match(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/)[1])["@graph"];
+    const video = graph.find((item) => item["@type"] === "VideoObject");
+    assert.ok(html.includes('src="' + new URL(video.contentUrl).pathname + '"'));
+    assert.ok(html.includes('poster="' + new URL(video.thumbnailUrl).pathname + '"'));
+    assert.match(html, /<video controls preload="none"/);
   }
   if (path === "/feedback.html") {
     for (const [index, title] of ["Wedding celebration", "Family celebration", "Concert guest"].entries()) {
