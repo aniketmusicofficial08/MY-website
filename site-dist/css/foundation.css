@@ -1,0 +1,786 @@
+/* Foundation — Aniket Patel & Band
+ * Design direction: "Live, in every frame"
+ *
+ * The organising idea is the FRAME: every piece of real stage photography is
+ * bracketed by a thin copper rule the way a film frame or a stage proscenium
+ * brackets a performance. That bracket, plus a ticked baseline strip that reads as
+ * a waveform ruler, is the whole decorative vocabulary. There is nothing else.
+ *
+ * The page is ivory-dominant. Dark charcoal is used as a deliberate full-bleed
+ * interruption for media, not as the default ground - that inversion is what
+ * separates this from the previous build and what makes the photography read as
+ * lit rather than as another dark card on a dark page.
+ */
+
+:root {
+  /* ---------------------------------------------------------------- ground */
+  --ivory: #f5f1e7;
+  --ivory-deep: #ebe4d6;
+  --ivory-edge: #e0d8c7;
+  --char: #17140f;
+  --char-soft: #221d16;
+  --char-lift: #2e2820;
+
+  /* --------------------------------------------------------------- accents */
+  --copper: #b4652a;
+  --copper-deep: #8f4e1e;
+  --copper-wash: rgba(180, 101, 42, 0.1);
+  --amber: #d9913b;
+  --wine: #5c1322;
+  --sand: #c8aa76;
+
+  /* ------------------------------------------------------------------ text */
+  --on-ivory: #17140f;
+  --on-ivory-mid: #544a3d;
+  --on-ivory-dim: #857a6a;
+  --on-char: #f5f1e7;
+  --on-char-mid: #c4bcac;
+  --on-char-dim: #8a8071;
+
+  /* ----------------------------------------------------------------- rules */
+  --rule-dark: rgba(23, 20, 15, 0.16);
+  --rule-dark-soft: rgba(23, 20, 15, 0.08);
+  --rule-light: rgba(245, 241, 231, 0.18);
+  --rule-light-soft: rgba(245, 241, 231, 0.09);
+  --rule-copper: rgba(180, 101, 42, 0.45);
+
+  /* -------------------------------------------------- booking status colours */
+  --status-avail: #4f7d59;
+  --status-avail-soft: rgba(79, 125, 89, 0.14);
+  --status-booked: #a8442f;
+  --status-booked-soft: rgba(168, 68, 47, 0.14);
+  --status-blocked: #8a7440;
+  --status-blocked-soft: rgba(138, 116, 64, 0.16);
+
+  /* ------------------------------------------------------------- typefaces */
+  --display: "Playfair Display", "Cormorant Garamond", Georgia, serif;
+  --condensed: "Barlow Condensed", "Oswald", "Arial Narrow", sans-serif;
+  --sans: "DM Sans", "Inter", system-ui, -apple-system, sans-serif;
+
+  /* ------------------------------------------------------------ type scale */
+  --t-masthead: clamp(3rem, 10.4vw, 11.6rem);
+  --t-display: clamp(2.9rem, 7.4vw, 7rem);
+  --t-headline: clamp(2rem, 4.2vw, 3.9rem);
+  --t-subhead: clamp(1.25rem, 2vw, 1.85rem);
+  --t-lede: clamp(1.06rem, 1.25vw, 1.28rem);
+  --t-body: 1rem;
+  --t-label: 0.72rem;
+
+  /* ---------------------------------------------------------- space + grid */
+  --gutter: clamp(20px, 4vw, 56px);
+  --shell: min(1420px, calc(100vw - (var(--gutter) * 2)));
+  --shell-narrow: min(940px, calc(100vw - (var(--gutter) * 2)));
+  --band: clamp(72px, 8.5vw, 148px);
+  --header-h: 76px;
+
+  /* ---------------------------------------------------------------- motion */
+  --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+  --ease-snap: cubic-bezier(0.2, 0.8, 0.2, 1);
+  --d-control: 180ms;
+  --d-ui: 320ms;
+  --d-entrance: 620ms;
+
+  /* -------------------------------------------------------------- geometry */
+  --r-sm: 2px;
+  --r-md: 3px;
+  --frame-inset: 14px;
+
+  /* ------------------------------------------------------------------------
+     Compatibility aliases. `css/pages/feedback.css` and `css/pages/local.css`
+     were authored against the previous token names; re-pointing them here keeps
+     those pages on one system instead of forking the palette. */
+  --ink: var(--char);
+  --ink-soft: var(--char-soft);
+  --paper: var(--ivory);
+  --burgundy: var(--wine);
+  --blue: #1b2a38;
+  --champagne: var(--sand);
+  --cream: var(--on-char);
+  --cream-muted: var(--on-char-mid);
+  --gold: var(--sand);
+  --gold-light: #e0cca7;
+  --line: var(--rule-light);
+  --line-dark: var(--rule-dark);
+  --line-light: var(--rule-light);
+  --ease: var(--ease-out);
+  --accent-amber: var(--amber);
+  --accent-gold: var(--sand);
+  --accent-burgundy: var(--wine);
+  --bg-stage-black: var(--char);
+  --bg-editorial-ivory: var(--ivory);
+  --text-primary: var(--on-char);
+  --text-secondary: var(--on-char-mid);
+  --text-muted: var(--on-char-dim);
+  --text-dark: var(--on-ivory);
+  --text-dark-secondary: var(--on-ivory-mid);
+  --text-dark-muted: var(--on-ivory-dim);
+  --line-hairline-dark: var(--rule-light);
+  --line-hairline-light: var(--rule-dark);
+  --dur-fast: var(--d-control);
+  --dur-med: var(--d-ui);
+  --ease-luxury: var(--ease-out);
+  --ease-sharp: var(--ease-snap);
+  --ease-stage: var(--ease-out);
+}
+
+/* ============================================================ reset + base */
+
+*, *::before, *::after { box-sizing: border-box; }
+
+html {
+  scroll-behavior: smooth;
+  /* The header is fixed; without this every in-page anchor lands with the target's
+     first 76px hidden underneath it. */
+  scroll-padding-top: calc(var(--header-h) + 20px);
+  color-scheme: light;
+  background: var(--ivory);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  text-size-adjust: 100%;
+}
+
+body {
+  margin: 0;
+  overflow-x: hidden;
+  background: var(--ivory);
+  color: var(--on-ivory);
+  font-family: var(--sans);
+  font-size: var(--t-body);
+  line-height: 1.62;
+}
+
+body.is-locked { overflow: hidden; }
+
+img, video, svg { display: block; max-width: 100%; }
+button, input, textarea, select { font: inherit; color: inherit; }
+button, a { -webkit-tap-highlight-color: transparent; }
+a { color: inherit; }
+h1, h2, h3, h4, p, figure, blockquote { margin: 0; }
+h1, h2, h3, h4 { text-wrap: balance; font-weight: inherit; }
+p { text-wrap: pretty; }
+ul, ol { margin: 0; padding: 0; list-style: none; }
+[hidden] { display: none !important; }
+
+/* ================================================================ layout */
+
+.shell { width: var(--shell); margin-inline: auto; }
+.shell--narrow { width: var(--shell-narrow); margin-inline: auto; }
+
+/* A band is one full-width horizontal movement of the page. */
+.band {
+  position: relative;
+  padding-block: var(--band);
+}
+
+.band--ivory { background: var(--ivory); color: var(--on-ivory); }
+.band--ivory-deep { background: var(--ivory-deep); color: var(--on-ivory); }
+.band--char { background: var(--char); color: var(--on-char); }
+.band--char-soft { background: var(--char-soft); color: var(--on-char); }
+.band--wine { background: var(--wine); color: var(--on-char); }
+
+.band + .band--ivory,
+.band + .band--ivory-deep { border-top: 1px solid var(--rule-dark-soft); }
+
+/* --------------------------------------------------------------- the motif */
+
+/* The tick strip: a ruler of short vertical rules that reads as a waveform
+   baseline. It marks the start of a band. Purely decorative, so it is hidden
+   from assistive technology at the markup level. */
+.tick-strip {
+  display: flex;
+  align-items: flex-end;
+  gap: 5px;
+  height: 20px;
+  margin-bottom: 26px;
+}
+
+.tick-strip span {
+  width: 2px;
+  background: var(--copper);
+  opacity: 0.55;
+}
+
+.tick-strip span:nth-child(4n + 1) { height: 100%; opacity: 0.9; }
+.tick-strip span:nth-child(4n + 2) { height: 40%; }
+.tick-strip span:nth-child(4n + 3) { height: 65%; }
+.tick-strip span:nth-child(4n + 4) { height: 30%; }
+
+.band--char .tick-strip span,
+.band--wine .tick-strip span { background: var(--amber); }
+
+/* The frame bracket: two copper corner rules that hold a piece of media the way
+   a proscenium holds a stage. Applied to a wrapper, never to the image itself. */
+.framed {
+  position: relative;
+  isolation: isolate;
+}
+
+.framed::before,
+.framed::after {
+  content: "";
+  position: absolute;
+  z-index: 2;
+  width: 58px;
+  height: 58px;
+  border: 1px solid var(--copper);
+  pointer-events: none;
+}
+
+.framed::before {
+  top: calc(var(--frame-inset) * -1);
+  left: calc(var(--frame-inset) * -1);
+  border-right: 0;
+  border-bottom: 0;
+}
+
+.framed::after {
+  right: calc(var(--frame-inset) * -1);
+  bottom: calc(var(--frame-inset) * -1);
+  border-top: 0;
+  border-left: 0;
+}
+
+.band--char .framed::before,
+.band--char .framed::after,
+.band--char-soft .framed::before,
+.band--char-soft .framed::after { border-color: var(--amber); }
+
+/* ============================================================== typography */
+
+.masthead {
+  font-family: var(--display);
+  font-weight: 700;
+  font-size: var(--t-masthead);
+  line-height: 0.82;
+  letter-spacing: -0.045em;
+  text-transform: uppercase;
+}
+
+.display {
+  font-family: var(--display);
+  font-weight: 600;
+  font-size: var(--t-display);
+  line-height: 0.92;
+  letter-spacing: -0.035em;
+}
+
+.headline {
+  font-family: var(--display);
+  font-weight: 600;
+  font-size: var(--t-headline);
+  line-height: 1.02;
+  letter-spacing: -0.025em;
+  margin-bottom: 24px;
+}
+
+.display em,
+.headline em,
+.masthead em {
+  font-style: italic;
+  font-weight: 500;
+  color: var(--copper);
+}
+
+.band--char .display em,
+.band--char .headline em,
+.band--char-soft .display em,
+.band--char-soft .headline em,
+.band--wine .display em,
+.band--wine .headline em { color: var(--amber); }
+
+.subhead {
+  font-family: var(--display);
+  font-size: var(--t-subhead);
+  font-weight: 500;
+  line-height: 1.24;
+  letter-spacing: -0.015em;
+}
+
+.lede {
+  max-width: 44rem;
+  font-size: var(--t-lede);
+  line-height: 1.68;
+  color: var(--on-ivory-mid);
+}
+
+.band--char .lede,
+.band--char-soft .lede,
+.band--wine .lede { color: var(--on-char-mid); }
+
+/* The index label: a numbered section marker in condensed caps, preceded by a
+   short rule. It is how a visitor knows where they are in the page. */
+.index-label {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 18px;
+  font-family: var(--condensed);
+  font-size: var(--t-label);
+  font-weight: 600;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--copper);
+}
+
+.index-label::before {
+  content: "";
+  width: 34px;
+  height: 1px;
+  background: currentColor;
+}
+
+.band--char .index-label,
+.band--char-soft .index-label,
+.band--wine .index-label { color: var(--amber); }
+
+.caps {
+  font-family: var(--condensed);
+  font-size: var(--t-label);
+  font-weight: 600;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+}
+
+/* Legacy aliases kept so the two secondary pages keep rendering while they are
+   migrated section by section. */
+.chapter { position: relative; padding-block: var(--band); }
+.chapter--stage { background: var(--char); color: var(--on-char); }
+.chapter--charcoal { background: var(--char-soft); color: var(--on-char); }
+.chapter--paper { background: var(--ivory); color: var(--on-ivory); }
+.chapter--wine { background: var(--wine); color: var(--on-char); }
+.chapter-index { composes: index-label; }
+.chapter-index {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 18px;
+  font-family: var(--condensed);
+  font-size: var(--t-label);
+  font-weight: 600;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--copper);
+}
+
+.chapter-index::before {
+  content: "";
+  width: 34px;
+  height: 1px;
+  background: currentColor;
+}
+
+.chapter--stage .chapter-index,
+.chapter--charcoal .chapter-index { color: var(--amber); }
+
+.vertical-label {
+  writing-mode: vertical-rl;
+  transform: rotate(180deg);
+  font-family: var(--condensed);
+  font-size: var(--t-label);
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: var(--on-ivory-dim);
+}
+
+/* ========================================================== accessibility */
+
+.skip-link {
+  position: fixed;
+  z-index: 1000;
+  top: 12px;
+  left: 12px;
+  padding: 12px 20px;
+  background: var(--copper);
+  color: #fff;
+  font-family: var(--condensed);
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  text-decoration: none;
+  transform: translateY(-200%);
+  transition: transform var(--d-control) var(--ease-snap);
+}
+
+.skip-link:focus { transform: translateY(0); }
+
+:focus-visible {
+  outline: 2px solid var(--copper);
+  outline-offset: 3px;
+}
+
+.band--char :focus-visible,
+.band--char-soft :focus-visible,
+.site-header.is-scrolled :focus-visible { outline-color: var(--amber); }
+
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  padding: 0;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+  border: 0;
+}
+
+/* ================================================================= header */
+
+.site-header {
+  position: fixed;
+  z-index: 100;
+  inset: 0 0 auto;
+  height: var(--header-h);
+  /* Nav ink is a token so a page whose hero is light can re-point it for the
+     transparent state without restating every nav rule. */
+  --nav-ink: var(--on-char-mid);
+  --nav-ink-strong: var(--on-char);
+  --nav-cta-ink: var(--amber);
+  color: var(--on-char);
+  background: transparent;
+  transition: background var(--d-ui) var(--ease-out),
+              height var(--d-ui) var(--ease-out),
+              border-color var(--d-ui) var(--ease-out);
+  border-bottom: 1px solid transparent;
+}
+
+.site-header.is-scrolled {
+  --nav-ink: var(--on-char-mid);
+  --nav-ink-strong: var(--on-char);
+  --nav-cta-ink: var(--amber);
+  height: 66px;
+  background: rgba(23, 20, 15, 0.94);
+  border-bottom-color: var(--rule-light-soft);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+}
+
+.nav {
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 28px;
+}
+
+.brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  text-decoration: none;
+  color: var(--nav-ink-strong);
+}
+
+.brand__logo { width: 40px; height: 40px; flex: none; }
+
+.brand__name {
+  display: grid;
+  font-family: var(--display);
+  font-size: 1.05rem;
+  font-weight: 700;
+  line-height: 1.05;
+  letter-spacing: -0.01em;
+}
+
+.brand__name i {
+  font-family: var(--display);
+  font-style: italic;
+  font-weight: 400;
+  font-size: 0.82rem;
+  color: var(--nav-cta-ink);
+}
+
+.nav-menu {
+  display: flex;
+  align-items: center;
+  gap: clamp(14px, 1.9vw, 32px);
+}
+
+.nav-menu > a {
+  position: relative;
+  padding: 6px 0;
+  font-family: var(--condensed);
+  font-size: 0.9rem;
+  font-weight: 600;
+  letter-spacing: 0.13em;
+  text-transform: uppercase;
+  text-decoration: none;
+  color: var(--nav-ink);
+  transition: color var(--d-control) var(--ease-snap);
+}
+
+.nav-menu > a::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 100%;
+  bottom: 0;
+  height: 1px;
+  background: var(--nav-cta-ink);
+  transition: right var(--d-ui) var(--ease-out);
+}
+
+.nav-menu > a:hover,
+.nav-menu > a[aria-current="page"] { color: var(--nav-ink-strong); }
+
+.nav-menu > a:hover::after,
+.nav-menu > a[aria-current="page"]::after { right: 0; }
+
+.nav-menu .nav-menu__cta {
+  padding: 10px 20px;
+  border: 1px solid var(--nav-cta-ink);
+  color: var(--nav-cta-ink);
+  transition: background var(--d-control) var(--ease-snap),
+              color var(--d-control) var(--ease-snap);
+}
+
+.nav-menu .nav-menu__cta::after { display: none; }
+
+.nav-menu .nav-menu__cta:hover {
+  background: var(--nav-cta-ink);
+  color: var(--char);
+}
+
+.nav-toggle {
+  display: none;
+  /* The drawer is a positioned child of the header at z-index 99. Without its own
+     stacking position the toggle paints underneath it, so the open menu has no
+     visible close control. */
+  position: relative;
+  z-index: 100;
+  width: 48px;
+  height: 48px;
+  padding: 0;
+  align-items: center;
+  justify-content: center;
+  flex-direction: column;
+  gap: 6px;
+  background: rgba(23, 20, 15, 0.55);
+  border: 1px solid var(--rule-light);
+  cursor: pointer;
+}
+
+.nav-toggle span {
+  display: block;
+  width: 20px;
+  height: 1.5px;
+  background: var(--on-char);
+  transition: transform var(--d-ui) var(--ease-out),
+              opacity var(--d-control) linear;
+}
+
+.nav-toggle[aria-expanded="true"] span:first-child { transform: translateY(3.75px) rotate(45deg); }
+.nav-toggle[aria-expanded="true"] span:last-child { transform: translateY(-3.75px) rotate(-45deg); }
+
+.nav-profile { display: none; }
+
+/* ================================================================= footer */
+
+.footer { background: var(--char); color: var(--on-char); }
+
+.footer__scene {
+  position: relative;
+  padding-block: clamp(88px, 12vw, 180px);
+  background: linear-gradient(90deg, rgba(23, 20, 15, 0.94) 0%, rgba(23, 20, 15, 0.55) 55%, rgba(23, 20, 15, 0.3) 100%),
+              url("../assets/media/images/crowd-live-1179.webp") center / cover no-repeat;
+}
+
+.footer__scene-copy { max-width: 780px; }
+.footer__scene-copy .display { margin-bottom: 26px; }
+.footer__scene-copy .lede { margin-bottom: 32px; }
+
+.footer__grid {
+  display: grid;
+  grid-template-columns: 1.4fr repeat(3, minmax(0, 1fr));
+  gap: clamp(30px, 4vw, 60px);
+  padding-block: clamp(52px, 6vw, 84px);
+  border-top: 1px solid var(--rule-light-soft);
+}
+
+/* A grid item's automatic minimum is min-content, so one long unbreakable run of
+   footer text was widening the whole track past the shell and pushing 66px of
+   horizontal overflow onto the document. */
+.footer__grid > * { min-width: 0; }
+
+/* The two secondary pages carry a plainer footer than the homepage: bare <div>
+   and <nav> children rather than `.footer__col`. Styling the grid's descendants
+   directly keeps all three footers on one system, and gives those inline links a
+   real target height (they measured 21px, under the WCAG 2.2 minimum). */
+.footer__grid h3 {
+  margin-bottom: 16px;
+  font-family: var(--condensed);
+  font-size: var(--t-label);
+  font-weight: 600;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--amber);
+}
+
+.footer__grid nav,
+.footer__grid > div > div {
+  display: grid;
+  justify-items: start;
+  gap: 4px;
+}
+
+.footer__grid a {
+  display: inline-block;
+  padding: 5px 0;
+  color: var(--on-char-mid);
+  text-decoration: none;
+  overflow-wrap: anywhere;
+  transition: color var(--d-control) var(--ease-snap);
+}
+
+.footer__grid a:hover { color: var(--on-char); }
+.footer__grid p { overflow-wrap: anywhere; }
+
+.footer__about p {
+  max-width: 34ch;
+  margin-top: 18px;
+  color: var(--on-char-dim);
+  font-size: 0.95rem;
+}
+
+.footer__col h3 {
+  margin-bottom: 18px;
+  font-family: var(--condensed);
+  font-size: var(--t-label);
+  font-weight: 600;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--amber);
+}
+
+.footer__col li + li { margin-top: 10px; }
+
+.footer__col a {
+  display: inline-block;
+  padding: 3px 0;
+  color: var(--on-char-mid);
+  text-decoration: none;
+  transition: color var(--d-control) var(--ease-snap);
+}
+
+.footer__col a:hover { color: var(--on-char); }
+
+.footer__bottom {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+  padding-block: 26px 34px;
+  border-top: 1px solid var(--rule-light-soft);
+  color: var(--on-char-dim);
+  font-size: 0.86rem;
+}
+
+.footer__bottom a {
+  /* Line-height alone left this under the WCAG 2.2 SC 2.5.8 minimum target size. */
+  padding: 6px 0;
+  font-family: var(--condensed);
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  text-decoration: none;
+  color: var(--on-char-mid);
+  transition: color var(--d-control) var(--ease-snap);
+}
+
+.footer__bottom a:hover { color: var(--amber); }
+
+/* ============================================================ breakpoints */
+
+@media (max-width: 1024px) {
+  :root { --header-h: 70px; }
+  .footer__grid { grid-template-columns: 1fr 1fr; }
+}
+
+@media (max-width: 840px) {
+  .nav-toggle { display: flex; }
+
+  .nav-menu {
+    position: fixed;
+    inset: 0;
+    z-index: 99;
+    display: grid;
+    align-content: start;
+    gap: 0;
+    padding: calc(var(--header-h) + 32px) var(--gutter) 40px;
+    background: var(--ivory);
+    color: var(--on-ivory);
+    transform: translateY(-100%);
+    visibility: hidden;
+    transition: transform var(--d-ui) var(--ease-out), visibility 0s linear var(--d-ui);
+    overflow-y: auto;
+  }
+
+  .nav-menu.is-open {
+    transform: translateY(0);
+    visibility: visible;
+    transition: transform var(--d-ui) var(--ease-out), visibility 0s;
+  }
+
+  /* Once the ivory drawer is open the toggle sits on a light ground. */
+  .nav-toggle[aria-expanded="true"] {
+    background: transparent;
+    border-color: var(--rule-dark);
+  }
+
+  .nav-toggle[aria-expanded="true"] span { background: var(--on-ivory); }
+
+  .nav-profile {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    padding-bottom: 22px;
+    margin-bottom: 10px;
+    border-bottom: 1px solid var(--rule-dark);
+  }
+
+  .nav-profile img {
+    width: 46px;
+    height: 46px;
+    border-radius: 50%;
+    object-fit: cover;
+    border: 1px solid var(--rule-copper);
+  }
+
+  .nav-profile span { display: grid; }
+  .nav-profile b { font-family: var(--display); font-size: 1.05rem; }
+  .nav-profile i { font-style: normal; font-size: 0.82rem; color: var(--on-ivory-dim); }
+
+  .nav-menu > a {
+    padding: 17px 0;
+    border-bottom: 1px solid var(--rule-dark-soft);
+    font-family: var(--display);
+    font-size: 1.75rem;
+    font-weight: 600;
+    letter-spacing: -0.02em;
+    text-transform: none;
+    color: var(--on-ivory);
+  }
+
+  .nav-menu > a::after { display: none; }
+  .nav-menu > a[aria-current="page"] { color: var(--copper); }
+
+  .nav-menu .nav-menu__cta {
+    margin-top: 26px;
+    padding: 17px 24px;
+    text-align: center;
+    background: var(--copper);
+    border-color: var(--copper);
+    color: #fff;
+    font-family: var(--condensed);
+    font-size: 1rem;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+  }
+
+  .nav-menu .nav-menu__cta:hover { background: var(--copper-deep); color: #fff; }
+}
+
+@media (max-width: 640px) {
+  .footer__grid { grid-template-columns: 1fr; }
+  .footer__bottom { flex-direction: column; align-items: flex-start; gap: 12px; }
+}

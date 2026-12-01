@@ -1,0 +1,648 @@
+/* Homepage — "Live, in every frame" */
+
+/* ====================================================== 01 · ARRIVAL (hero) */
+
+/* The masthead sits ON the photograph as a nameplate, full-bleed to the gutters,
+   with a data bar pinned to the bottom edge. That top-anchored nameplate over a
+   bottom-anchored bar is the page's signature composition. */
+.arrival {
+  position: relative;
+  min-height: 100svh;
+  display: grid;
+  grid-template-rows: auto 1fr auto;
+  overflow: hidden;
+  background: var(--char);
+  color: var(--on-char);
+  isolation: isolate;
+}
+
+.arrival__media {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+}
+
+/* The source photograph is a tall portrait (roughly 9:16) shown in a landscape
+   frame, so the crop is severe and the focal point has to be set deliberately.
+   The nameplate occupies the left two-thirds, so the focal point is pushed into
+   the clear right-hand column rather than sitting under the type. */
+.arrival__media img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 34% 17%;
+}
+
+/* Dark where the type sits, open where the face is. */
+.arrival__veil {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  background:
+    linear-gradient(180deg, rgba(15, 13, 9, 0.7) 0%, rgba(15, 13, 9, 0.16) 26%, rgba(15, 13, 9, 0.42) 58%, rgba(15, 13, 9, 0.94) 100%),
+    linear-gradient(100deg, rgba(15, 13, 9, 0.66) 0%, rgba(15, 13, 9, 0.1) 58%, transparent 100%);
+}
+
+.arrival__top {
+  position: relative;
+  z-index: 2;
+  padding-top: calc(var(--header-h) + clamp(20px, 3.4vw, 42px));
+}
+
+.arrival__eyebrow {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  font-family: var(--condensed);
+  font-size: var(--t-label);
+  font-weight: 600;
+  letter-spacing: 0.24em;
+  text-transform: uppercase;
+  color: var(--amber);
+}
+
+.arrival__eyebrow::after {
+  content: "";
+  flex: 1;
+  height: 1px;
+  max-width: 260px;
+  background: linear-gradient(90deg, var(--amber), transparent);
+}
+
+/* The nameplate: bottom-anchored, full gutter-to-gutter, with the positioning
+   line set against its last rule. */
+.arrival__content {
+  position: relative;
+  z-index: 2;
+  align-self: end;
+}
+
+.arrival__title {
+  margin-bottom: clamp(14px, 2vw, 24px);
+  color: var(--on-char);
+}
+
+.arrival__line { display: block; }
+.arrival__line em { color: var(--amber); }
+
+.arrival__positioning {
+  max-width: 30ch;
+  font-family: var(--display);
+  font-size: clamp(1.1rem, 1.7vw, 1.6rem);
+  font-style: italic;
+  font-weight: 400;
+  line-height: 1.36;
+  color: var(--on-char);
+  text-shadow: 0 1px 18px rgba(12, 10, 7, 0.6);
+}
+
+.arrival__bar {
+  position: relative;
+  z-index: 2;
+  align-self: end;
+  padding-block: clamp(18px, 2.4vw, 30px) clamp(24px, 3.2vw, 42px);
+}
+
+.arrival__bar-inner {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: clamp(22px, 4vw, 60px);
+  flex-wrap: wrap;
+  padding-top: clamp(16px, 2.2vw, 26px);
+  border-top: 1px solid var(--rule-light);
+}
+
+.arrival__facts {
+  display: flex;
+  align-items: flex-start;
+  gap: clamp(24px, 4vw, 56px);
+  flex-wrap: wrap;
+}
+
+.arrival__fact { display: grid; gap: 4px; }
+
+.arrival__fact b {
+  font-family: var(--display);
+  font-size: clamp(1.5rem, 2.6vw, 2.3rem);
+  font-weight: 700;
+  line-height: 1;
+  letter-spacing: -0.02em;
+  font-variant-numeric: tabular-nums;
+}
+
+.arrival__fact span {
+  font-family: var(--condensed);
+  font-size: var(--t-label);
+  font-weight: 600;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--on-char-mid);
+}
+
+.arrival__actions {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+/* ==================================================== 02 · ARTIST MONOGRAPH */
+
+.artist {
+  display: grid;
+  grid-template-columns: minmax(0, 0.82fr) minmax(0, 1.18fr);
+  gap: clamp(36px, 6vw, 96px);
+  align-items: start;
+}
+
+.artist__portrait { position: relative; }
+
+.artist__portrait img {
+  width: 100%;
+  /* 895x1280 source. Matching the frame to the file means the photograph is
+     shown whole rather than cropped into a face close-up. */
+  aspect-ratio: 7 / 10;
+  object-fit: cover;
+  object-position: center;
+}
+
+.artist__portrait figcaption {
+  margin-top: 18px;
+  font-family: var(--condensed);
+  font-size: var(--t-label);
+  font-weight: 600;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--on-ivory-dim);
+}
+
+.artist__copy .headline { max-width: 16ch; }
+
+.artist__quote {
+  margin: 30px 0;
+  padding-left: 22px;
+  border-left: 2px solid var(--copper);
+  font-family: var(--display);
+  font-size: clamp(1.3rem, 2.2vw, 1.95rem);
+  font-style: italic;
+  font-weight: 500;
+  line-height: 1.32;
+  color: var(--on-ivory);
+}
+
+.artist__copy .lede + .lede { margin-top: 16px; }
+
+.artist__meta {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 22px;
+  margin-top: 38px;
+  padding-top: 28px;
+  border-top: 1px solid var(--rule-dark);
+}
+
+.artist__meta div { display: grid; gap: 6px; }
+
+.artist__meta dt {
+  font-family: var(--condensed);
+  font-size: var(--t-label);
+  font-weight: 600;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--on-ivory-dim);
+}
+
+.artist__meta dd {
+  margin: 0;
+  font-family: var(--display);
+  font-size: clamp(1.15rem, 1.7vw, 1.5rem);
+  font-weight: 600;
+  line-height: 1.2;
+}
+
+/* ================================================== 03 · PERFORMANCE RAILS */
+
+/* Three cards span the shell exactly. A rail with three films therefore reads as
+   a finished row rather than a short strip against an empty gap, and a longer
+   rail scrolls from a full-width start. */
+.archive-strip[data-performance-rail] {
+  grid-auto-columns: calc((100% - 36px) / 3);
+}
+
+/* A rail holding only two films would otherwise sit against a third of empty
+   band. Halves make it a finished row instead. */
+.archive-strip[data-performance-rail]:not(:has(> :nth-child(3))) {
+  grid-auto-columns: calc((100% - 18px) / 2);
+}
+
+.perf-head {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 32px;
+  flex-wrap: wrap;
+  margin-bottom: clamp(30px, 4vw, 52px);
+}
+
+.perf-head .lede { max-width: 40ch; }
+
+/* Each formation gets its own rail with its own heading, count and controls.
+   Stage, Solo and Band are genuinely different products, so they are not
+   collapsed into one filtered grid. */
+.formation + .formation {
+  margin-top: clamp(48px, 6vw, 84px);
+  padding-top: clamp(40px, 5vw, 70px);
+  border-top: 1px solid var(--rule-light-soft);
+}
+
+.formation__head {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 24px;
+  flex-wrap: wrap;
+  margin-bottom: 24px;
+}
+
+.formation__title {
+  display: flex;
+  align-items: baseline;
+  gap: 16px;
+  flex-wrap: wrap;
+}
+
+.formation__title h3 {
+  font-family: var(--display);
+  font-size: clamp(1.7rem, 3.1vw, 2.9rem);
+  font-weight: 600;
+  letter-spacing: -0.02em;
+  line-height: 1;
+}
+
+.formation__title p {
+  max-width: 46ch;
+  font-size: 0.98rem;
+  color: var(--on-char-mid);
+}
+
+.formation__tools {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+}
+
+/* ====================================================== 04 · PHOTO ARCHIVE */
+
+.archive-head {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 32px;
+  flex-wrap: wrap;
+  margin-bottom: clamp(28px, 3.6vw, 46px);
+}
+
+/* Deliberately uneven: a tall lead frame, then a stack. It reads as a contact
+   sheet rather than a card grid. */
+.archive-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 16px;
+}
+
+.archive-grid .media-button { aspect-ratio: 3 / 4; }
+.archive-grid > *:nth-child(1) { grid-column: span 2; grid-row: span 2; }
+.archive-grid > *:nth-child(1) .media-button { aspect-ratio: 1 / 1; height: 100%; }
+.archive-grid > *:nth-child(4) { grid-column: span 2; }
+.archive-grid > *:nth-child(4) .media-button { aspect-ratio: 16 / 9; }
+/* The final pair widens so the contact sheet ends on a full row rather than
+   two portraits beside an empty half. */
+.archive-grid > *:nth-child(5),
+.archive-grid > *:nth-child(6) { grid-column: span 2; }
+.archive-grid > *:nth-child(5) .media-button,
+.archive-grid > *:nth-child(6) .media-button { aspect-ratio: 16 / 10; }
+
+/* ============================================= 05 · EVENTS AND SERVICES */
+
+.events-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.05fr);
+  gap: clamp(34px, 5vw, 80px);
+  align-items: start;
+}
+
+.events-list { border-top: 1px solid var(--rule-dark); }
+
+.event-row {
+  display: grid;
+  grid-template-columns: 54px minmax(0, 1fr);
+  gap: 20px;
+  align-items: baseline;
+  padding: 24px 0;
+  border-bottom: 1px solid var(--rule-dark);
+}
+
+.event-row__num {
+  font-family: var(--condensed);
+  font-size: var(--t-label);
+  font-weight: 600;
+  letter-spacing: 0.18em;
+  color: var(--copper);
+  font-variant-numeric: tabular-nums;
+}
+
+.event-row h3 {
+  margin-bottom: 8px;
+  font-family: var(--display);
+  font-size: clamp(1.3rem, 2.2vw, 1.85rem);
+  font-weight: 600;
+  letter-spacing: -0.018em;
+  line-height: 1.12;
+}
+
+.event-row p {
+  max-width: 52ch;
+  font-size: 0.97rem;
+  color: var(--on-ivory-mid);
+}
+
+.events-aside { position: sticky; top: calc(var(--header-h) + 28px); }
+
+.events-aside figure { position: relative; }
+
+.events-aside img {
+  width: 100%;
+  /* band-live-* is a 4:3 landscape file. */
+  aspect-ratio: 4 / 3;
+  object-fit: cover;
+}
+
+.events-aside__panel {
+  margin-top: 30px;
+  padding: 28px;
+  background: var(--char);
+  color: var(--on-char);
+}
+
+.events-aside__panel h3 {
+  margin-bottom: 12px;
+  font-family: var(--display);
+  font-size: 1.45rem;
+  font-weight: 600;
+}
+
+.events-aside__panel p {
+  margin-bottom: 22px;
+  font-size: 0.95rem;
+  color: var(--on-char-mid);
+}
+
+/* ========================================================== 06 · BOOKING */
+
+.connect {
+  background: var(--ivory-deep);
+  color: var(--on-ivory);
+  border-top: 1px solid var(--rule-dark-soft);
+}
+
+.connect__grid {
+  display: grid;
+  grid-template-columns: minmax(0, 0.78fr) minmax(0, 1.22fr);
+  gap: clamp(36px, 5vw, 88px);
+  align-items: start;
+}
+
+.connect__intro { position: sticky; top: calc(var(--header-h) + 28px); }
+.connect__intro .headline { max-width: 12ch; }
+.connect__intro .lede { margin-bottom: 30px; }
+
+.contact-list { border-top: 1px solid var(--rule-dark); }
+
+.contact-list li { border-bottom: 1px solid var(--rule-dark); }
+
+.contact-list a,
+.contact-list__static {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 16px 0;
+  text-decoration: none;
+  color: inherit;
+  transition: color var(--d-control) var(--ease-snap);
+}
+
+.contact-list a:hover { color: var(--copper); }
+
+.contact-list span {
+  display: grid;
+  gap: 3px;
+}
+
+.contact-list b {
+  font-family: var(--condensed);
+  font-size: var(--t-label);
+  font-weight: 600;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--wine);
+}
+
+.connect__socials {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 18px;
+  margin-top: 24px;
+}
+
+/* The 18px gap is under the 24px spacing exception in WCAG 2.2 SC 2.5.8, so
+   these have to meet the 24x24 target minimum on their own. */
+.connect__socials a {
+  padding: 7px 0;
+  font-family: var(--condensed);
+  font-size: 0.86rem;
+  font-weight: 600;
+  letter-spacing: 0.13em;
+  text-transform: uppercase;
+  text-decoration: none;
+  color: var(--on-ivory);
+  border-bottom: 1px solid var(--rule-dark);
+  transition: color var(--d-control) var(--ease-snap),
+              border-color var(--d-control) var(--ease-snap);
+}
+
+.connect__socials a:hover { color: var(--copper); border-color: var(--copper); }
+
+/* ==================================================== 07 · AUDIENCE VOICES */
+
+.voices-head {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 32px;
+  flex-wrap: wrap;
+  margin-bottom: clamp(28px, 3.6vw, 46px);
+}
+
+.voices-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 18px;
+}
+
+.voices-grid .media-button { aspect-ratio: 3 / 4; }
+
+.voices-note {
+  margin-top: 30px;
+  padding-top: 22px;
+  border-top: 1px solid var(--rule-light-soft);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+  flex-wrap: wrap;
+}
+
+.voices-note p {
+  max-width: 58ch;
+  font-size: 0.95rem;
+  color: var(--on-char-dim);
+}
+
+/* ========================================================= 08 · ACADEMIES */
+
+.academies-head { max-width: 44ch; margin-bottom: clamp(28px, 3.6vw, 48px); }
+
+.academy-portals {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 20px;
+}
+
+.academy-portal {
+  position: relative;
+  display: grid;
+  align-content: space-between;
+  gap: 40px;
+  min-height: 280px;
+  padding: 32px;
+  background: var(--ivory);
+  border: 1px solid var(--rule-dark);
+  color: var(--on-ivory);
+  text-decoration: none;
+  overflow: hidden;
+  transition: background var(--d-ui) var(--ease-out),
+              color var(--d-ui) var(--ease-out),
+              border-color var(--d-ui) var(--ease-out);
+}
+
+.academy-portal::after {
+  content: "";
+  position: absolute;
+  right: -60px;
+  bottom: -60px;
+  width: 180px;
+  height: 180px;
+  border: 1px solid var(--rule-copper);
+  border-radius: 50%;
+  transition: transform var(--d-ui) var(--ease-out);
+}
+
+.academy-portal:hover { background: var(--char); color: var(--on-char); border-color: var(--char); }
+.academy-portal:hover::after { transform: scale(1.16); }
+
+.academy-portal__kicker {
+  font-family: var(--condensed);
+  font-size: var(--t-label);
+  font-weight: 600;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--copper);
+}
+
+.academy-portal:hover .academy-portal__kicker { color: var(--amber); }
+
+.academy-portal h3 {
+  font-family: var(--display);
+  font-size: clamp(1.9rem, 3.4vw, 3rem);
+  font-weight: 600;
+  line-height: 1;
+  letter-spacing: -0.028em;
+}
+
+.academy-portal__go {
+  position: relative;
+  z-index: 1;
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  font-family: var(--condensed);
+  font-size: 0.84rem;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+
+/* ============================================================ breakpoints */
+
+@media (max-width: 1024px) {
+  .artist { grid-template-columns: 1fr; gap: 40px; }
+  .artist__portrait { max-width: 520px; }
+  .events-grid { grid-template-columns: 1fr; }
+  .events-aside { position: static; }
+  .events-aside img { aspect-ratio: 4 / 3; }
+  .connect__grid { grid-template-columns: 1fr; }
+  .connect__intro { position: static; }
+  .archive-strip[data-performance-rail] { grid-auto-columns: calc((100% - 18px) / 2); }
+  .archive-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .archive-grid > *:nth-child(1),
+  .archive-grid > *:nth-child(4),
+  .archive-grid > *:nth-child(5),
+  .archive-grid > *:nth-child(6) { grid-column: span 2; grid-row: auto; }
+  .archive-grid > *:nth-child(1) .media-button { aspect-ratio: 16 / 10; }
+}
+
+@media (max-width: 840px) {
+  /* The sticky booking pill is fixed 18px from the bottom and ~50px tall. The
+     hero's own actions sit at the bottom of a 100svh section, so without this
+     reservation the pill lands on top of "Watch Live". */
+  .arrival__bar { padding-bottom: 96px; }
+}
+
+@media (max-width: 768px) {
+  .arrival__bar-inner { flex-direction: column; align-items: stretch; }
+  .arrival__actions { width: 100%; }
+  .arrival__actions .button { flex: 1 1 auto; }
+  .artist__meta { grid-template-columns: 1fr; gap: 16px; }
+  .artist__meta div {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 16px;
+    padding-bottom: 12px;
+    border-bottom: 1px solid var(--rule-dark-soft);
+  }
+  .archive-strip[data-performance-rail] { grid-auto-columns: 80%; }
+  .voices-grid { grid-template-columns: 1fr; }
+  .academy-portals { grid-template-columns: 1fr; }
+  .formation__head { align-items: flex-start; }
+}
+
+@media (max-width: 560px) {
+  .arrival__facts { gap: 20px 28px; }
+  .arrival__actions { flex-direction: column; align-items: stretch; }
+  .archive-grid { grid-template-columns: 1fr; }
+  .archive-grid > *:nth-child(1),
+  .archive-grid > *:nth-child(4),
+  .archive-grid > *:nth-child(5),
+  .archive-grid > *:nth-child(6) { grid-column: auto; }
+  .archive-grid .media-button,
+  .archive-grid > *:nth-child(1) .media-button,
+  .archive-grid > *:nth-child(4) .media-button,
+  .archive-grid > *:nth-child(5) .media-button,
+  .archive-grid > *:nth-child(6) .media-button { aspect-ratio: 4 / 5; }
+  .event-row { grid-template-columns: 40px minmax(0, 1fr); gap: 14px; }
+  :root { --frame-inset: 8px; }
+  .framed::before, .framed::after { width: 38px; height: 38px; }
+}

@@ -1,320 +1,200 @@
-import {
-  VIDEOS,
-  PHOTOS,
-  VIDEO_CATEGORIES,
-  PHOTO_CATEGORIES,
-  filterMediaItems,
-  countByCategory,
-  findAdjacentItem,
-} from "./catalog.js";
+/* Showreel video modal + photo lightbox.
+ *
+ * Videos carry preload="none" and no src until opened, so the page costs nothing in
+ * bandwidth until a visitor deliberately chooses a clip. Only one video can ever play:
+ * the element is torn down on close. */
+(() => {
+  "use strict";
 
-function escapeHtml(str) {
-  return String(str)
-    .replace(/&/g, "&amp;")
-    .replace(/</g, "&lt;")
-    .replace(/>/g, "&gt;")
-    .replace(/"/g, "&quot;");
-}
+  const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
-function createVideoCardHtml(video) {
-  return `
-    <button class="video-card spotlight-card" type="button" data-open-video="${escapeHtml(video.id)}" aria-label="Play ${escapeHtml(video.title)} (${escapeHtml(video.duration)})">
-      <div class="video-card__thumb">
-        <img
-          src="${escapeHtml(video.poster)}"
-          alt="${escapeHtml(video.title)} — ${escapeHtml(video.venueTag)}"
-          loading="lazy"
-          decoding="async"
-          referrerpolicy="no-referrer"
-        >
-        <div class="video-card__scrim">
-          <div class="video-card__top-meta">
-            <span>${video.isNew ? "Recent Stage" : "Archive"}</span>
-            <span class="tabular">${escapeHtml(video.duration)}</span>
-          </div>
-          <div class="video-card__play-row">
-            <span class="video-card__play" aria-hidden="true">
-              <svg viewBox="0 0 24 24"><polygon points="6 4 20 12 6 20 6 4"></polygon></svg>
-            </span>
-            <span class="video-card__venue">${escapeHtml(video.venueTag)}</span>
-          </div>
-        </div>
-      </div>
-      <div class="video-card__body">
-        <span class="video-card__cat">${escapeHtml(video.categoryLabel)}</span>
-        <h4 class="video-card__title">${escapeHtml(video.title)}</h4>
-        <p class="video-card__caption">${escapeHtml(video.caption)}</p>
-      </div>
-    </button>
-  `;
-}
+  /* --------------------------------------------------------- modal plumbing */
 
-function createPhotoCardHtml(photo, index) {
-  const wideClass = index === 0 ? " photo-card--wide" : "";
-  return `
-    <button class="photo-card spotlight-card${wideClass}" type="button" data-open-photo="${escapeHtml(photo.id)}" aria-label="View photo: ${escapeHtml(photo.title)}">
-      <div class="photo-card__media">
-        <img
-          src="${escapeHtml(photo.src)}"
-          ${photo.srcset ? `srcset="${escapeHtml(photo.srcset)}" sizes="(max-width: 720px) 100vw, (max-width: 1100px) 50vw, 38vw"` : ""}
-          alt="${escapeHtml(photo.title)} — ${escapeHtml(photo.caption)}"
-          width="${photo.width}"
-          height="${photo.height}"
-          loading="lazy"
-          decoding="async"
-          referrerpolicy="no-referrer"
-        >
-      </div>
-      <div class="photo-card__body">
-        <span class="photo-card__cat">${escapeHtml(photo.categoryLabel)}</span>
-        <h4 class="photo-card__title">${escapeHtml(photo.title)}</h4>
-        <p class="photo-card__caption">${escapeHtml(photo.caption)}</p>
-      </div>
-    </button>
-  `;
-}
+  let lastFocused = null;
 
-function initMediaGallery() {
-  const videoFilterBar = document.querySelector("[data-video-filters]");
-  const videoGrid = document.querySelector("[data-video-grid]");
-  const videoStatus = document.querySelector("[data-video-status]");
+  const focusables = (root) =>
+    [...root.querySelectorAll('button, [href], video, [tabindex]:not([tabindex="-1"])')]
+      .filter((el) => !el.hidden && el.offsetParent !== null);
 
-  const photoFilterBar = document.querySelector("[data-photo-filters]");
-  const photoGrid = document.querySelector("[data-photo-grid]");
-  const photoStatus = document.querySelector("[data-photo-status]");
-
-  const modal = document.querySelector("[data-media-modal]");
-  if (!modal) return;
-
-  const modalCat = modal.querySelector("[data-modal-category]");
-  const modalTitle = modal.querySelector("[data-modal-title]");
-  const modalStage = modal.querySelector("[data-modal-stage]");
-  const modalCaption = modal.querySelector("[data-modal-caption]");
-  const modalPrev = modal.querySelector("[data-modal-prev]");
-  const modalNext = modal.querySelector("[data-modal-next]");
-  const modalClose = modal.querySelector("[data-modal-close]");
-
-  let activeVideoCat = "all";
-  let activePhotoCat = "all";
-  let modalState = { type: null, id: null, list: [] };
-  let lastTrigger = null;
-
-  const videoCounts = countByCategory(VIDEOS, VIDEO_CATEGORIES);
-  const photoCounts = countByCategory(PHOTOS, PHOTO_CATEGORIES);
-
-  function renderFilterTabs(container, categories, counts, activeId, type) {
-    if (!container) return;
-    container.innerHTML = categories
-      .map((cat) => {
-        const active = cat.id === activeId;
-        return `
-          <button
-            type="button"
-            class="filter-tab${active ? " is-active" : ""}"
-            aria-pressed="${active}"
-            data-filter-${type}="${escapeHtml(cat.id)}"
-          >
-            <span>${escapeHtml(cat.label)}</span>
-            <span class="filter-tab__count">${counts[cat.id] ?? 0}</span>
-          </button>
-        `;
-      })
-      .join("");
+  /* `trigger` is passed explicitly rather than read from document.activeElement, which is
+     not reliably the button that opened the modal. */
+  function openModal(modal, trigger) {
+    lastFocused = trigger instanceof HTMLElement ? trigger : document.activeElement;
+    modal.hidden = false;
+    document.body.classList.add("menu-open");        // reuses the existing scroll lock
+    const first = focusables(modal)[0];
+    first?.focus();
   }
 
-  function renderVideos() {
-    if (!videoGrid) return;
-    const items = filterMediaItems(VIDEOS, activeVideoCat);
-    renderFilterTabs(videoFilterBar, VIDEO_CATEGORIES, videoCounts, activeVideoCat, "video");
-    videoGrid.innerHTML = items.map(createVideoCardHtml).join("");
-    if (videoStatus) {
-      const catLabel = VIDEO_CATEGORIES.find((c) => c.id === activeVideoCat)?.label || "All";
-      videoStatus.textContent = `${items.length} ${items.length === 1 ? "video" : "videos"} · ${catLabel}`;
+  function closeModal(modal) {
+    modal.hidden = true;
+    document.body.classList.remove("menu-open");
+    if (lastFocused instanceof HTMLElement) lastFocused.focus();
+  }
+
+  function trapFocus(modal, event) {
+    if (event.key !== "Tab") return;
+    const items = focusables(modal);
+    if (!items.length) return;
+    const first = items[0];
+    const last = items[items.length - 1];
+    if (event.shiftKey && document.activeElement === first) {
+      event.preventDefault();
+      last.focus();
+    } else if (!event.shiftKey && document.activeElement === last) {
+      event.preventDefault();
+      first.focus();
     }
   }
 
-  function renderPhotos() {
-    if (!photoGrid) return;
-    const items = filterMediaItems(PHOTOS, activePhotoCat);
-    renderFilterTabs(photoFilterBar, PHOTO_CATEGORIES, photoCounts, activePhotoCat, "photo");
-    photoGrid.innerHTML = items.map(createPhotoCardHtml).join("");
-    if (photoStatus) {
-      const catLabel = PHOTO_CATEGORIES.find((c) => c.id === activePhotoCat)?.label || "All";
-      photoStatus.textContent = `${items.length} ${items.length === 1 ? "photo" : "photos"} · ${catLabel}`;
-    }
+  /* ------------------------------------------------------------- video modal */
+
+  const videoModal = document.querySelector("[data-video-modal]");
+  const videoEl = videoModal?.querySelector("[data-modal-video]");
+  const videoCaption = videoModal?.querySelector("[data-modal-caption]");
+
+  function closeVideo() {
+    if (!videoModal || !videoEl) return;
+    videoEl.pause();
+    // Dropping the source releases the buffer and guarantees nothing keeps streaming.
+    videoEl.removeAttribute("src");
+    videoEl.load();
+    closeModal(videoModal);
   }
 
-  function clearMediaStage() {
-    const video = modalStage.querySelector("video");
-    if (video) {
-      video.pause();
-      video.removeAttribute("src");
-      video.replaceChildren();
-      video.load();
-    }
-    modalStage.replaceChildren();
-  }
-
-  function openModal(type, item, list, triggerEl = null) {
-    if (!item) return;
-    lastTrigger = triggerEl || document.activeElement;
-    modalState = { type, id: item.id, list };
-
-    const isPortrait = item.aspect === "portrait" || item.orientation === "portrait";
-    modal.classList.toggle("modal--portrait", isPortrait);
-    modal.classList.toggle("modal--landscape", !isPortrait);
-
-    modalCat.textContent =
-      type === "video"
-        ? `${item.categoryLabel} · ${item.venueTag} · ${item.duration}`
-        : item.categoryLabel;
-    modalTitle.textContent = item.title;
-    modalCaption.textContent = item.caption;
-
-    clearMediaStage();
-    if (type === "video") {
-      const video = document.createElement("video");
-      video.controls = true;
-      video.playsInline = true;
-      video.autoplay = true;
-      video.preload = "auto";
-      video.poster = item.poster;
-
-      const primary = document.createElement("source");
-      primary.src = item.src;
-      primary.type = "video/mp4";
-      video.appendChild(primary);
-
-      if (item.fallbackSrc && item.fallbackSrc !== item.src) {
-        const secondary = document.createElement("source");
-        secondary.src = item.fallbackSrc;
-        video.appendChild(secondary);
-      }
-      modalStage.appendChild(video);
-      video.play().catch(() => {});
-    } else {
-      const img = document.createElement("img");
-      img.src = item.src;
-      img.alt = `${item.title} — ${item.caption}`;
-      img.referrerPolicy = "no-referrer";
-      modalStage.appendChild(img);
-    }
-
-    const hasMultiple = Array.isArray(list) && list.length > 1;
-    modalPrev.hidden = !hasMultiple;
-    modalNext.hidden = !hasMultiple;
-
-    if (typeof modal.showModal === "function") {
-      if (!modal.open) modal.showModal();
-    } else {
-      modal.setAttribute("open", "");
-    }
-    document.body.style.overflow = "hidden";
-    modalClose.focus();
-  }
-
-  function cleanupModalState() {
-    clearMediaStage();
-    modal.classList.remove("modal--portrait", "modal--landscape");
-    document.body.style.overflow = "";
-    modalState = { type: null, id: null, list: [] };
-    if (lastTrigger && typeof lastTrigger.focus === "function") {
-      lastTrigger.focus();
-    }
-  }
-
-  function closeModal() {
-    if (typeof modal.close === "function" && modal.open) {
-      modal.close();
-    } else {
-      modal.removeAttribute("open");
-      cleanupModalState();
-    }
-  }
-
-  modal.addEventListener("close", cleanupModalState);
-
-  function stepModal(direction) {
-    if (!modalState.type || !modalState.list.length) return;
-    const nextItem = findAdjacentItem(modalState.list, modalState.id, direction);
-    if (nextItem) {
-      openModal(modalState.type, nextItem, modalState.list, lastTrigger);
-    }
-  }
-
-  if (videoFilterBar) {
-    videoFilterBar.addEventListener("click", (e) => {
-      const btn = e.target.closest("[data-filter-video]");
-      if (!btn) return;
-      activeVideoCat = btn.dataset.filterVideo;
-      renderVideos();
+  document.querySelectorAll("[data-video]").forEach((trigger) => {
+    trigger.addEventListener("click", () => {
+      if (!videoModal || !videoEl) return;
+      videoEl.src = trigger.dataset.video;
+      videoEl.poster = trigger.dataset.poster ?? "";
+      if (videoCaption) videoCaption.textContent = trigger.dataset.label ?? "";
+      openModal(videoModal, trigger);
+      videoEl.focus();
+      // Manual open: play because the visitor asked for it, but never with surprise audio.
+      videoEl.play().catch(() => { /* autoplay policy — controls are available */ });
     });
+  });
+
+  /* ---------------------------------------------------------------- lightbox */
+
+  const lightbox = document.querySelector("[data-lightbox]");
+  const lightboxImg = lightbox?.querySelector("[data-lightbox-img]");
+  const lightboxCaption = lightbox?.querySelector("[data-lightbox-caption]");
+  const shots = [...document.querySelectorAll("[data-full]")];
+  let activeShots = shots;
+  let shotIndex = 0;
+
+  function showShot(index) {
+    if (!activeShots.length || !lightboxImg) return;
+    shotIndex = (index + activeShots.length) % activeShots.length;
+    const shot = activeShots[shotIndex];
+    lightboxImg.src = shot.dataset.full;
+    lightboxImg.alt = shot.querySelector("img")?.alt ?? "";
+    if (lightboxCaption) {
+      lightboxCaption.textContent =
+        `${shot.dataset.caption ?? ""} — ${shotIndex + 1} of ${activeShots.length}`;
+    }
   }
 
-  if (photoFilterBar) {
-    photoFilterBar.addEventListener("click", (e) => {
-      const btn = e.target.closest("[data-filter-photo]");
-      if (!btn) return;
-      activePhotoCat = btn.dataset.filterPhoto;
-      renderPhotos();
+  shots.forEach((shot) => {
+    shot.addEventListener("click", () => {
+      if (!lightbox) return;
+      const group = shot.dataset.galleryGroup;
+      activeShots = group ? shots.filter((item) => item.dataset.galleryGroup === group) : shots;
+      showShot(activeShots.indexOf(shot));
+      openModal(lightbox, shot);
     });
-  }
+  });
 
-  document.addEventListener("click", (e) => {
-    const videoBtn = e.target.closest("[data-open-video]");
-    if (videoBtn) {
-      const id = videoBtn.dataset.openVideo;
-      const list = filterMediaItems(VIDEOS, activeVideoCat);
-      const item = list.find((v) => v.id === id) || VIDEOS.find((v) => v.id === id);
-      openModal("video", item, list.length ? list : VIDEOS, videoBtn);
+  lightbox?.querySelector("[data-lightbox-prev]")?.addEventListener("click", () => showShot(shotIndex - 1));
+  lightbox?.querySelector("[data-lightbox-next]")?.addEventListener("click", () => showShot(shotIndex + 1));
+
+  /* ------------------------------------------------------------- shared events */
+
+  document.querySelectorAll("[data-modal-close]").forEach((btn) => {
+    btn.addEventListener("click", () => {
+      const modal = btn.closest(".media-modal");
+      if (modal === videoModal) closeVideo();
+      else if (modal) closeModal(modal);
+    });
+  });
+
+  // Backdrop click closes, but clicks on the media itself must not.
+  document.querySelectorAll(".media-modal").forEach((modal) => {
+    modal.addEventListener("pointerdown", (event) => {
+      if (event.target !== modal) return;
+      if (modal === videoModal) closeVideo();
+      else closeModal(modal);
+    });
+  });
+
+  document.addEventListener("keydown", (event) => {
+    const openOne = [videoModal, lightbox].find((m) => m && !m.hidden);
+    if (!openOne) return;
+
+    if (event.key === "Escape") {
+      if (openOne === videoModal) closeVideo();
+      else closeModal(openOne);
       return;
     }
-
-    const photoBtn = e.target.closest("[data-open-photo]");
-    if (photoBtn) {
-      const id = photoBtn.dataset.openPhoto;
-      const list = filterMediaItems(PHOTOS, activePhotoCat);
-      const item = list.find((p) => p.id === id) || PHOTOS.find((p) => p.id === id);
-      openModal("photo", item, list.length ? list : PHOTOS, photoBtn);
+    if (openOne === lightbox) {
+      if (event.key === "ArrowLeft") { event.preventDefault(); showShot(shotIndex - 1); }
+      if (event.key === "ArrowRight") { event.preventDefault(); showShot(shotIndex + 1); }
     }
+    trapFocus(openOne, event);
   });
 
-  modalPrev?.addEventListener("click", () => stepModal(-1));
-  modalNext?.addEventListener("click", () => stepModal(1));
-  modalClose?.addEventListener("click", closeModal);
-  modal.addEventListener("click", (e) => {
-    if (e.target === modal) closeModal();
+  /* --------------------------------------------------- swipe on the lightbox */
+
+  if (lightbox) {
+    let startX = null;
+    lightbox.addEventListener("touchstart", (e) => { startX = e.changedTouches[0].clientX; }, { passive: true });
+    lightbox.addEventListener("touchend", (e) => {
+      if (startX === null) return;
+      const dx = e.changedTouches[0].clientX - startX;
+      if (Math.abs(dx) > 45) showShot(dx > 0 ? shotIndex - 1 : shotIndex + 1);
+      startX = null;
+    }, { passive: true });
+  }
+
+  /* ------------------------------------------------- pointer light on media cards */
+
+  if (!reduceMotion && window.matchMedia("(hover: hover) and (pointer: fine)").matches) {
+    document.querySelectorAll(".reel, .shot").forEach((card) => {
+      card.addEventListener("pointermove", (event) => {
+        const b = card.getBoundingClientRect();
+        card.style.setProperty("--mouse-x", `${event.clientX - b.left}px`);
+        card.style.setProperty("--mouse-y", `${event.clientY - b.top}px`);
+      }, { passive: true });
+    });
+  }
+
+  /* ------------------------------------------------ performance rail controls */
+
+  document.querySelectorAll(".media-rail-wrap").forEach((wrap) => {
+    const rail = wrap.querySelector("[data-performance-rail]");
+    const railPrev = wrap.querySelector("[data-rail-prev]");
+    const railNext = wrap.querySelector("[data-rail-next]");
+    /* The rail carries inline padding, and `scroll-snap-align: start` parks the first
+       card against that padding edge rather than at scrollLeft 0 — a rail sitting at
+       its true start reports scrollLeft === padding-inline-start (3.2px at the current
+       .2rem). Comparing against a flat 2px therefore left "Previous" permanently
+       enabled on every rail. Measure the real start edge instead of guessing it. */
+    const railStartEdge = () => {
+      const cs = getComputedStyle(rail);
+      return parseFloat(cs.paddingInlineStart || cs.paddingLeft) || 0;
+    };
+    const updateRailControls = () => {
+      if (!rail) return;
+      const max = rail.scrollWidth - rail.clientWidth;
+      if (railPrev) railPrev.disabled = rail.scrollLeft <= railStartEdge() + 2;
+      if (railNext) railNext.disabled = rail.scrollLeft >= max - 2;
+    };
+    const moveRail = (direction) => rail?.scrollBy({ left: direction * rail.clientWidth * .82, behavior: reduceMotion ? "auto" : "smooth" });
+    railPrev?.addEventListener("click", () => moveRail(-1));
+    railNext?.addEventListener("click", () => moveRail(1));
+    rail?.addEventListener("scroll", updateRailControls, { passive: true });
+    window.addEventListener("resize", updateRailControls, { passive: true });
+    updateRailControls();
   });
-
-  document.addEventListener("keydown", (e) => {
-    if (!modal.open) return;
-    if (e.key === "ArrowLeft") stepModal(-1);
-    else if (e.key === "ArrowRight") stepModal(1);
-  });
-
-  let touchStartX = null;
-  modalStage.addEventListener(
-    "touchstart",
-    (e) => {
-      touchStartX = e.changedTouches[0]?.clientX ?? null;
-    },
-    { passive: true },
-  );
-  modalStage.addEventListener(
-    "touchend",
-    (e) => {
-      if (touchStartX === null) return;
-      const delta = (e.changedTouches[0]?.clientX ?? 0) - touchStartX;
-      touchStartX = null;
-      if (Math.abs(delta) > 48) {
-        stepModal(delta < 0 ? 1 : -1);
-      }
-    },
-    { passive: true },
-  );
-
-  renderVideos();
-  renderPhotos();
-}
-
-document.addEventListener("DOMContentLoaded", initMediaGallery);
+})();

@@ -1,0 +1,300 @@
+/* Ahmedabad local-SEO page — "Live, in every frame"
+ * Rewritten onto the shared token system. The markup, the FAQ content and every
+ * SEO-bearing string are unchanged.
+ */
+
+/* ------------------------------------------------------------- the arrival */
+
+.local-arrival {
+  position: relative;
+  min-height: 92svh;
+  display: grid;
+  align-items: end;
+  overflow: hidden;
+  background: var(--char);
+  color: var(--on-char);
+}
+
+.local-arrival__media,
+.local-arrival__veil { position: absolute; inset: 0; }
+
+.local-arrival__media img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center 34%;
+}
+
+.local-arrival__veil {
+  background:
+    linear-gradient(100deg, rgba(15, 13, 9, 0.9) 0%, rgba(15, 13, 9, 0.42) 52%, rgba(15, 13, 9, 0.15) 100%),
+    linear-gradient(0deg, rgba(15, 13, 9, 0.92) 0%, rgba(15, 13, 9, 0.05) 52%);
+}
+
+.local-arrival__copy {
+  position: relative;
+  z-index: 1;
+  padding: calc(var(--header-h) + 72px) 0 clamp(40px, 5vw, 68px);
+}
+
+.local-arrival .chapter-index { color: var(--amber); }
+.local-arrival .display { max-width: 14ch; }
+.local-arrival .display em { color: var(--amber); }
+
+.local-arrival__foot {
+  max-width: 860px;
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: clamp(22px, 4vw, 48px);
+  flex-wrap: wrap;
+  margin-top: clamp(28px, 4vw, 48px);
+  padding-top: 26px;
+  border-top: 1px solid var(--rule-light);
+}
+
+.local-arrival__foot p {
+  max-width: 44ch;
+  font-size: clamp(1.02rem, 1.5vw, 1.22rem);
+  color: var(--on-char-mid);
+}
+
+/* ----------------------------------------------------------------- intro */
+
+.local-intro__grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.25fr) minmax(0, 0.75fr);
+  gap: clamp(34px, 6vw, 96px);
+  align-items: end;
+}
+
+.local-intro__copy { display: grid; gap: 20px; }
+
+/* ------------------------------------------------------------- repertoire */
+
+.local-repertoire {
+  background: var(--wine);
+  color: var(--on-char);
+}
+
+.local-repertoire .chapter-index { color: var(--sand); }
+.local-repertoire .headline em { color: var(--sand); }
+.local-repertoire .lede { color: rgba(245, 241, 231, 0.8); }
+
+.local-repertoire__grid {
+  display: grid;
+  grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr);
+  gap: clamp(34px, 7vw, 110px);
+  align-items: center;
+}
+
+.local-repertoire figure { position: relative; }
+
+.local-repertoire figure::before {
+  content: "";
+  position: absolute;
+  inset: -14px 14px 14px -14px;
+  border: 1px solid rgba(245, 241, 231, 0.42);
+  pointer-events: none;
+}
+
+.local-repertoire figure img {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  object-fit: cover;
+  filter: saturate(0.82) contrast(1.03);
+}
+
+.local-repertoire figcaption {
+  position: absolute;
+  right: -4px;
+  bottom: 18px;
+  padding: 8px 12px;
+  background: var(--ivory);
+  color: var(--char);
+  font-family: var(--condensed);
+  font-size: var(--t-label);
+  font-weight: 600;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+}
+
+.local-repertoire .button { margin-top: 30px; }
+
+/* -------------------------------------------------------------- occasions */
+
+.local-occasions__head { max-width: 46ch; margin-bottom: clamp(34px, 5vw, 64px); }
+
+.local-occasion-list { border-top: 1px solid var(--rule-light); }
+
+.local-occasion-list article {
+  display: grid;
+  grid-template-columns: 62px minmax(190px, 0.7fr) minmax(0, 1fr);
+  gap: 26px;
+  align-items: baseline;
+  padding: 24px 0;
+  border-bottom: 1px solid var(--rule-light);
+}
+
+.local-occasion-list span {
+  font-family: var(--condensed);
+  font-size: var(--t-label);
+  font-weight: 600;
+  letter-spacing: 0.18em;
+  color: var(--amber);
+}
+
+.local-occasion-list h3 {
+  font-family: var(--display);
+  font-size: clamp(1.5rem, 2.8vw, 2.5rem);
+  font-weight: 600;
+  letter-spacing: -0.02em;
+  line-height: 1.06;
+}
+
+.local-occasion-list p {
+  max-width: 46ch;
+  color: var(--on-char-mid);
+}
+
+/* ------------------------------------------------------------------ stage */
+
+.local-stage__grid {
+  display: grid;
+  grid-template-columns: minmax(0, 0.88fr) minmax(0, 1.12fr);
+  gap: clamp(32px, 6vw, 96px);
+  align-items: center;
+}
+
+.local-stage .lede { margin-top: 22px; }
+
+.local-stage__actions {
+  display: flex;
+  align-items: center;
+  gap: 22px;
+  flex-wrap: wrap;
+  margin-top: 30px;
+}
+
+.local-stage figure { position: relative; }
+
+.local-stage figure::after {
+  content: "LIVE / AHMEDABAD";
+  position: absolute;
+  right: 14px;
+  bottom: 14px;
+  padding: 8px 11px;
+  background: var(--copper);
+  color: #fff;
+  font-family: var(--condensed);
+  font-size: var(--t-label);
+  font-weight: 600;
+  letter-spacing: 0.16em;
+}
+
+.local-stage img {
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  object-fit: cover;
+}
+
+/* -------------------------------------------------------------------- faq */
+
+.local-faq {
+  background: var(--char);
+  color: var(--on-char);
+}
+
+.local-faq .chapter-index { color: var(--amber); }
+.local-faq .headline em { color: var(--amber); }
+
+.local-faq__grid {
+  display: grid;
+  grid-template-columns: minmax(0, 0.72fr) minmax(0, 1.28fr);
+  gap: clamp(34px, 6vw, 96px);
+}
+
+.local-faq__items { border-top: 1px solid var(--rule-light); }
+
+.local-faq details { border-bottom: 1px solid var(--rule-light); }
+
+.local-faq summary {
+  position: relative;
+  padding: 22px 54px 22px 0;
+  cursor: pointer;
+  font-size: 1.06rem;
+  font-weight: 500;
+  list-style: none;
+}
+
+.local-faq summary::-webkit-details-marker { display: none; }
+
+.local-faq summary::after {
+  content: "+";
+  position: absolute;
+  right: 6px;
+  top: 50%;
+  transform: translateY(-50%);
+  font-family: var(--display);
+  font-size: 1.7rem;
+  line-height: 1;
+  color: var(--amber);
+}
+
+.local-faq details[open] summary::after { content: "\2212"; }
+
+.local-faq details p {
+  max-width: 72ch;
+  padding: 0 54px 24px 0;
+  color: var(--on-char-mid);
+}
+
+.local-faq details a { color: var(--amber); }
+
+/* ------------------------------------------------------------------ final */
+
+.local-final {
+  padding: clamp(88px, 12vw, 190px) 0;
+  background:
+    linear-gradient(100deg, rgba(15, 13, 9, 0.94) 0%, rgba(15, 13, 9, 0.5) 60%, rgba(15, 13, 9, 0.28) 100%),
+    url("../../assets/media/images/crowd-live-1179.webp") center / cover;
+  color: var(--on-char);
+}
+
+.local-final .chapter-index { color: var(--amber); }
+.local-final .display { max-width: 15ch; }
+.local-final .display em { color: var(--amber); }
+
+.local-final p:not(.chapter-index) {
+  max-width: 44ch;
+  margin-top: 24px;
+  font-size: 1.1rem;
+  color: var(--on-char-mid);
+}
+
+.local-final .button { margin-top: 30px; }
+
+/* ------------------------------------------------------------ breakpoints */
+
+@media (max-width: 900px) {
+  .local-arrival__foot,
+  .local-intro__grid,
+  .local-repertoire__grid,
+  .local-stage__grid,
+  .local-faq__grid { grid-template-columns: 1fr; }
+  .local-arrival__foot { display: grid; }
+  .local-repertoire__grid { gap: 56px; }
+  .local-repertoire figure { max-width: 620px; }
+  .local-occasion-list article { grid-template-columns: 46px minmax(0, 1fr); gap: 16px; }
+  .local-occasion-list article p { grid-column: 2; }
+}
+
+@media (max-width: 560px) {
+  .local-arrival { min-height: 84svh; }
+  .local-arrival__foot .button { width: 100%; }
+  .local-occasion-list article { grid-template-columns: 36px minmax(0, 1fr); gap: 12px; }
+  .local-stage__actions { align-items: flex-start; flex-direction: column; }
+  /* Clear the sticky booking pill on the pages that show one. */
+  .local-final { padding-bottom: clamp(110px, 16vw, 190px); }
+}

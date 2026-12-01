@@ -1,0 +1,110 @@
+/* Motion — Aniket Patel & Band
+ *
+ * Two rules govern everything here:
+ *   1. Only `transform` and `opacity` animate, so nothing triggers layout.
+ *   2. Content is visible by default. Motion is applied by adding `.js-reveal`
+ *      to <html>, which only happens once JavaScript is running. If the script
+ *      never loads, or throws, the page renders complete and static.
+ */
+
+/* -------------------------------------------------------- section reveals */
+
+.js-reveal [data-reveal] {
+  opacity: 0;
+  transform: translateY(22px);
+  transition: opacity var(--d-entrance) var(--ease-out),
+              transform var(--d-entrance) var(--ease-out);
+}
+
+.js-reveal [data-reveal="left"] { transform: translateX(-26px); }
+.js-reveal [data-reveal="right"] { transform: translateX(26px); }
+.js-reveal [data-reveal="scale"] { transform: scale(0.975); }
+
+.js-reveal [data-reveal].is-visible {
+  opacity: 1;
+  transform: none;
+}
+
+/* Staggering is expressed as a custom property so the markup can set it without
+   an inline style attribute, which would need `unsafe-inline` in the CSP. */
+.js-reveal [data-reveal-delay="1"] { transition-delay: 70ms; }
+.js-reveal [data-reveal-delay="2"] { transition-delay: 140ms; }
+.js-reveal [data-reveal-delay="3"] { transition-delay: 210ms; }
+.js-reveal [data-reveal-delay="4"] { transition-delay: 280ms; }
+
+/* Escape hatch: if the observer never fires, `reveal-done` shows everything. */
+.reveal-done [data-reveal] {
+  opacity: 1 !important;
+  transform: none !important;
+  transition-delay: 0s !important;
+}
+
+/* ------------------------------------------------------- hero entrance */
+
+/* The masthead resolves line by line. It is a one-shot entrance, not a loop. */
+.js-reveal .arrival__line {
+  display: block;
+  opacity: 0;
+  transform: translateY(0.22em);
+  transition: opacity 700ms var(--ease-out), transform 700ms var(--ease-out);
+}
+
+.js-reveal .arrival.is-live .arrival__line { opacity: 1; transform: none; }
+.js-reveal .arrival.is-live .arrival__line:nth-child(2) { transition-delay: 90ms; }
+
+.js-reveal .arrival__media img {
+  transform: scale(1.06);
+  transition: transform 1400ms var(--ease-out);
+}
+
+.js-reveal .arrival.is-live .arrival__media img { transform: scale(1); }
+
+/* ------------------------------------------------------------ frame draw */
+
+/* The corner brackets wipe in with their media rather than appearing abruptly. */
+.js-reveal .framed::before,
+.js-reveal .framed::after {
+  opacity: 0;
+  transition: opacity 520ms var(--ease-out) 220ms;
+}
+
+.js-reveal .framed.is-visible::before,
+.js-reveal .framed.is-visible::after,
+.reveal-done .framed::before,
+.reveal-done .framed::after { opacity: 1; }
+
+/* --------------------------------------------------------------- controls */
+
+.tick-strip span {
+  transform-origin: bottom;
+  transition: transform var(--d-ui) var(--ease-out);
+}
+
+/* ====================================================== reduced motion ==== */
+
+/* A complete, readable, static experience. Nothing is hidden, nothing waits on
+   an observer, and no transition runs.
+   https://www.w3.org/WAI/WCAG22/Techniques/css/C39 */
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+
+  .js-reveal [data-reveal],
+  .js-reveal [data-reveal].is-visible,
+  .js-reveal .arrival__line,
+  .js-reveal .framed::before,
+  .js-reveal .framed::after {
+    opacity: 1 !important;
+    transform: none !important;
+    transition: none !important;
+    transition-delay: 0s !important;
+  }
+
+  .js-reveal .arrival__media img { transform: none !important; transition: none !important; }
+
+  *, *::before, *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+    scroll-behavior: auto !important;
+  }
+}

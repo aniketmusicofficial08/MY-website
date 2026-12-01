@@ -1,0 +1,189 @@
+/* Customer stories page — "Live, in every frame"
+ * Rewritten onto the shared token system. The markup and every word of its
+ * content are unchanged; only the presentation moves to the new direction.
+ */
+
+/* ------------------------------------------------------------- the arrival */
+
+.feedback-arrival {
+  min-height: 74svh;
+  display: grid;
+  align-items: end;
+  padding: calc(var(--header-h) + clamp(56px, 8vw, 110px)) 0 clamp(48px, 6vw, 84px);
+  background: var(--ivory);
+  color: var(--on-ivory);
+}
+
+.feedback-arrival__grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.25fr) minmax(0, 0.75fr);
+  gap: clamp(32px, 6vw, 96px);
+  align-items: end;
+}
+
+.feedback-arrival .display { max-width: 15ch; }
+.feedback-arrival .display em { color: var(--copper); }
+
+.feedback-arrival__note {
+  padding: 26px 0;
+  border-block: 1px solid var(--rule-dark);
+}
+
+.feedback-arrival__note .lede { color: var(--on-ivory); }
+.feedback-arrival__note p + p { margin-top: 16px; }
+.feedback-arrival__note .button { margin-top: 22px; }
+
+/* The four frames read as a strip of film cells, in the page's own palette. */
+.feedback-arrival__frames {
+  display: flex;
+  gap: 6px;
+  margin-top: clamp(28px, 4vw, 46px);
+}
+
+.feedback-arrival__frames span {
+  height: 8px;
+  flex: 1;
+  background: var(--char);
+}
+
+.feedback-arrival__frames span:nth-child(2) { background: var(--wine); }
+.feedback-arrival__frames span:nth-child(3) { background: var(--copper); }
+.feedback-arrival__frames span:nth-child(4) { background: var(--sand); }
+
+/* ------------------------------------------------------------ the archive */
+
+.story-archive {
+  padding-block: var(--band);
+  background: var(--char);
+  color: var(--on-char);
+}
+
+.story-archive__head {
+  display: grid;
+  grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr);
+  gap: clamp(28px, 5vw, 70px);
+  align-items: end;
+  margin-bottom: clamp(30px, 4vw, 54px);
+}
+
+.story-archive__head .chapter-index { color: var(--amber); }
+.story-archive__head .headline em { color: var(--amber); }
+.story-archive__head p { color: var(--on-char-mid); }
+
+/* Three equal frames. The v4 layout staggered them into an offset mosaic, which
+   produced a card 1432px tall at desktop - taller than the viewport, so a
+   visitor never saw a whole story at once. */
+.feedback-video-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 18px;
+}
+
+.feedback-video-card {
+  position: relative;
+  min-height: 0;
+}
+
+.feedback-video-card .media-button { aspect-ratio: 3 / 4; height: 100%; }
+
+.feedback-video-card__index {
+  position: absolute;
+  z-index: 3;
+  top: 14px;
+  right: 14px;
+  padding: 4px 8px;
+  background: rgba(23, 20, 15, 0.72);
+  font-family: var(--condensed);
+  font-size: var(--t-label);
+  font-weight: 600;
+  letter-spacing: 0.16em;
+  color: var(--on-char);
+}
+
+.feedback-video-card__meta {
+  position: absolute;
+  z-index: 2;
+  right: 16px;
+  bottom: 16px;
+  left: 16px;
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 16px;
+  padding-top: 70px;
+  background: linear-gradient(transparent, rgba(12, 10, 7, 0.88));
+  pointer-events: none;
+}
+
+.feedback-video-card__meta h3 {
+  font-family: var(--display);
+  font-size: clamp(1.2rem, 2vw, 1.7rem);
+  font-weight: 600;
+}
+
+.feedback-empty {
+  padding: 80px 0;
+  text-align: center;
+  border: 1px solid var(--rule-light-soft);
+}
+
+.feedback-empty h3 {
+  font-family: var(--display);
+  font-size: clamp(1.7rem, 3vw, 2.6rem);
+  font-weight: 600;
+  margin-bottom: 10px;
+}
+
+.feedback-empty p { color: var(--on-char-mid); }
+
+/* ------------------------------------------------------------- the closing */
+
+.feedback-closing {
+  padding-block: var(--band);
+  background: var(--wine);
+  color: var(--on-char);
+}
+
+.feedback-closing__grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: end;
+  gap: clamp(28px, 4vw, 56px);
+}
+
+.feedback-closing .chapter-index { color: var(--sand); }
+.feedback-closing .headline { max-width: 16ch; margin-bottom: 0; }
+.feedback-closing .headline em { color: var(--sand); }
+
+/* ------------------------------------------------------------------ header */
+
+/* This page's arrival is ivory, so the transparent header sits on a light
+   ground and the nav ink has to be re-pointed for that state. The scrolled bar
+   is dark and keeps the defaults. */
+.site-header:not(.is-scrolled) {
+  --nav-ink: rgba(23, 20, 15, 0.74);
+  --nav-ink-strong: var(--on-ivory);
+  --nav-cta-ink: var(--wine);
+}
+
+.site-header:not(.is-scrolled) .nav-toggle {
+  background: rgba(23, 20, 15, 0.06);
+  border-color: var(--rule-dark);
+}
+
+.site-header:not(.is-scrolled) .nav-toggle span { background: var(--on-ivory); }
+
+/* ------------------------------------------------------------ breakpoints */
+
+@media (max-width: 900px) {
+  .feedback-arrival__grid,
+  .story-archive__head { grid-template-columns: 1fr; }
+  .feedback-video-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .feedback-closing__grid { grid-template-columns: 1fr; align-items: start; }
+}
+
+@media (max-width: 620px) {
+  .feedback-arrival { min-height: 66svh; }
+  .feedback-video-grid { grid-template-columns: 1fr; }
+  .feedback-video-card .media-button { aspect-ratio: 4 / 5; }
+}

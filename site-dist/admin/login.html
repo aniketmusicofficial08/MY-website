@@ -4,26 +4,23 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="robots" content="noindex, nofollow">
-  <meta name="theme-color" content="#18191B">
+  <meta name="theme-color" content="#0a0907">
   <title>Admin Sign In | Aniket Patel &amp; Band</title>
   <link rel="icon" href="../assets/icons/favicon.svg" type="image/svg+xml">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500;1,600&family=DM+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=DM+Sans:wght@400;500;600&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="css/admin.css">
   <script src="../js/supabase-config.js"></script>
-  <script src="/admin/vendor/supabase-2.120.0.js"></script>
 </head>
 <body>
   <main class="login-wrap">
     <div class="login-card">
       <div class="login-card__mark" aria-hidden="true">AP</div>
       <p class="eyebrow">Aniket Patel &amp; Band</p>
-      <h1>Welcome back.</h1>
-      <p class="login-card__intro">Sign in to manage enquiries, bookings, and your performance calendar.</p>
+      <h1>Admin <em>Sign In</em></h1>
 
-      <p class="notice" data-notice role="status" aria-live="polite" hidden></p>
-      <p class="notice notice--info" data-login-loading role="status">Sign-in is loading. If it stays unavailable, enable JavaScript and reload this page.</p>
+      <p class="notice" data-notice hidden></p>
 
       <form data-login-form method="post" novalidate>
         <div class="field">
@@ -36,10 +33,10 @@
         </div>
         <button class="btn btn--gold btn--full" type="submit" disabled>Sign In</button>
       </form>
-      <a class="login-card__back" href="../index.html">Back to the website</a>
     </div>
   </main>
 
+  <script src="vendor/supabase-2.115.0.js" integrity="sha384-g4dJ6RXMzlwNqsT4nAnfGvBuQl3A202xWbMByeEQgs+kIqhX7ZxvOwPa92UBbGmt" crossorigin="anonymous"></script>
   <script type="module" src="js/login.js"></script>
 </body>
 </html>
